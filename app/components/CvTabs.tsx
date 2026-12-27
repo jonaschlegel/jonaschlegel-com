@@ -24,11 +24,15 @@ interface Education {
 }
 
 interface Publication {
+  displayDate?: string;
+  linkLabel?: string;
   title: string;
   type: string;
   date: string; // Ensure this is in 'YYYY-MM-DD' or 'YYYY' format
   authors: string[];
   url?: string;
+  conference?: string;
+  details?: string;
 }
 
 interface CvTabsProps {
@@ -55,27 +59,6 @@ const CvTabs: React.FC<CvTabsProps> = ({
       publication.authors.join(','),
     ].join('::');
   };
-
-  const publicationOrder = new Map(
-    publications.map((publication, index) => [
-      getPublicationKey(publication),
-      index,
-    ]),
-  );
-
-  const sortedPublications = [...publications].sort((a, b) => {
-    const dateDifference =
-      new Date(b.date).getTime() - new Date(a.date).getTime();
-
-    if (dateDifference !== 0) {
-      return dateDifference;
-    }
-
-    return (
-      (publicationOrder.get(getPublicationKey(b)) ?? -1) -
-      (publicationOrder.get(getPublicationKey(a)) ?? -1)
-    );
-  });
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
@@ -107,7 +90,7 @@ const CvTabs: React.FC<CvTabsProps> = ({
   return (
     <div>
       <div
-        className="mb-4 flex justify-around"
+        className="mb-4 flex justify-around text-sm"
         role="tablist"
         aria-label="Curriculum vitae sections"
         onKeyDown={handleTabKeyDown}
@@ -120,7 +103,7 @@ const CvTabs: React.FC<CvTabsProps> = ({
           aria-selected={activeTab === 'work'}
           aria-controls="cv-panel-work"
           tabIndex={activeTab === 'work' ? 0 : -1}
-          className={`px-4 py-2 ${activeTab === 'work' ? 'border-b-2 border-primary-accent font-bold' : ''}`}
+          className={`px-2 py-2 ${activeTab === 'work' ? 'border-b-2 border-primary-accent font-bold' : ''}`}
           onClick={() => setActiveTab('work')}
         >
           Work
@@ -132,7 +115,7 @@ const CvTabs: React.FC<CvTabsProps> = ({
           aria-selected={activeTab === 'education'}
           aria-controls="cv-panel-education"
           tabIndex={activeTab === 'education' ? 0 : -1}
-          className={`px-4 py-2 ${activeTab === 'education' ? 'border-b-2 border-primary-accent font-bold' : ''}`}
+          className={`px-2 py-2 ${activeTab === 'education' ? 'border-b-2 border-primary-accent font-bold' : ''}`}
           onClick={() => setActiveTab('education')}
         >
           Education
@@ -144,10 +127,10 @@ const CvTabs: React.FC<CvTabsProps> = ({
           aria-selected={activeTab === 'publications'}
           aria-controls="cv-panel-publications"
           tabIndex={activeTab === 'publications' ? 0 : -1}
-          className={`px-4 py-2 ${activeTab === 'publications' ? 'border-b-2 border-primary-accent font-bold' : ''}`}
+          className={`px-2 py-2 ${activeTab === 'publications' ? 'border-b-2 border-primary-accent font-bold' : ''}`}
           onClick={() => setActiveTab('publications')}
         >
-          Publications
+          Publications &amp; Contributions
         </button>
       </div>
 
@@ -231,7 +214,7 @@ const CvTabs: React.FC<CvTabsProps> = ({
           aria-labelledby="cv-tab-publications"
           tabIndex={0}
         >
-          {sortedPublications.map((pub) => (
+          {publications.map((pub) => (
             <div
               key={`mobile-publication-${getPublicationKey(pub)}`}
               className="mb-4 p-4 rounded-lg shadow bg-gray-50"
@@ -243,8 +226,15 @@ const CvTabs: React.FC<CvTabsProps> = ({
                 {pub.type}
               </div>
               <div className="text-xs text-gray-700">
-                {pub.date} | {pub.authors.join(', ')}
+                {pub.displayDate ?? pub.date}
+                {pub.authors.length > 0 && ` | ${pub.authors.join(', ')}`}
               </div>
+              {pub.conference && (
+                <p className="mt-1 text-xs text-gray-700">{pub.conference}</p>
+              )}
+              {pub.details && (
+                <p className="mt-1 text-xs text-gray-700">{pub.details}</p>
+              )}
               {pub.url && (
                 <a
                   href={pub.url}
@@ -252,7 +242,7 @@ const CvTabs: React.FC<CvTabsProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View Publication
+                  {pub.linkLabel ?? 'View Publication'}
                 </a>
               )}
             </div>

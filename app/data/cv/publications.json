@@ -1,5 +1,14 @@
 [
   {
+    "title": "Necessary Reunions v1.0",
+    "authors": ["Jona Schlegel", "Leon van Wissen", "Manjusha Kuruppath"],
+    "date": "2026-02-26",
+    "url": "https://doi.org/10.5281/zenodo.18787726",
+    "type": "Research software",
+    "location": "Online",
+    "details": "Software citation; the repository also provides a separate software and data citation with additional contributors."
+  },
+  {
     "title": "Episode 14: Raising the Ritual Glass",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
     "date": "June 2026",
@@ -16,7 +25,7 @@
       "Manjusha Kuruppath",
       "Brecht Nijman",
       "Jona Schlegel",
-      "Leon Van Wissen"
+      "Leon van Wissen"
     ],
     "date": "2026-06-03",
     "url": "https://doi.org/10.34894/fn1dbl",
@@ -28,7 +37,7 @@
   {
     "title": "Linking Surinamese Heritage Data: Building a Community-Focused Platform",
     "authors": ["Jona Schlegel", "Thunnis van Oort"],
-    "date": "May 2026",
+    "date": "June 2026",
     "url": "https://doi.org/10.5281/zenodo.20139428",
     "type": "Conference poster",
     "conference": "DH Benelux 2026",
@@ -222,27 +231,6 @@
     "location": "Online"
   },
   {
-    "title": "Eggendorf am Walde and Niederleis – two newly discovered Middle Neolithic Kreisgrabenanlagen in Lower Austria",
-    "authors": [
-      "David Ruß",
-      "Jona Schlegel",
-      "Mario Wallner",
-      "Katharina Riederer",
-      "Matthias Kucera",
-      "Hannes Schiel",
-      "Julia Rechling",
-      "Alois Hinterleitner",
-      "Wolfgang Neubauer"
-    ],
-    "date": "April 2025",
-    "url": "",
-    "type": "Conference Contribution",
-    "conference": "Rondels Revisited: Recent Research on Neolithic Circular Enclosures in Central Europe 5000–4500 cal. BC",
-    "location": "Berlin, Germany",
-    "editor": "Wolfgang Schier",
-    "publication": "Berliner Archäologische Forschungen 21"
-  },
-  {
     "title": "Disseminate | Analyse | Understand Graffiti-Scapes. Proceedings of the GoINDIGO2023 International Graffiti Symposium",
     "authors": [
       "Geert Verhoeven",
@@ -253,12 +241,13 @@
     "date": "September 2024",
     "url": "https://journals.ap2.pt/index.php/indigo/issue/view/64",
     "type": "Book",
+    "details": "Co-editor.",
     "publisher": "Urban Creativity",
     "location": "Lisbon, Portugal",
     "abstract": "In the year of Hip-Hop's 50th anniversary and the 40th birthday of Wild Style, goINDIGO 2023 managed to bring various disciplines together to discuss the various ways of dissipating and understanding bits of graffiti bytes. The proceedings of this symposium pick up and reiterate where the previous proceedings left off: with the contemporary ways of disseminating old or new graffiti. Afterwards, several papers discuss practical and theoretical ways to unravel graffiti-scapes and develop new insights. In summation, tackling graffiti as sociocultural artefacts demands multidisciplinary frameworks. The editors hope the interconnected graffiti themes covered here and in the goINDIGO 2022 proceedings provide inspiration and an up-to-date overview of various framework components to deal with ancient and contemporary graffiti-scapes."
   },
   {
-    "title": "Editorial Introduction",
+    "title": "Editorial Introduction: Dissipating and Unravelling Bits of Graffiti Bytes",
     "authors": [
       "Geert Verhoeven",
       "Jona Schlegel",
@@ -305,7 +294,8 @@
     "url": "https://doi.org/10.5281/zenodo.10361156",
     "type": "Presentation",
     "conference": "Leaving a Mark: Onsite – On Surface – Online",
-    "location": "Karlsruhe, Germany"
+    "location": "Karlsruhe, Germany",
+    "details": "Invited workshop presentation, 8 December 2023."
   },
   {
     "title": "Documenting Graffiti Past and Present: Disparate Traditions, Shared Objectives",
@@ -321,7 +311,8 @@
     "url": "https://arthist.net/archive/40077/lang=en_US",
     "type": "Panel discussion",
     "conference": "Studying Written Artefacts: Challenges and Perspectives, Excellence Cluster: Understanding Written Artefacts Conference 2023",
-    "location": "Hamburg, Germany"
+    "location": "Hamburg, Germany",
+    "details": "Panel participation and invited short talk: Acquiring, Archiving and Annotating Contemporary Graffiti within project INDIGO."
   },
   {
     "title": "Eggendorf Am Walde and Niederleis − Two Newly Discovered Middle Neolithic Kreisgrabenanlagen in Lower Austria",
@@ -336,13 +327,14 @@
       "Alois Hinterleitner",
       "Wolfgang Neubauer"
     ],
-    "date": "August 2023",
-    "url": "",
+    "date": "2023",
+    "url": "https://ucrisportal.univie.ac.at/en/publications/eggendorf-am-walde-and-niederleis-two-newly-discovered-middle-neo/",
     "journal": "Berliner Archäologische Forschungen",
     "editor": "Wolfram Schier",
     "pages": "97-108",
-    "publisher": "Berliner Archäologische Forschungen",
-    "type": "Conference paper"
+    "publisher": "VML Verlag Marie Leidorf",
+    "type": "Conference paper",
+    "details": "In Rondels Revisited, Berliner Archäologische Forschungen 21, edited by Wolfram Schier, pp. 97–108."
   },
   {
     "title": "The Challenges of Preservation: Digitizing Graffiti in the Urban Landscape",
@@ -410,7 +402,8 @@
     "url": "https://doi.org/10.5281/zenodo.8112788",
     "type": "Presentation",
     "conference": "goINDIGO 2023: Disseminate | Analyse | Understand Graffiti-Scapes",
-    "location": "Vienna, Austria"
+    "location": "Vienna, Austria",
+    "details": "Presented by Jona Schlegel on 14 June 2023."
   },
   {
     "title": "One Polygon at a Time – Trying to Manage a Graffiti-Scape's Spatio-Temporality",
@@ -419,7 +412,8 @@
     "url": "https://doi.org/10.5281/zenodo.8105895",
     "type": "Presentation",
     "conference": "goINDIGO 2023: Disseminate | Analyse | Understand Graffiti-Scapes",
-    "location": "Vienna, Austria"
+    "location": "Vienna, Austria",
+    "details": "Presented by Geert Verhoeven."
   },
   {
     "title": "Document | Archive | Disseminate Graffiti-Scapes. Proceedings of the GoINDIGO2022 International Graffiti Symposium",
@@ -433,6 +427,7 @@
     "date": "May 2023",
     "url": "https://journals.ap2.pt/index.php/indigo/issue/view/48",
     "type": "Book",
+    "details": "Co-editor.",
     "publisher": "Urban Creativity",
     "location": "Lisbon, Portugal",
     "abstract": "goINDIGO 2022 has managed to bring various disciplines together. That is why the editors hope that the contributions in these proceedings can collectively be considered a proper methodological status quo on the inventorying and dissemination of graffiti records. Because most academic efforts focus on the analyses of graffiti, these proceedings also hope to kickstart further discussion and interdisciplinary scholarly action on the (need for) proper documentation and dissemination of graffiti. Critical, maybe even uncomfortable, reflections like those vented in this volume form an essential part of this discourse."
@@ -595,20 +590,6 @@
     "location": "Vienna, Austria"
   },
   {
-    "title": "Towards a Graffiti Thesaurus in SKOS",
-    "authors": [
-      "Jona Schlegel",
-      "Massimiliano Carloni",
-      "Stefan Wogrin",
-      "Geert Verhoeven"
-    ],
-    "date": "May 2022",
-    "url": "https://doi.org/10.5281/zenodo.6578470",
-    "type": "Presentation",
-    "conference": "goINDIGO 2022 International Graffiti Symposium",
-    "location": "Vienna, Austria"
-  },
-  {
     "title": "GoINDIGO 2022 International Graffiti Symposium: Book of Abstracts",
     "authors": [
       "Geert Verhoeven",
@@ -625,20 +606,6 @@
     "location": "Vienna, Austria"
   },
   {
-    "title": "Discovering & Recording New Graffiti within Project INDIGO",
-    "authors": [
-      "Geert Verhoeven",
-      "Jona Schlegel",
-      "Martin Wieser",
-      "Stefan Wogrin"
-    ],
-    "date": "May 2022",
-    "url": "https://doi.org/10.5281/zenodo.6574796",
-    "type": "Presentation",
-    "conference": "goINDIGO 2022 International Graffiti Symposium",
-    "location": "Vienna, Austria"
-  },
-  {
     "title": "Towards a Graffiti Thesaurus in SKOS",
     "authors": [
       "Jona Schlegel",
@@ -650,7 +617,8 @@
     "url": "https://doi.org/10.5281/zenodo.6578470",
     "type": "Presentation",
     "conference": "goINDIGO 2022: Document | Archive | Disseminate Graffiti-Scapes",
-    "location": "Vienna, Austria"
+    "location": "Vienna, Austria",
+    "details": "Co-presented by Jona Schlegel and Massimiliano Carloni on 12 May 2022."
   },
   {
     "title": "Discovering & Recording New Graffiti within Project INDIGO",
@@ -664,7 +632,8 @@
     "url": "https://doi.org/10.5281/zenodo.6574796",
     "type": "Presentation",
     "conference": "goINDIGO 2022: Document | Archive | Disseminate Graffiti-Scapes",
-    "location": "Vienna, Austria"
+    "location": "Vienna, Austria",
+    "details": "Presented by Geert Verhoeven."
   },
   {
     "title": "Project INDIGO - Document, Disseminate & Analyse a Graffiti-Scape",
@@ -852,6 +821,38 @@
     "location": " Krems, Austria"
   },
   {
+    "title": "The pottery production centre of Speicher-Herforst: A Roman industrial landscape in the hinterland of the Augusta Treverorum (Trier, UNESCO World Heritage)",
+    "authors": [
+      "Jona Schlegel",
+      "Petra Schneidhofer",
+      "Mario Wallner",
+      "Jakob Kainz",
+      "Wolfgang Neubauer",
+      "Holger Schaaf"
+    ],
+    "date": "2019",
+    "url": "https://www.chnt.at/wp-content/uploads/The-pottery-production-center-of-Speicher-Herforst.pdf",
+    "type": "Conference abstract",
+    "conference": "CHNT 2019",
+    "location": "Vienna, Austria",
+    "details": "Extended abstract; separate from the DigiKult presentation."
+  },
+  {
+    "title": "A digitally reconstructed Roman marketplace disintegrates",
+    "authors": [
+      "Jona Schlegel",
+      "Kelly Gillikin",
+      "Arie Kai-Browne",
+      "Thomas Schenk"
+    ],
+    "date": "November 2018",
+    "url": "https://www.chnt.at/wp-content/uploads/VH2018_Abstract_Volume.pdf#page=183",
+    "type": "Conference poster",
+    "conference": "CHNT / Visual Heritage 2018",
+    "location": "Vienna, Austria",
+    "details": "Separate venue credit from the Digital Heritage poster in San Francisco."
+  },
+  {
     "title": "Spatial Contextualization of Cultural Heritage - The Cupola of the Torres de Las Damas in the Alhambra",
     "authors": [
       "Arie Kai-Browne",
@@ -915,7 +916,7 @@
     "title": "Auswertung von berührungslosen Prospektionsmethoden am Beispiel der antiken Fundstätte Kale Tepe bei Gönen, Isparta",
     "authors": ["Jona Schlegel"],
     "date": "December 2015",
-    "url": "https://scholar.google.com",
+    "url": "",
     "type": "Bachelor thesis",
     "institution": "Hochschule für Technik und Wirtschaft Berlin",
     "location": "Berlin, Germany"

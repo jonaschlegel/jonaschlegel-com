@@ -2,11 +2,14 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Fragment } from 'react';
 import CvMap from '../components/CvMap';
 import CvTabs from '../components/CvTabs';
 import IllustrationBand from '../components/IllustrationBand';
 import { jonaConferenceImage } from '../data/content';
+import highlights from '../data/cv/highlights.json';
+import impactData from '../data/impact.json';
 import { generateSEOMetadata } from '../lib/seo';
 
 /** SEO metadata for the CV page. */
@@ -51,12 +54,15 @@ interface Education {
 }
 
 interface Publication {
+  displayDate?: string;
+  linkLabel?: string;
   title: string;
   type: string;
   date: string;
   authors: string[];
   url: string;
-  location: string;
+  conference?: string;
+  details?: string;
 }
 
 /** CV page displaying work experience, education, publications, and an interactive map. */
@@ -75,9 +81,35 @@ const CvPage = async () => {
   const educationalExperience: Education[] = JSON.parse(
     await fs.readFile(educationPath, 'utf8'),
   );
-  const publications: Publication[] = JSON.parse(
+  const bibliography: Publication[] = JSON.parse(
     await fs.readFile(publicationsPath, 'utf8'),
   );
+  const publications: Publication[] = [
+    ...bibliography,
+    ...highlights.map((item) => ({
+      title: item.title,
+      type: item.category,
+      details: item.description,
+      // Place ranges in the final year while keeping the original date visible.
+      date:
+        item.date.includes('–') || item.date.startsWith('From ')
+          ? item.date.slice(-4)
+          : item.date,
+      displayDate: item.date,
+      authors: [],
+      url: item.url ?? '',
+      linkLabel: 'Learn more',
+    })),
+    ...impactData.guestAppearances.map((episode) => ({
+      title: episode.title,
+      type: 'Podcast guest',
+      date: episode.date,
+      conference: episode.show,
+      authors: [],
+      url: episode.url,
+      linkLabel: 'Listen to episode',
+    })),
+  ];
   const completedEducation = educationalExperience.filter(
     (education) =>
       !/not (completed|finished)/i.test(
@@ -172,6 +204,11 @@ const CvPage = async () => {
       endDate,
     };
   });
+
+  for (const publication of publications) {
+    const year = Number(publication.date.match(/\d{4}/)?.[0]);
+    if (Number.isFinite(year)) allYearsSet.add(year);
+  }
 
   const sortEntriesByDate = (a: Entry, b: Entry) => {
     const yearDiff = b.startDate.getFullYear() - a.startDate.getFullYear();
@@ -327,6 +364,12 @@ const CvPage = async () => {
                   Explore my academic background, professional experience, and
                   key contributions to the field of archaeology.
                 </p>
+                <Link
+                  href="/impact"
+                  className="mt-3 inline-block text-sm text-primary-green underline"
+                >
+                  Explore the impact dashboard
+                </Link>
               </div>
             </div>
           </header>
@@ -352,7 +395,7 @@ const CvPage = async () => {
                 id: entry.id,
                 data: entry.data as Education,
               }))}
-              publications={publications}
+              publications={[...publications].sort(comparePublications)}
             />
           </div>
 
@@ -368,7 +411,9 @@ const CvPage = async () => {
             <div className="font-bold text-xl" />
             <h2 className="font-bold text-xl">Work</h2>
             <h2 className="font-bold text-xl">Education</h2>
-            <h2 className="font-bold text-xl">Publications</h2>
+            <h2 className="font-bold text-xl">
+              Publications &amp; Contributions
+            </h2>
 
             {/* Render year labels */}
             {allYears.map((year) => (
@@ -562,7 +607,7 @@ const CvPage = async () => {
             {/* Render publications */}
             {allYears.map((year) => {
               const yearPublications = publications
-                .filter((pub) => parseDate(pub.date).getFullYear() === year)
+                .filter((pub) => Number(pub.date.match(/\d{4}/)?.[0]) === year)
                 .sort(comparePublications);
 
               return (
@@ -587,8 +632,20 @@ const CvPage = async () => {
                           {pub.type}
                         </div>
                         <div className="text-xs text-gray-700">
-                          {pub.date} | {pub.authors.join(', ')}
+                          {pub.displayDate ?? pub.date}
+                          {pub.authors.length > 0 &&
+                            ` | ${pub.authors.join(', ')}`}
                         </div>
+                        {pub.conference && (
+                          <p className="mt-1 text-xs text-gray-700">
+                            {pub.conference}
+                          </p>
+                        )}
+                        {pub.details && (
+                          <p className="mt-1 text-xs text-gray-700">
+                            {pub.details}
+                          </p>
+                        )}
                         {pub.url && (
                           <a
                             href={pub.url}
@@ -596,7 +653,7 @@ const CvPage = async () => {
                             target="_blank"
                             rel="noopener noreferrer"
                           >
-                            View Publication
+                            {pub.linkLabel ?? 'View Publication'}
                           </a>
                         )}
                       </div>

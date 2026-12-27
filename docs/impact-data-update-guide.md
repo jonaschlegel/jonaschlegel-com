@@ -90,8 +90,11 @@ Quarterly checklist for updating `app/data/impact.json`. Recommended schedule: *
 ### Conference Presentations
 
 - **Count manually**: talks, posters, panels you've given at academic conferences this quarter
-- **Update**: `current.academic.conferencesPresentations` (cumulative total)
-- **Update**: `current.academic.totalPublications` (cumulative total of all formal publications)
+- **Update**: the CV records in `app/data/cv/publications.json`; conference-related
+  record counts are derived from those records, including co-authored credits,
+  posters, panels and abstracts. They are not a personal talk count.
+- **Update**: `current.academic.totalPublications` from the dated Google Scholar
+  snapshot, independently of the CV bibliography.
 
 ---
 
@@ -154,8 +157,10 @@ Quarterly checklist for updating `app/data/impact.json`. Recommended schedule: *
 ### Ko-fi (archaeoink)
 
 - **Where**: Your Ko-fi dashboard
-- **Collect**: supporters count, active listings
-- **Update**: `current.creative.supporters`, `current.creative.productsListed`
+- **Collect**: coffees received, posts and active listings separately
+- **Note**: the existing `current.creative.supporters` value represents coffees,
+  not unique supporters; `productsListed` currently holds Ko-fi posts, not
+  verified listings. Do not mix these counts.
 
 ### Redbubble (archaeoink)
 
@@ -188,27 +193,19 @@ Quarterly checklist for updating `app/data/impact.json`. Recommended schedule: *
 
 ---
 
-## Scoring Thresholds
+## Personal impact index
 
-The scoring thresholds in `scoringThresholds` control how raw metrics are normalized to 0–10 scores on the radar chart. You can adjust these as your career progresses:
+The index averages six areas equally. Output (40%), reach (35%) and recognition (25%) use capped logarithmic scores against personal targets in `app/data/impact-coverage.ts`. Missing indicators are omitted and the available weights are rescaled. An entirely missing area prevents an overall score.
 
-| What to adjust         | When                                 | Effect                             |
-| ---------------------- | ------------------------------------ | ---------------------------------- |
-| Increase `max` values  | When a metric consistently scores 10 | Makes the target more aspirational |
-| Decrease `max` values  | When you're just starting in an area | Makes early progress more visible  |
-| Adjust `weight` values | When one metric matters more to you  | Shifts emphasis within a dimension |
+Use `indexEvidence` in `impact.json` for confirmed participant, award, member and fork counts. Keep unverified values null. Enter 0 only for a measured zero. The older platform snapshots contain placeholder zeroes. The annual table counts distinct outputs in their first recorded year within the five-year window ending in `lastUpdated`. Historical reach is unavailable.
 
-**Important**: Weights within each dimension must sum to 1.0.
+Update the CV bibliography, highlights, connected projects, guest episodes, `app/data/archaeoink-blog.json` and `app/data/archaeoink-posts.json`. For a cross-post, set `alsoPublishedAt` on the Substack entry to the exact blog URL. The chart uses the earliest date for linked versions. Check the project and category mappings in `app/data/impact-coverage.ts` when adding new work. Only assign several areas when the roles support them. The legacy radar thresholds do not affect this page.
 
-### Current Thresholds (archaeology/digital humanities, early-career)
-
-See the detailed explanation in `app/data/impact-utils.ts` for rationale behind each default.
-
----
+Run `node --test app/data/impact-utils.test.mjs` and inspect the expanded rows.
 
 ## After Updating
 
 1. Run `pnpm build` to verify the page renders correctly
 2. Check `localhost:3000/impact` in the browser
-3. Verify the radar chart shape makes sense
+3. Check that snapshot dates and CV-derived counts are correctly labelled
 4. Commit with message like: `chore: update impact data Q2 2026`

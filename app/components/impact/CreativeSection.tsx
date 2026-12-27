@@ -15,7 +15,7 @@ const CreativeSection: FC<CreativeSectionProps> = ({ creative, platforms }) => {
       value: creative.productsListed,
     },
     creative.supporters > 0 && {
-      label: 'Supporters',
+      label: 'Ko-fi Coffees Received',
       value: creative.supporters,
     },
     creative.projects > 0 && {

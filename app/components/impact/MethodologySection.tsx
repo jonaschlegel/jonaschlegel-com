@@ -37,18 +37,18 @@ const HEADLINE_STATS: HeadlineStat[] = [
   {
     name: 'h-index',
     formula: 'Highest h where ≥h papers have ≥h citations',
-    source:
-      'Google Scholar (primary); also tracked on Scopus, Web of Science, Semantic Scholar',
+    source: 'Google Scholar snapshot',
   },
   {
-    name: 'Citations / Paper',
-    formula: 'totalCitations ÷ totalPublications',
-    source: 'Google Scholar total citations and indexed publication count',
+    name: 'Citations',
+    formula: 'Total citations recorded in the snapshot',
+    source: 'Google Scholar snapshot',
   },
   {
-    name: 'Total Followers',
+    name: 'Follower Accounts',
     formula: 'Sum of followers across all social platforms',
-    source: 'Instagram + Bluesky + Twitter + LinkedIn + Mastodon + Behance',
+    source:
+      'Instagram + Bluesky + Twitter + LinkedIn + Mastodon + Behance; accounts may overlap',
   },
   {
     name: 'Web Impressions',
@@ -57,12 +57,12 @@ const HEADLINE_STATS: HeadlineStat[] = [
       'Google Search Console for archaeoink.com, jonaschlegel.com, pastforwardhub.com',
   },
   {
-    name: 'Open Access %',
-    formula: 'Percentage of publications available open access',
-    source: 'ImpactStory / Unpaywall',
+    name: 'Indexed Publications',
+    formula: 'Publication count recorded in the snapshot',
+    source: 'Google Scholar snapshot',
   },
   {
-    name: 'Research Outputs',
+    name: 'CV Records',
     formula: 'Count of all entries in publications.json',
     source:
       'Derived at build time from the CV publications list — includes journal articles, conference papers, presentations, podcast episodes, theses, and other outputs',
@@ -99,12 +99,11 @@ const MethodologySection: FC<MethodologySectionProps> = ({
           </h3>
           <p className="text-sm leading-relaxed text-gray-600">
             Platform metrics (followers, citations, views) are manually
-            collected quarterly and recorded in a JSON file. No APIs or
-            automated scrapers are used — every number is verified by hand.
-            Publication counts, exact output types, and the yearly timeline are
-            derived automatically from the CV publications list at build time,
-            so they stay in sync whenever a new publication is added. Platform
-            metrics were last manually verified{' '}
+            collected manually and recorded in a JSON file. No APIs or automated
+            scrapers are used. Publication counts, exact output types, and the
+            yearly timeline are derived automatically from the CV publications
+            list at build time, so they stay in sync whenever a new publication
+            is added. Platform metrics were last recorded{' '}
             <time dateTime={lastUpdated} className="font-medium">
               {new Date(lastUpdated).toLocaleDateString('en-GB', {
                 day: 'numeric',
@@ -162,11 +161,15 @@ const MethodologySection: FC<MethodologySectionProps> = ({
         </Collapsible>
 
         {/* Radar scoring methodology */}
-        <Collapsible title="Radar Chart Scoring" count={thresholdRows.length}>
+        <Collapsible
+          title="Previous Radar Thresholds (Paused)"
+          count={thresholdRows.length}
+        >
           <div className="space-y-3 text-sm text-gray-600">
             <p>
-              Each of the 6 impact dimensions receives a normalised 0–10 score.
-              Within each dimension, individual metrics are:
+              The radar is not currently displayed because some inputs have not
+              been verified. Its previous thresholds are retained for review.
+              Previously, each dimension received a normalised 0–10 score:
             </p>
             <ol className="ml-4 list-decimal space-y-1">
               <li>

@@ -1,5 +1,27 @@
 {
-  "lastUpdated": "2026-04-11",
+  "lastUpdated": "2026-12-26",
+  "instagramChallenges": [
+    {
+      "title": "Draw This in Your Style — Odyssey Edition (four weeks on Instagram)",
+      "date": "2026",
+      "category": "Instagram challenge",
+      "url": "https://www.instagram.com/archaeoink/"
+    },
+    {
+      "title": "archInk 2026 (Instagram drawing challenge)",
+      "date": "2026",
+      "category": "Instagram challenge",
+      "url": "https://www.instagram.com/archaeoink/"
+    }
+  ],
+  "indexEvidence": {
+    "researchAwards": null,
+    "participants": null,
+    "designAwards": null,
+    "verifiedForks": null,
+    "verifiedMembers": null,
+    "communityAwards": null
+  },
   "platforms": [
     {
       "id": "instagram-archaeoink",
@@ -100,10 +122,10 @@
       "category": "academic",
       "purpose": "Primary citation tracking and publication discovery. Broadest coverage including conference papers and preprints.",
       "contentTypes": ["publications", "citations"],
-      "citations": 58,
-      "h-index": 4,
+      "citations": 69,
+      "h-index": 5,
       "i10-index": 3,
-      "publications": 20,
+      "publications": 33,
       "active": true
     },
     {
@@ -379,9 +401,9 @@
       "handle": "jonaschlegel",
       "url": "https://github.com/jonaschlegel",
       "icon": "BsGithub",
-      "repositories_public": 11,
+      "repositories_public": 12,
       "repositories_private": 34,
-      "followers": 19,
+      "followers": 21,
       "following": 79,
       "code review (percent)": 1,
       "pull request (percent)": 4,
@@ -430,18 +452,18 @@
     }
   ],
   "current": {
-    "date": "2026-04-11",
+    "date": "2026-12-26",
     "academic": {
-      "hIndex": 4,
+      "hIndex": 5,
       "i10Index": 3,
-      "totalCitations": 58,
-      "totalPublications": 20,
-      "conferencesPresentations": 2,
+      "totalCitations": 69,
+      "totalPublications": 33,
+      "conferencesPresentations": 24,
       "collaborators": 24,
       "hIndexSource": "Google Scholar"
     },
     "sciComm": {
-      "podcastEpisodes": 11,
+      "podcastEpisodes": 15,
       "podcastDownloads": 0,
       "podcastSubscribers": 0,
       "blogPosts": 13,
@@ -451,19 +473,19 @@
       "guestAppearances": 3
     },
     "digitalPresence": {
-      "totalFollowers": 7374,
+      "totalFollowers": 8000,
       "totalPlatforms": 6,
       "platformMetrics": [
         {
           "platformId": "instagram-archaeoink",
-          "followers": 2641,
+          "followers": 3217,
           "posts": 498,
           "likes": 0
         },
-        { "platformId": "bluesky", "followers": 3672, "posts": 186 },
+        { "platformId": "bluesky", "followers": 3720, "posts": 186 },
         { "platformId": "twitter", "followers": 322, "posts": 528 },
         { "platformId": "linkedin", "followers": 713, "posts": 12 },
-        { "platformId": "mastodon", "followers": 24, "posts": 40 },
+        { "platformId": "mastodon", "followers": 26, "posts": 40 },
         {
           "platformId": "behance",
           "followers": 2,
@@ -484,7 +506,7 @@
       "projects": 0
     },
     "openSource": {
-      "publicRepos": 11,
+      "publicRepos": 12,
       "stars": 0,
       "contributions": 93,
       "forks": 0

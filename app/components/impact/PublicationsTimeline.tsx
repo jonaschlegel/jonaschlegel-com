@@ -23,16 +23,12 @@ const PublicationsTimeline: FC<PublicationsTimelineProps> = ({ timeline }) => {
   return (
     <section className="mb-16">
       <div className="mb-8 max-w-3xl">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary-green">
-          Research Output Timeline
-        </p>
-        <h2 className="mb-3 font-merriweather text-2xl font-semibold md:text-3xl">
-          Publications Over The Years
+        <h2 className="font-merriweather text-2xl font-semibold">
+          Publications and media by year
         </h2>
-        <p className="text-gray-600">
-          A year-by-year view of the CV publication list. Each bar stacks exact
-          output types, so you can see when journal articles, talks, posters,
-          podcast episodes, and other formats cluster together.
+        <p className="mt-2 text-sm text-gray-600">
+          CV records, blog posts, Substack and guest podcasts. Cross-posts count
+          once.
         </p>
       </div>
 
@@ -55,8 +51,7 @@ const PublicationsTimeline: FC<PublicationsTimelineProps> = ({ timeline }) => {
             </div>
           ) : (
             <p className="my-0 text-sm text-gray-600">
-              Hover a stacked section to see the exact output type and count for
-              that year.
+              Select a segment for its type and count.
             </p>
           )}
         </div>
@@ -86,6 +81,9 @@ const PublicationsTimeline: FC<PublicationsTimelineProps> = ({ timeline }) => {
                             key={`timeline-segment-${year.year}-${segment.type}`}
                             title={`${year.year}: ${segment.count} ${segment.type}`}
                             type="button"
+                            onClick={() =>
+                              setActiveSegment({ ...segment, year: year.year })
+                            }
                             onMouseEnter={() =>
                               setActiveSegment({
                                 year: year.year,

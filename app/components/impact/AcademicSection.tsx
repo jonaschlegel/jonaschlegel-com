@@ -32,32 +32,32 @@ const AcademicSection: FC<AcademicSectionProps> = ({
     {
       label: 'i10-index',
       value: academic.i10Index,
+      source: academic.hIndexSource,
       explanation: 'Number of publications with at least 10 citations.',
     },
     {
       label: 'Total Citations',
       value: academic.totalCitations,
+      source: academic.hIndexSource,
       explanation: 'Total times your work has been cited by other researchers.',
-    },
-    {
-      label: 'Citations / Paper',
-      value: derived.citationsPerPublication,
-      explanation: 'Average citations per publication.',
     },
     {
       label: 'Indexed Publications',
       value: academic.totalPublications,
+      source: academic.hIndexSource,
       explanation:
         'Publication count currently reflected in academic databases such as Google Scholar.',
     },
     {
-      label: 'Conference Presentations',
+      label: 'Conference-related CV Records',
       value: academic.conferencesPresentations,
-      explanation: 'Talks, posters, and panels at academic conferences.',
+      explanation:
+        'Presentation, poster, panel and abstract records, including co-authored credits.',
     },
     {
       label: 'Co-authors',
       value: academic.collaborators,
+      source: 'Academia.edu snapshot',
       explanation:
         'Co-author network size across academic platforms (Academia.edu).',
     },
@@ -65,10 +65,6 @@ const AcademicSection: FC<AcademicSectionProps> = ({
 
   // Derived insights — only show non-zero
   const insights = [
-    derived.openAccessPercent != null && {
-      label: 'Open Access',
-      value: `${derived.openAccessPercent}%`,
-    },
     derived.totalAcademicViews > 0 && {
       label: 'Profile Views',
       value: derived.totalAcademicViews.toLocaleString(),
@@ -90,10 +86,12 @@ const AcademicSection: FC<AcademicSectionProps> = ({
       </h2>
       <p className="mb-8 max-w-2xl text-gray-600">
         Bibliometric indicators tracked across {academicPlatforms.length}{' '}
-        academic databases. Indexed publication totals come from those
-        databases, while talks, posters, and the yearly output timeline sync
-        from the CV list. Citation metrics are field-dependent — archaeology and
-        digital humanities typically have lower counts than STEM fields.
+        academic databases. Google Scholar metrics are from the recorded
+        snapshot; conference-related records and the yearly output timeline sync
+        from the CV list. These records include co-authorship and abstracts, and
+        are not a count of talks personally delivered. Citation metrics are
+        field-dependent — archaeology and digital humanities typically have
+        lower counts than STEM fields.
       </p>
 
       {/* Key metrics — compact two-column layout */}

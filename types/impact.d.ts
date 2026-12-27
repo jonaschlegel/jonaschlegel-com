@@ -6,12 +6,7 @@ type SocialPlatformData = {
   url: string;
   icon: string;
   category:
-    | 'social'
-    | 'academic'
-    | 'content'
-    | 'commerce'
-    | 'community'
-    | 'code';
+    'social' | 'academic' | 'content' | 'commerce' | 'community' | 'code';
   brand?: string;
   purpose: string;
   contentTypes: string[];
@@ -142,6 +137,21 @@ type ScoringThreshold = {
 
 /** The complete impact data structure stored in impact.json. */
 type ImpactData = {
+  instagramChallenges: {
+    title: string;
+    date: string;
+    category: 'Instagram challenge';
+    url: string;
+  }[];
+  indexEvidence: Record<
+    | 'researchAwards'
+    | 'participants'
+    | 'designAwards'
+    | 'verifiedForks'
+    | 'verifiedMembers'
+    | 'communityAwards',
+    number | null
+  >;
   lastUpdated: string;
   platforms: SocialPlatformData[];
   guestAppearances: GuestAppearance[];

@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import type { DerivedStats } from '../../data/impact-utils';
+import posts from '../../data/archaeoink-posts.json';
 import Collapsible from './Collapsible';
 
 interface SciCommSectionProps {
@@ -127,6 +128,43 @@ const SciCommSection: FC<SciCommSectionProps> = ({
         </div>
       </Collapsible>
 
+      <div className="mt-6">
+        <Collapsible
+          title="archaeoINK on Substack"
+          count={posts.length}
+          defaultOpen
+        >
+          <ul className="space-y-3">
+            {posts.map((post) => (
+              <li key={post.url} className="flex justify-between gap-4 text-sm">
+                <a
+                  className="text-primary-green hover:underline"
+                  href={post.url}
+                >
+                  {post.title}
+                </a>
+                <time
+                  className="shrink-0 text-xs text-gray-500"
+                  dateTime={post.date}
+                >
+                  {new Date(post.date).toLocaleDateString('en-GB', {
+                    month: 'short',
+                    year: 'numeric',
+                    timeZone: 'UTC',
+                  })}
+                </time>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="https://archaeoink.substack.com/archive"
+            className="mt-4 inline-block text-sm text-primary-green underline"
+          >
+            Browse the full archive
+          </a>
+        </Collapsible>
+      </div>
+
       {/* Guest appearances */}
       {guestAppearances.length > 0 && (
         <div className="mt-6">
@@ -137,8 +175,9 @@ const SciCommSection: FC<SciCommSectionProps> = ({
           >
             {derived.guestAppearanceViews > 0 && (
               <p className="mb-3 text-xs text-gray-500">
-                Combined reach: {derived.guestAppearanceViews.toLocaleString()}{' '}
-                views, {derived.guestAppearanceLikes} likes
+                Recorded views across episodes:{' '}
+                {derived.guestAppearanceViews.toLocaleString()} views,{' '}
+                {derived.guestAppearanceLikes} likes; not unique listeners.
               </p>
             )}
             <div className="space-y-3">

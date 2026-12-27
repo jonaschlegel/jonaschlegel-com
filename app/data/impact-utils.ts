@@ -192,7 +192,7 @@ export function getAcademicPlatformComparison(
   platforms: SocialPlatformData[],
 ): AcademicPlatformMetric[] {
   return platforms
-    .filter((p) => p.category === 'academic')
+    .filter((p) => p.category === 'academic' && p.id !== 'researcher-id')
     .map((p) => {
       const extra: { label: string; value: number | string }[] = [];
 
@@ -409,9 +409,9 @@ export function computeDerivedStats(data: ImpactData): DerivedStats {
 
 /** Counts derived from publications.json at build time. */
 export interface PublicationCounts {
-  /** Peer-reviewed / published academic outputs (journal articles, conference papers, books, editorials). */
+  /** Bibliographic records in selected academic categories, not a peer-review count. */
   academicPublications: number;
-  /** Conference presentations, posters, panels, abstracts. */
+  /** Conference-related records, not a count of personally delivered talks. */
   conferencePresentations: number;
   /** Podcast episodes. */
   podcastEpisodes: number;
@@ -432,8 +432,12 @@ const publicationTypeColors: Record<string, string> = {
   'Panel discussion': '#B98C56',
   'Conference poster': '#8FB8AE',
   'Conference abstract': '#8DA39A',
+  'Research software': '#798BC0',
+  Dataset: '#7D8FB1',
   'Podcast episode': '#7EA35D',
   Booklet: '#8F9B98',
+  'Blog post': '#335F93',
+  'Guest podcast': '#964572',
   'News blog': '#7C9D78',
   'Master thesis': '#6F8F86',
   'Bachelor thesis': '#8D7A60',
@@ -469,7 +473,7 @@ function getOrderedPublicationTypes(types: Iterable<string>): string[] {
   return [...knownTypes, ...extraTypes];
 }
 
-/** Publication types that count as peer-reviewed / published academic outputs. */
+/** Selected academic bibliographic categories, irrespective of peer-review status. */
 const academicPubTypes = new Set([
   'Journal article',
   'Conference paper',
@@ -478,7 +482,7 @@ const academicPubTypes = new Set([
   'Conference Contribution',
 ]);
 
-/** Publication types that count as conference presentations / talks. */
+/** Conference-related record types; abstracts and co-authored credits are included. */
 const presentationTypes = new Set([
   'Presentation',
   'Conference presentation',
@@ -515,6 +519,41 @@ export function derivePublicationCounts(
     otherOutputs,
     totalResearchOutputs: publications.length,
   };
+}
+
+type MediaRecord = {
+  title: string;
+  date: string;
+  url?: string;
+  alsoPublishedAt?: string;
+};
+
+/** Prefer the CV record, then the earliest dated version of each cross-post. */
+export function collectMedia(
+  publications: (PublicationRecord & { url?: string })[],
+  posts: MediaRecord[],
+  guests: MediaRecord[],
+) {
+  const seen = new Set(publications.map((item) => item.url).filter(Boolean));
+  const media: (MediaRecord & { type: string })[] = [];
+  const writing = posts.map((item) => ({ ...item, type: 'Blog post' }));
+  const episodes = guests.map((item) => ({ ...item, type: 'Guest podcast' }));
+  const aliases = new Map(
+    posts
+      .filter((item) => item.alsoPublishedAt)
+      .map((item) => [item.alsoPublishedAt, item.url]),
+  );
+  for (const item of [...writing, ...episodes].sort((a, b) =>
+    a.date.localeCompare(b.date),
+  )) {
+    const urls = [item.url, item.alsoPublishedAt, aliases.get(item.url)].filter(
+      (url): url is string => Boolean(url),
+    );
+    if (urls.some((url) => seen.has(url))) continue;
+    for (const url of urls) seen.add(url);
+    media.push(item);
+  }
+  return media;
 }
 
 /** Build a yearly stacked timeline from the CV publications list. */
@@ -594,43 +633,36 @@ export function getHeadlineStats(
     {
       name: 'h-index',
       number: String(snapshot.academic.hIndex),
-      detail: `across ${derived.hIndexSourceCount} databases`,
+      detail: snapshot.academic.hIndexSource,
     },
     {
-      name: 'Citations / Paper',
-      number: String(derived.citationsPerPublication),
-      detail: `${snapshot.academic.totalCitations} total citations`,
+      name: 'Citations',
+      number: String(snapshot.academic.totalCitations),
+      detail: snapshot.academic.hIndexSource,
     },
     {
-      name: 'Total Followers',
+      name: 'Follower Accounts',
       number: snapshot.digitalPresence.totalFollowers.toLocaleString(),
       detail: `${derived.totalPosts.toLocaleString()} posts published`,
     },
     {
       name: 'Web Impressions',
       number: derived.totalWebImpressions.toLocaleString(),
-      detail: `${derived.totalWebClicks.toLocaleString()} clicks (12 mo)`,
+      detail: `${derived.totalWebClicks.toLocaleString()} search clicks (12 mo)`,
     },
   ];
 
-  if (derived.openAccessPercent != null) {
-    stats.push({
-      name: 'Open Access',
-      number: `${derived.openAccessPercent}%`,
-      detail: `${snapshot.academic.totalPublications} publications`,
-    });
-  } else {
-    stats.push({
-      name: 'Publications',
-      number: String(snapshot.academic.totalPublications),
-    });
-  }
+  stats.push({
+    name: 'Indexed Publications',
+    number: String(snapshot.academic.totalPublications),
+    detail: snapshot.academic.hIndexSource,
+  });
 
   if (pubCounts) {
     stats.push({
-      name: 'Research Outputs',
+      name: 'CV Records',
       number: String(pubCounts.totalResearchOutputs),
-      detail: `${pubCounts.academicPublications} academic, ${pubCounts.conferencePresentations} talks, ${pubCounts.podcastEpisodes} podcast episodes`,
+      detail: `${pubCounts.academicPublications} selected academic, ${pubCounts.conferencePresentations} conference, ${pubCounts.podcastEpisodes} podcast, ${pubCounts.otherOutputs} other`,
     });
   } else {
     stats.push({

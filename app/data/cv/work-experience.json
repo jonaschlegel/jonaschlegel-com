@@ -4,7 +4,7 @@
     "organization": "archaeoINK",
     "startDate": "October 2023",
     "endDate": "Present",
-    "description": "Providing services in scientific communication, including web development (consulting and execution), illustration, knowledge management, database structures (CIDOC CRM), and controlled vocabulary for archaeological data sharing.",
+    "description": "Providing services in science communication, web development, illustration and archaeological data sharing. Co-founded PastForwardHub, contributing design and web development, and co-hosts Things We Threw Away with Stefanie Ulrich.",
     "location": "Amsterdam, Netherlands",
     "director": "Jonas Schlegel",
     "url": "https://jonaschlegel.com",
@@ -22,7 +22,7 @@
         "startDate": "December 2024",
         "endDate": "Present",
         "location": "Vienna, Austria",
-        "role(s)": ["web development"],
+        "role(s)": ["co-founder", "design", "web development"],
         "url": "https://pastforwardhub.com/"
       },
       {
@@ -44,15 +44,15 @@
     "organization": "Huygens Institute",
     "startDate": "April 2025",
     "endDate": "Present",
-    "description": "Digital humanities research at the intersection of cartographic heritage and computational methods, focusing on interface design, user experience, and web development for historical research platforms.",
+    "description": "Researcher at LivesLab. Designed interfaces for the GLOBALISE research portal; worked on linked data, annotation and historical maps for Necessary Reunions; and develops the Suriname Time Machine with a focus on data modelling, web development and public participation.",
     "location": "Amsterdam, Netherlands",
     "director": "Manjusha Kuruppath",
     "url": "https://www.huygens.knaw.nl/",
     "connected project(s)": [
       {
         "title": "Necessary Reunions",
-        "startDate": "April 2025",
-        "endDate": "October 2025",
+        "startDate": "March 2025",
+        "endDate": "December 2025",
         "location": "Amsterdam, Netherlands",
         "role(s)": [
           "CIDOC CRM data model",
@@ -60,7 +60,7 @@
           "IIIF viewer",
           "web design"
         ],
-        "url": "https://necessaryreunions.com/"
+        "url": "https://necessaryreunions.org/"
       },
       {
         "title": "Suriname Time Machine",
@@ -81,7 +81,7 @@
     "organization": "Ludwig Boltzmann Institute for Archaeological Prospection and Virtual Archaeology",
     "startDate": "May 2018",
     "endDate": "September 2023",
-    "description": "Specialised in ground-penetrating radar (GPR) surveys, magnetic motorised surveying, data interpretation using GIS, and project management across multiple international sites.",
+    "description": "Specialised in geophysical survey, GIS interpretation and international project management. For INDIGO, contributed to the Urban Chameleon platform, spatio-temporal modelling, graffiti photography and thesaurus work; technically led the first Königsberg teaching excavation season in Tieschen with Wolfgang Neubauer.",
     "location": "Vienna, Austria",
     "director": "Wolfgang Neubauer",
     "connected project(s)": [

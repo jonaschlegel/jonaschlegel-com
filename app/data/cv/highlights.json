@@ -1,0 +1,135 @@
+[
+  {
+    "date": "31 October 2026",
+    "category": "Recognition",
+    "title": "HackaLOD jury prize — I Was Here",
+    "description": "Team jury prize with Thunnis van Oort, Kay Pepping, Arthur van Schravendijk, Nisha Marapin and Martijn Arts, Middelburg.",
+    "url": "https://www.huygens.knaw.nl/onderzoekers-van-suriname-tijdmachine-winnen-juryprijs-hackalod-2026/"
+  },
+  {
+    "date": "28 October 2026",
+    "category": "Teaching",
+    "title": "UpLeveled Figma introduction",
+    "description": "Guest lecture on Figma."
+  },
+  {
+    "date": "30 September 2026",
+    "category": "Workshop",
+    "title": "Suriname Time Machine workshop",
+    "description": "Co-presented with Thunnis van Oort at the Nationaal Archief Suriname in Paramaribo; participants used smartphones to add location information to archival images.",
+    "url": "https://www.huygens.knaw.nl/en/in-media/suriname-time-machine-in-the-surinamese-media/"
+  },
+  {
+    "date": "11 March 2026",
+    "category": "Teaching",
+    "title": "Figma, Wireframes, Prototypes",
+    "description": "Guest lecture for UpLeveled."
+  },
+  {
+    "date": "2025",
+    "category": "Leadership",
+    "title": "PastForwardHub",
+    "description": "Co-founder, responsible for design and web development of the archaeology career platform.",
+    "url": "https://pastforwardhub.com/"
+  },
+  {
+    "date": "2025",
+    "category": "Web design",
+    "title": "DH BeNeLux community website",
+    "description": "Design and development of a digital humanities community hub, including conference history, maps and journal browsing.",
+    "url": "https://jonaschlegel.com/projects"
+  },
+  {
+    "date": "2024",
+    "category": "Illustration",
+    "title": "Roman burial reconstruction",
+    "description": "Scientific reconstruction of a Roman-era mother–daughter burial for the Journal of Archaeological Science: Reports.",
+    "url": "https://doi.org/10.1016/j.jasrep.2024.104522"
+  },
+  {
+    "date": "2024",
+    "category": "Illustration",
+    "title": "Adventuress journal cover",
+    "description": "Cover illustration concept celebrating women in archaeology.",
+    "url": "https://jonaschlegel.com/projects/adventuress-cover"
+  },
+  {
+    "date": "2023",
+    "category": "Design",
+    "title": "PasTrace visual identity",
+    "description": "Logo and brand identity for a cultural heritage photogrammetry company.",
+    "url": "https://jonaschlegel.com/projects"
+  },
+  {
+    "date": "2021–2025",
+    "category": "Public programme",
+    "title": "archInk drawing challenges",
+    "description": "Archaeological illustration and concept development for annual drawing challenges.",
+    "url": "https://www.archaeoink.com/blog/archInk-Inktober-and-archaeology"
+  },
+  {
+    "date": "March–December 2025",
+    "category": "Research project",
+    "title": "Necessary Reunions",
+    "description": "UX, web development, map annotation and linked data for a project led by Manjusha Kuruppath and Leon van Wissen, funded by NWO Open Competition XS (406.XS.24.02.046).",
+    "url": "https://necessaryreunions.org/"
+  },
+  {
+    "date": "From 2025",
+    "category": "Science communication",
+    "title": "Things We Threw Away",
+    "description": "Co-host of the archaeology podcast with Stefanie Ulrich.",
+    "url": "https://thingswethrewaway.substack.com/"
+  },
+  {
+    "date": "29 September 2023",
+    "category": "Invited presentation",
+    "title": "Acquiring, Archiving and Annotating Contemporary Graffiti within project INDIGO",
+    "description": "Invited short talk within the Documenting Graffiti Past and Present panel at Studying Written Artefacts, Hamburg.",
+    "url": "https://projectindigo.eu/project_details/results/"
+  },
+  {
+    "date": "June 2023",
+    "category": "Session chair",
+    "title": "goINDIGO 2023",
+    "description": "Chaired the second keynote, About Graffiti Culture, and Session H, Attitudes and gazes from graffitis and street art, at the same symposium.",
+    "url": "https://go-indigo.eu/wp-content/uploads/2023/06/Verhoeven-e.a.-2023-goINDIGO2023_bookOfAbstracts.pdf#page=16"
+  },
+  {
+    "date": "July 2021",
+    "category": "Field leadership",
+    "title": "Königsberg teaching excavation",
+    "description": "Technical lead for the first teaching excavation season in Tieschen, Austria, with Wolfgang Neubauer.",
+    "url": "https://www.tieschen.gv.at/fileadmin/user_upload/gemeindezeitung/Gde-Ztg_Tieschen_20S_18.10.21.pdf#page=10"
+  },
+  {
+    "date": "March–September 2021",
+    "category": "Teaching",
+    "title": "Archaeological surveying, University of Vienna",
+    "description": "Student assistant teaching surveying and training students in ArcGIS Pro and HMC+ data processing and interpretation."
+  },
+  {
+    "date": "2023",
+    "category": "Professional development",
+    "title": "Introduction to Archaeological Illustration",
+    "description": "Save Cultural Heritage Group."
+  },
+  {
+    "date": "2022",
+    "category": "Professional development",
+    "title": "Mapping Existing Datasets to CIDOC CRM",
+    "description": "ARIADNEplus Summer School, Prato."
+  },
+  {
+    "date": "2021",
+    "category": "Professional development",
+    "title": "Imagery in Action and Do-It-Yourself Geo Apps",
+    "description": "Esri Training, ArcGIS Pro MOOCs."
+  },
+  {
+    "date": "2012 and 2013",
+    "category": "Field training",
+    "title": "Grottes de la Verpillière I and II",
+    "description": "Summer placements at Germolles, including instructing students in excavation techniques."
+  }
+]

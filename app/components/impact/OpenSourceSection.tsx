@@ -19,10 +19,6 @@ const OpenSourceSection: FC<OpenSourceSectionProps> = ({
       label: 'Stars',
       value: openSource.stars,
     },
-    openSource.contributions > 0 && {
-      label: 'Contributions',
-      value: openSource.contributions,
-    },
     openSource.forks > 0 && {
       label: 'Forks',
       value: openSource.forks,

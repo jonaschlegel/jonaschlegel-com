@@ -1,170 +1,144 @@
-'use client';
+import type { impactIndex } from '../../data/impact-coverage';
 
-import { type FC, useState } from 'react';
-
-interface RadarProps {
-  scores: DimensionScore[];
-}
-
-const RADIUS = 120;
-const CENTER_X = 200;
-const CENTER_Y = 180;
-
-/** Convert a score (0-10) and axis index to SVG coordinates. */
-function polarToCartesian(
-  score: number,
-  index: number,
-  total: number,
-): { x: number; y: number } {
-  const angle = (Math.PI * 2 * index) / total - Math.PI / 2;
-  const r = (score / 10) * RADIUS;
+type Profile = ReturnType<typeof impactIndex>;
+const labels = {
+  research: 'Research',
+  communication: 'Science comm.',
+  teaching: 'Teaching',
+  design: 'Creative',
+  digital: 'Digital',
+  community: 'Community',
+};
+function point(index: number, score: number) {
+  const angle = (index * Math.PI) / 3 - Math.PI / 2;
   return {
-    x: CENTER_X + r * Math.cos(angle),
-    y: CENTER_Y + r * Math.sin(angle),
+    x: 210 + score * 1.25 * Math.cos(angle),
+    y: 165 + score * 1.25 * Math.sin(angle),
   };
 }
 
-/** Build an SVG polygon points string from scores. */
-function buildPolygon(scores: DimensionScore[], total: number): string {
-  return scores
-    .map((s, i) => {
-      const { x, y } = polarToCartesian(s.score, i, total);
-      return `${x},${y}`;
-    })
-    .join(' ');
-}
-
-/** Get text-anchor for a label based on its position around the radar. */
-function getLabelAnchor(
-  index: number,
-  total: number,
-): 'start' | 'middle' | 'end' {
-  const angle = (360 * index) / total - 90; // degrees, -90 = top
-  const norm = ((angle % 360) + 360) % 360;
-  if (norm > 30 && norm < 150) return 'start'; // right side
-  if (norm > 210 && norm < 330) return 'end'; // left side
-  return 'middle'; // top / bottom
-}
-
-/** SVG radar/spider chart showing 6 impact dimensions. */
-const ImpactRadar: FC<RadarProps> = ({ scores }) => {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const total = scores.length;
-
-  const gridLevels = [2, 4, 6, 8, 10];
-
+export default function ImpactRadar({ profile }: { profile: Profile }) {
+  const { rows, score, available } = profile;
+  const polygon = (level?: number) =>
+    rows
+      .map((row, i) => {
+        const { x, y } = point(i, level ?? row.score ?? 0);
+        return `${x},${y}`;
+      })
+      .join(' ');
   return (
-    <section className="mb-16">
-      <div className="mx-auto max-w-4xl text-center">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary-green">
-          Impact Profile
-        </p>
-        <h2 className="mb-8 font-merriweather text-2xl font-semibold md:text-3xl">
-          Multi-Dimensional Impact
-        </h2>
-        <p className="mx-auto mb-8 max-w-2xl text-gray-600">
-          Rather than a single score, this radar chart shows the shape of impact
-          across six dimensions. Each axis is normalised 0–10 based on
-          configurable thresholds.
-        </p>
-      </div>
-
-      <div className="mx-auto max-w-lg">
-        <svg
-          viewBox="0 0 400 370"
-          className="w-full"
-          role="img"
-          aria-label="Radar chart showing impact scores across 6 dimensions"
-        >
-          {/* Grid lines */}
-          {gridLevels.map((level) => (
-            <polygon
-              key={`grid-${level}`}
-              points={[...Array(total).keys()]
-                .map((i) => {
-                  const { x, y } = polarToCartesian(level, i, total);
-                  return `${x},${y}`;
-                })
-                .join(' ')}
-              fill="none"
-              stroke="#e5e7eb"
-              strokeWidth="0.5"
-            />
-          ))}
-
-          {/* Axis lines */}
-          {scores.map((s, i) => {
-            const { x, y } = polarToCartesian(10, i, total);
-            return (
-              <line
-                key={`axis-${s.dimension}`}
-                x1={CENTER_X}
-                y1={CENTER_Y}
-                x2={x}
-                y2={y}
-                stroke="#d1d5db"
-                strokeWidth="0.5"
+    <section aria-label="Personal impact index">
+      <div className="grid items-center gap-6 md:grid-cols-2">
+        <div className="rounded-xl bg-primary-cream p-4">
+          <p className="text-center text-sm font-semibold">
+            Personal impact index · {profile.years[0]}–{profile.years.at(-1)}
+          </p>
+          <p className="text-center text-5xl font-bold tabular-nums">
+            {score === null ? 'Incomplete' : Math.round(score)}
+            {score !== null && (
+              <span className="text-xl text-gray-600"> / 100</span>
+            )}
+          </p>
+          <svg
+            viewBox="0 0 420 330"
+            className="mx-auto w-full max-w-md"
+            aria-hidden="true"
+          >
+            {[20, 40, 60, 80, 100].map((n) => (
+              <polygon
+                key={n}
+                points={polygon(n)}
+                fill="none"
+                stroke="#bacac6"
               />
-            );
-          })}
-
-          {/* Current polygon */}
-          <polygon
-            points={buildPolygon(scores, total)}
-            fill="rgba(0, 157, 111, 0.15)"
-            stroke="#009D6F"
-            strokeWidth="2"
-          />
-
-          {/* Data points and labels */}
-          {scores.map((s, i) => {
-            const { x, y } = polarToCartesian(s.score, i, total);
-            const labelPos = polarToCartesian(11.8, i, total);
-            const isHovered = hoveredIndex === i;
-            const anchor = getLabelAnchor(i, total);
-
-            return (
-              <g
-                key={`dim-${s.dimension}`}
-                onMouseEnter={() => setHoveredIndex(i)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                className="cursor-pointer"
-              >
-                <circle
-                  cx={x}
-                  cy={y}
-                  r={isHovered ? 5 : 3.5}
-                  fill="#009D6F"
-                  stroke="white"
-                  strokeWidth="1.5"
-                  className="transition-all duration-150"
+            ))}
+            {rows.map((row, i) => {
+              const end = point(i, 100);
+              return (
+                <line
+                  key={row.area}
+                  x1="210"
+                  y1="165"
+                  x2={end.x}
+                  y2={end.y}
+                  stroke="#b3c9be"
                 />
-                <text
-                  x={labelPos.x}
-                  y={labelPos.y}
-                  textAnchor={anchor}
-                  dominantBaseline="middle"
-                  className="fill-gray-700 text-[9px] font-medium"
-                >
-                  {s.label}
-                </text>
-                {isHovered && (
+              );
+            })}
+            {score !== null && (
+              <polygon
+                points={polygon()}
+                fill="#00785c"
+                fillOpacity=".18"
+                stroke="#00634d"
+                strokeWidth="2"
+              />
+            )}
+            {rows.map((row, i) => {
+              const pos = point(i, score === null ? 0 : (row.score ?? 0));
+              const label = point(i, 118);
+              return (
+                <g key={row.area}>
+                  {score !== null && (
+                    <circle cx={pos.x} cy={pos.y} r="4" fill="#00634d" />
+                  )}
                   <text
-                    x={x}
-                    y={y - 12}
+                    x={label.x}
+                    y={label.y + 4}
                     textAnchor="middle"
-                    className="fill-primary-green text-[9px] font-bold"
+                    fontSize="14"
+                    fill="#163b34"
                   >
-                    {s.score}/10
+                    {labels[row.area]}
                   </text>
-                )}
-              </g>
-            );
-          })}
-        </svg>
+                </g>
+              );
+            })}
+          </svg>
+          <p className="text-center text-sm">
+            Provisional · {available} of {rows.length * 3} indicators available
+          </p>
+        </div>
+        <div>
+          <h2 className="font-merriweather text-2xl font-semibold">
+            Impact by area
+          </h2>
+          <p className="my-3 text-sm text-gray-600">
+            Each area has equal weight. Expand a score to see the figures and
+            personal targets.
+          </p>
+          {rows.map((row) => (
+            <details key={row.area}>
+              <summary>
+                <span>
+                  <span className="float-right tabular-nums">
+                    {row.score === null ? '—' : Math.round(row.score)} / 100
+                  </span>
+                  {row.label}
+                  {row.indicators[0]?.value != null &&
+                    row.indicators.slice(1).every((m) => m.value === null) && (
+                      <span className="ml-2 text-xs font-normal text-gray-600">
+                        Output only
+                      </span>
+                    )}
+                </span>
+              </summary>
+              <dl className="space-y-2 text-sm">
+                {row.indicators.map((m) => (
+                  <div key={m.label} className="flex justify-between gap-2">
+                    <dt>{m.label}</dt>
+                    <dd className="whitespace-nowrap tabular-nums">
+                      {m.value === null
+                        ? 'No data / ' + String(m.target)
+                        : `${m.value} / ${m.target}`}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
-};
-
-export default ImpactRadar;
+}
