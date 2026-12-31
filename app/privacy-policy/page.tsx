@@ -97,9 +97,7 @@ export default function PrivacyPolicy() {
           <li>
             Resend to deliver information submitted through the enquiry form.
           </li>
-          <li>
-            OpenStreetMap and CARTO when the interactive CV map is displayed.
-          </li>
+          <li>OpenStreetMap when the interactive CV map is displayed.</li>
           <li>
             Sketchfab only after you choose to load an interactive 3D model.
           </li>

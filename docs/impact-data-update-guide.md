@@ -57,6 +57,8 @@ Quarterly checklist for updating `app/data/impact.json`. Recommended schedule: *
 
 ### Google Scholar
 
+Update `citationHistory` with annual counts in ascending year order. Include measured zeroes explicitly. Leave missing years out. Check the sum against the lifetime total before publishing.
+
 - **Where**: Your Google Scholar profile → click your name
 - **Collect**: h-index, i10-index, total citations, number of publications listed
 - **Update**: `current.academic.hIndex`, `current.academic.i10Index`, `current.academic.totalCitations`
@@ -193,15 +195,15 @@ Quarterly checklist for updating `app/data/impact.json`. Recommended schedule: *
 
 ---
 
-## Personal impact index
+## Work by area and funding
 
-The index averages six areas equally. Output (40%), reach (35%) and recognition (25%) use capped logarithmic scores against personal targets in `app/data/impact-coverage.ts`. Missing indicators are omitted and the available weights are rescaled. An entirely missing area prevents an overall score.
+The table use distinct records per area over the five calendar years ending in `lastUpdated`. A continuing project appears in its first year in the window. The same work can appear in several areas. Avoid summing across areas.
 
-Use `indexEvidence` in `impact.json` for confirmed participant, award, member and fork counts. Keep unverified values null. Enter 0 only for a measured zero. The older platform snapshots contain placeholder zeroes. The annual table counts distinct outputs in their first recorded year within the five-year window ending in `lastUpdated`. Historical reach is unavailable.
+Record grants received personally in CV highlights under `Individual grant`. Describe contributions to other funded projects as work credits only. Grants and awards do not increase output counts.
 
 Update the CV bibliography, highlights, connected projects, guest episodes, `app/data/archaeoink-blog.json` and `app/data/archaeoink-posts.json`. For a cross-post, set `alsoPublishedAt` on the Substack entry to the exact blog URL. The chart uses the earliest date for linked versions. Check the project and category mappings in `app/data/impact-coverage.ts` when adding new work. Only assign several areas when the roles support them. The legacy radar thresholds do not affect this page.
 
-Run `node --test app/data/impact-utils.test.mjs` and inspect the expanded rows.
+Run `node --test app/data/impact-utils.test.mjs` and inspect the table and sources.
 
 ## After Updating
 

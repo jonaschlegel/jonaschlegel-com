@@ -75,3 +75,8 @@
     }
   }
 }
+
+/* Keep the fragment destination measurable during browser anchor navigation. */
+.page details:has(:target)::details-content {
+  transition: none;
+}

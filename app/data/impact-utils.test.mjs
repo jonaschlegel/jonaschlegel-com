@@ -130,25 +130,8 @@ await test('2024 includes blog and Substack writing once per article', async () 
   );
 });
 
-await test('index caps counts, preserves real zeroes and rescales missing inputs', async () => {
-  const { weightedScore } = await import('./impact-coverage.ts');
-  const metric = (value, weight) => ({
-    label: 'Example',
-    value,
-    weight,
-    target: 10,
-  });
-  assert.equal(weightedScore([metric(null, 40)]), null);
-  assert.equal(weightedScore([metric(100, 40), metric(null, 35)]), 100);
-  assert.equal(
-    weightedScore([metric(0, 40), metric(10, 35), metric(10, 25)]),
-    60,
-  );
-  assert.ok(weightedScore([metric(5, 40)]) > 50);
-});
-
-await test('profile balances six areas and excludes repeated projects and guest credits from output', async () => {
-  const { buildCoverage, impactIndex } = await import('./impact-coverage.ts');
+await test('profile counts distinct projects and appearances across six areas', async () => {
+  const { buildCoverage, outputProfile } = await import('./impact-coverage.ts');
   const { collectMedia } = await import('./impact-utils.ts');
   const load = async (name) =>
     JSON.parse(await readFile(new URL(name, import.meta.url), 'utf8'));
@@ -173,13 +156,7 @@ await test('profile balances six areas and excludes repeated projects and guest 
       .flatMap((j) => j['connected project(s)'] ?? [])
       .filter((p) => p.startDate && p.endDate),
   );
-  const profile = impactIndex(
-    grid,
-    data.current,
-    highlights,
-    data.guestAppearances,
-    data.indexEvidence,
-  );
+  const profile = outputProfile(grid);
   assert.equal(profile.rows.length, 6);
   for (const challenge of data.instagramChallenges) {
     assert.deepEqual(
@@ -195,10 +172,9 @@ await test('profile balances six areas and excludes repeated projects and guest 
       ['design', 'community'],
     );
   }
-  assert.equal(
-    profile.score,
-    profile.rows.reduce((sum, row) => sum + row.score, 0) / 6,
-  );
+  for (const row of profile.rows) {
+    assert.equal(row.count, row.cells.flatMap((cell) => cell.items).length);
+  }
   const community = profile.rows.find((row) => row.area === 'community');
   assert.equal(
     community.cells
@@ -207,25 +183,64 @@ await test('profile balances six areas and excludes repeated projects and guest 
     1,
   );
   const writing = profile.rows.find((row) => row.area === 'communication');
-  assert.equal(writing.indicators[2].value, 3);
-  assert.ok(
-    !writing.cells
-      .flatMap((c) => c.items)
-      .some((item) =>
-        data.guestAppearances.some((g) => g.title === item.title),
-      ),
+  const titles = writing.cells.flatMap((c) =>
+    c.items.map((item) => item.title),
   );
-  const measured = impactIndex(
-    grid,
-    data.current,
-    highlights,
-    data.guestAppearances,
-    { ...data.indexEvidence, verifiedMembers: 0 },
-  );
-  assert.ok(measured.score < profile.score);
-  const empty = buildCoverage(2026, [], [], [], []);
+  for (const guest of data.guestAppearances)
+    assert.ok(titles.includes(guest.title));
+});
+
+await test('funding and prizes stay separate from recorded outputs', async () => {
+  const { buildCoverage, outputProfile } = await import('./impact-coverage.ts');
+  const highlights = ['Recognition', 'Individual grant'].map((category) => ({
+    date: '2024',
+    title: category,
+    category,
+  }));
+  const profile = outputProfile(buildCoverage(2026, [], highlights, [], []));
+  assert.ok(profile.rows.every((row) => row.count === 0));
+});
+
+await test('career inventory preserves undated surveys, separate seasons and teaching during doctoral studies', async () => {
+  const { collectCvProjects } = await import('./impact-coverage.ts');
+  const load = async (name) =>
+    JSON.parse(await readFile(new URL(name, import.meta.url), 'utf8'));
+  const projects = collectCvProjects([
+    ...(await load('./cv/work-experience.json')),
+    ...(await load('./cv/educational-experience.json')),
+  ]);
   assert.equal(
-    impactIndex(empty, data.current, [], [], data.indexEvidence).score,
-    null,
+    projects.filter((p) => p.title === 'Training excavation Friedrichsruhe')
+      .length,
+    2,
+  );
+  assert.ok(projects.some((p) => p.title === 'Montlingerberg' && !p.startDate));
+  assert.ok(
+    projects.some(
+      (p) => p.title.includes('Harris Matrix') && p.startDate === 'Spring 2021',
+    ),
+  );
+});
+
+await test('charts distinguish unrecorded citation years from empty publication years', async () => {
+  const { annualSeries } = await import('./impact-trends.ts');
+  const rows = [
+    { year: 2020, total: 1 },
+    { year: 2022, total: 5 },
+  ];
+  assert.deepEqual(
+    annualSeries(rows, 2019, 2022, 'annual', 2020).map((p) => p.value),
+    [null, 1, null, 5],
+  );
+  assert.deepEqual(
+    annualSeries(rows, 2019, 2022, 'cumulative').map((p) => p.value),
+    [0, 1, 1, 6],
+  );
+  const data = JSON.parse(
+    await readFile(new URL('./impact.json', import.meta.url), 'utf8'),
+  );
+  assert.equal(
+    data.citationHistory.reduce((sum, p) => sum + p.total, 0),
+    data.current.academic.totalCitations,
   );
 });

@@ -1,6 +1,6 @@
-import type { impactIndex } from '../../data/impact-coverage';
+import type { outputProfile } from '../../data/impact-coverage';
 
-type Profile = ReturnType<typeof impactIndex>;
+type Profile = ReturnType<typeof outputProfile>;
 const labels = {
   research: 'Research',
   communication: 'Science comm.',
@@ -9,35 +9,34 @@ const labels = {
   digital: 'Digital',
   community: 'Community',
 };
-function point(index: number, score: number) {
+function point(index: number, percent: number) {
   const angle = (index * Math.PI) / 3 - Math.PI / 2;
   return {
-    x: 210 + score * 1.25 * Math.cos(angle),
-    y: 165 + score * 1.25 * Math.sin(angle),
+    x: 210 + percent * 1.25 * Math.cos(angle),
+    y: 165 + percent * 1.25 * Math.sin(angle),
   };
 }
 
 export default function ImpactRadar({ profile }: { profile: Profile }) {
-  const { rows, score, available } = profile;
+  const { rows } = profile;
+  const step = Math.max(
+    1,
+    Math.ceil(Math.max(...rows.map((row) => row.count)) / 5),
+  );
+  const scale = (count: number) => (count * 20) / step;
   const polygon = (level?: number) =>
     rows
       .map((row, i) => {
-        const { x, y } = point(i, level ?? row.score ?? 0);
+        const { x, y } = point(i, level ?? scale(row.count));
         return `${x},${y}`;
       })
       .join(' ');
   return (
-    <section aria-label="Personal impact index">
+    <section aria-label="Recorded work">
       <div className="grid items-center gap-6 md:grid-cols-2">
         <div className="rounded-xl bg-primary-cream p-4">
           <p className="text-center text-sm font-semibold">
-            Personal impact index · {profile.years[0]}–{profile.years.at(-1)}
-          </p>
-          <p className="text-center text-5xl font-bold tabular-nums">
-            {score === null ? 'Incomplete' : Math.round(score)}
-            {score !== null && (
-              <span className="text-xl text-gray-600"> / 100</span>
-            )}
+            Recorded work · {profile.years[0]}–{profile.years.at(-1)}
           </p>
           <svg
             viewBox="0 0 420 330"
@@ -65,23 +64,19 @@ export default function ImpactRadar({ profile }: { profile: Profile }) {
                 />
               );
             })}
-            {score !== null && (
-              <polygon
-                points={polygon()}
-                fill="#00785c"
-                fillOpacity=".18"
-                stroke="#00634d"
-                strokeWidth="2"
-              />
-            )}
+            <polygon
+              points={polygon()}
+              fill="#00785c"
+              fillOpacity=".18"
+              stroke="#00634d"
+              strokeWidth="2"
+            />
             {rows.map((row, i) => {
-              const pos = point(i, score === null ? 0 : (row.score ?? 0));
+              const pos = point(i, scale(row.count));
               const label = point(i, 118);
               return (
                 <g key={row.area}>
-                  {score !== null && (
-                    <circle cx={pos.x} cy={pos.y} r="4" fill="#00634d" />
-                  )}
+                  <circle cx={pos.x} cy={pos.y} r="4" fill="#00634d" />
                   <text
                     x={label.x}
                     y={label.y + 4}
@@ -96,47 +91,30 @@ export default function ImpactRadar({ profile }: { profile: Profile }) {
             })}
           </svg>
           <p className="text-center text-sm">
-            Provisional · {available} of {rows.length * 3} indicators available
+            Each ring represents {step} records.
           </p>
         </div>
         <div>
           <h2 className="font-merriweather text-2xl font-semibold">
-            Impact by area
+            Work by area
           </h2>
           <p className="my-3 text-sm text-gray-600">
-            Each area has equal weight. Expand a score to see the figures and
-            personal targets.
+            Counts describe the volume of work. A project can appear in more
+            than one area.
           </p>
-          {rows.map((row) => (
-            <details key={row.area}>
-              <summary>
-                <span>
-                  <span className="float-right tabular-nums">
-                    {row.score === null ? '—' : Math.round(row.score)} / 100
-                  </span>
-                  {row.label}
-                  {row.indicators[0]?.value != null &&
-                    row.indicators.slice(1).every((m) => m.value === null) && (
-                      <span className="ml-2 text-xs font-normal text-gray-600">
-                        Output only
-                      </span>
-                    )}
-                </span>
-              </summary>
-              <dl className="space-y-2 text-sm">
-                {row.indicators.map((m) => (
-                  <div key={m.label} className="flex justify-between gap-2">
-                    <dt>{m.label}</dt>
-                    <dd className="whitespace-nowrap tabular-nums">
-                      {m.value === null
-                        ? 'No data / ' + String(m.target)
-                        : `${m.value} / ${m.target}`}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-          ))}
+          <dl>
+            {rows.map((row) => (
+              <div
+                className="flex justify-between gap-3 border-b border-gray-200 py-3 text-sm"
+                key={row.area}
+              >
+                <dt>{row.label}</dt>
+                <dd className="font-semibold tabular-nums">
+                  {row.count || '–'}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

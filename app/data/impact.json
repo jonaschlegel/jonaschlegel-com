@@ -1,5 +1,14 @@
 {
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-31",
+  "citationHistory": [
+    { "year": 2020, "total": 1 },
+    { "year": 2021, "total": 1 },
+    { "year": 2022, "total": 5 },
+    { "year": 2023, "total": 18 },
+    { "year": 2024, "total": 18 },
+    { "year": 2025, "total": 17 },
+    { "year": 2026, "total": 10 }
+  ],
   "instagramChallenges": [
     {
       "title": "Draw This in Your Style — Odyssey Edition (four weeks on Instagram)",
@@ -14,14 +23,6 @@
       "url": "https://www.instagram.com/archaeoink/"
     }
   ],
-  "indexEvidence": {
-    "researchAwards": null,
-    "participants": null,
-    "designAwards": null,
-    "verifiedForks": null,
-    "verifiedMembers": null,
-    "communityAwards": null
-  },
   "platforms": [
     {
       "id": "instagram-archaeoink",
@@ -122,7 +123,7 @@
       "category": "academic",
       "purpose": "Primary citation tracking and publication discovery. Broadest coverage including conference papers and preprints.",
       "contentTypes": ["publications", "citations"],
-      "citations": 69,
+      "citations": 70,
       "h-index": 5,
       "i10-index": 3,
       "publications": 33,
@@ -452,11 +453,11 @@
     }
   ],
   "current": {
-    "date": "2026-12-26",
+    "date": "2026-12-31",
     "academic": {
       "hIndex": 5,
       "i10Index": 3,
-      "totalCitations": 69,
+      "totalCitations": 70,
       "totalPublications": 33,
       "conferencesPresentations": 24,
       "collaborators": 24,

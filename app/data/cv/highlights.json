@@ -41,6 +41,13 @@
   },
   {
     "date": "2024",
+    "category": "Individual grant",
+    "title": "Vienna Business Agency Startup Grant",
+    "description": "I received the Vienna Business Agency’s Startup Grant in 2024.",
+    "url": "https://viennabusinessagency.at/current-funding/startup-grant/"
+  },
+  {
+    "date": "2024",
     "category": "Illustration",
     "title": "Roman burial reconstruction",
     "description": "Scientific reconstruction of a Roman-era mother–daughter burial for the Journal of Archaeological Science: Reports.",
@@ -71,7 +78,7 @@
     "date": "March–December 2025",
     "category": "Research project",
     "title": "Necessary Reunions",
-    "description": "UX, web development, map annotation and linked data for a project led by Manjusha Kuruppath and Leon van Wissen, funded by NWO Open Competition XS (406.XS.24.02.046).",
+    "description": "UX, web development, map annotation and linked data for a project led by Manjusha Kuruppath and Leon van Wissen.",
     "url": "https://necessaryreunions.org/"
   },
   {

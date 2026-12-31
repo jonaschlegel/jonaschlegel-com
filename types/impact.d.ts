@@ -137,21 +137,13 @@ type ScoringThreshold = {
 
 /** The complete impact data structure stored in impact.json. */
 type ImpactData = {
+  citationHistory: { year: number; total: number }[];
   instagramChallenges: {
     title: string;
     date: string;
     category: 'Instagram challenge';
     url: string;
   }[];
-  indexEvidence: Record<
-    | 'researchAwards'
-    | 'participants'
-    | 'designAwards'
-    | 'verifiedForks'
-    | 'verifiedMembers'
-    | 'communityAwards',
-    number | null
-  >;
   lastUpdated: string;
   platforms: SocialPlatformData[];
   guestAppearances: GuestAppearance[];

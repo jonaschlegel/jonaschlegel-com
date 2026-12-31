@@ -28,10 +28,11 @@ const highlightAreas: Record<string, Area> = {
   'Public programme': 'design',
   'Research project': 'digital',
   'Field leadership': 'research',
-  Recognition: 'digital',
 };
 
 const projectAreas: Record<string, Area[]> = {
+  'Things We Threw Away': ['communication'],
+  'GIS, Harris Matrix and 3D landscape survey tutoring': ['teaching'],
   'HMC project': ['research'],
   'Project INDIGO': ['research', 'digital'],
   'Suriname Time Machine': ['community', 'digital'],
@@ -138,136 +139,34 @@ export function buildCoverage(
   return { years, rows, covered, total: years.length * rows.length };
 }
 
-export type Indicator = {
-  label: string;
-  value: number | null;
-  target: number;
-  weight: number;
-};
-
-export function weightedScore(metrics: Indicator[]) {
-  let points = 0;
-  let weight = 0;
-  for (const metric of metrics) {
-    if (metric.value === null) continue;
-    const fraction =
-      Math.log1p(Math.min(metric.value, metric.target)) /
-      Math.log1p(metric.target);
-    points += fraction * metric.weight;
-    weight += metric.weight;
-  }
-  return weight ? (100 * points) / weight : null;
-}
-
-type Measure = [label: string, value: number | null, target: number];
-
-export function impactIndex(
-  coverage: ReturnType<typeof buildCoverage>,
-  snapshot: ImpactSnapshot,
-  highlights: (Evidence & { category: string })[],
-  guests: Evidence[],
-  evidence: ImpactData['indexEvidence'],
-) {
-  const recent = (item: Evidence) =>
-    coverage.years.includes(Number(item.date.match(/\d{4}/)?.[0]));
-  const selected = highlights.filter(recent);
-  const invitations = selected.filter((h) =>
-    ['Invited presentation', 'Session chair'].includes(h.category),
-  );
-  const prizes = selected.filter(
-    (h) => h.category === 'Recognition' && h.title.includes('HackaLOD'),
-  );
-  const appearances = guests.filter(recent);
-  const excluded = new Set(
-    [...invitations, ...appearances, ...prizes].map((item) => item.title),
-  );
-  // Personal five-year output goals: 1, 2, 4 or 10 records per year.
-  const goals: Record<
-    Area,
-    { output: number; reach: Measure; recognition: Measure }
-  > = {
-    research: {
-      output: 20,
-      reach: [
-        'Scholar citations, all years',
-        snapshot.academic.totalCitations,
-        200,
-      ],
-      recognition: ['Research awards', evidence.researchAwards, 5],
-    },
-    teaching: {
-      output: 20,
-      reach: ['Participants', evidence.participants, 500],
-      recognition: ['Invited talks and chairs', invitations.length || null, 5],
-    },
-    communication: {
-      output: 50,
-      reach: [
-        'Newsletter subscribers',
-        snapshot.sciComm.newsletterSubscribers,
-        1000,
-      ],
-      recognition: ['Guest episodes', appearances.length || null, 10],
-    },
-    design: {
-      output: 10,
-      reach: [
-        'Instagram followers',
-        snapshot.digitalPresence.platformMetrics.find(
-          (p) => p.platformId === 'instagram-archaeoink',
-        )?.followers ?? null,
-        5000,
-      ],
-      recognition: ['Design awards', evidence.designAwards, 5],
-    },
-    digital: {
-      output: 10,
-      reach: ['Repository forks', evidence.verifiedForks, 50],
-      recognition: ['HackaLOD prizes', prizes.length || null, 5],
-    },
-    community: {
-      output: 5,
-      reach: ['Community members', evidence.verifiedMembers, 500],
-      recognition: ['Community awards', evidence.communityAwards, 5],
-    },
-  };
+/** Attribute a continuing project to its first year in the displayed period. */
+export function outputProfile(coverage: ReturnType<typeof buildCoverage>) {
   const rows = coverage.rows.map((row) => {
-    const goal = goals[row.area];
     const seen = new Set<string>();
     const cells = row.cells.map((cell) => ({
       ...cell,
       items: cell.items.filter((item) => {
-        if (excluded.has(item.title) || seen.has(item.title)) return false;
+        if (seen.has(item.title)) return false;
         seen.add(item.title);
         return true;
       }),
     }));
-    const measure = ([label, value, target]: Measure, weight: number) => ({
-      label,
-      value,
-      target,
-      weight,
-    });
-    const indicators = [
-      measure(
-        ['Distinct outputs and projects', seen.size || null, goal.output],
-        40,
-      ),
-      measure(goal.reach, 35),
-      measure(goal.recognition, 25),
-    ];
-    return { ...row, cells, indicators, score: weightedScore(indicators) };
+    return { ...row, cells, count: seen.size };
   });
-  const scores = rows.flatMap((row) => (row.score === null ? [] : [row.score]));
-  return {
-    years: coverage.years,
-    rows,
-    score:
-      scores.length === rows.length
-        ? scores.reduce((sum, n) => sum + n, 0) / rows.length
-        : null,
-    available: rows
-      .flatMap((row) => row.indicators)
-      .filter((m) => m.value !== null).length,
-  };
+  return { years: coverage.years, rows };
+}
+
+type CvProject = {
+  title: string;
+  location: string;
+  startDate?: string;
+  endDate?: string;
+  url?: string;
+  'role(s)'?: string[];
+};
+
+export function collectCvProjects(
+  entries: { 'connected project(s)'?: CvProject[] }[],
+) {
+  return entries.flatMap((entry) => entry['connected project(s)'] ?? []);
 }
