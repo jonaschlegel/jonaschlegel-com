@@ -1,7 +1,8 @@
 'use client';
-import { useState, type ReactNode } from 'react';
+import { useRef, useEffect, useState, type ReactNode } from 'react';
 import {
   areaKeys,
+  careerRows,
   areas,
   distinct,
   doi,
@@ -22,6 +23,65 @@ import styles from '../../impact/impact.module.css';
 const link = 'text-primary-green underline underline-offset-4';
 const heading = 'font-merriweather text-2xl font-semibold mb-3';
 const role = (name: string) => (r: RecordItem) => r.roles.includes(name);
+function Views({
+  label,
+  panels,
+}: {
+  label: string;
+  panels: Record<string, [string, ReactNode]>;
+}) {
+  const [selected, setSelected] = useState(Object.keys(panels)[0]);
+  const container = useRef<HTMLDivElement>(null);
+  const ids = Object.keys(panels).join(',');
+  useEffect(() => {
+    function followLink() {
+      const hash = window.location.hash.slice(1);
+      const id =
+        (
+          {
+            citations: 'research',
+            code: 'digital',
+            funding: 'independence',
+            audience: 'communication',
+          } as Record<string, string>
+        )[hash] ?? hash;
+      if (!ids.split(',').includes(id)) return;
+      setSelected(id);
+      requestAnimationFrame(() => {
+        const target = container.current?.querySelector('#' + hash);
+        if (target instanceof HTMLDetailsElement) target.open = true;
+        target?.scrollIntoView();
+      });
+    }
+    followLink();
+    window.addEventListener('hashchange', followLink);
+    return () => window.removeEventListener('hashchange', followLink);
+  }, [ids]);
+  return (
+    <div ref={container}>
+      <div className={styles.choices} role="group" aria-label={label}>
+        {Object.entries(panels).map(([id, [title]]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={selected === id}
+            onClick={() => {
+              setSelected(id);
+              window.history.replaceState(window.history.state, '', '#' + id);
+            }}
+          >
+            {title}
+          </button>
+        ))}
+      </div>
+      {Object.entries(panels).map(([id, [, content]]) => (
+        <div key={id} hidden={id !== selected} className="mt-5">
+          {content}
+        </div>
+      ))}
+    </div>
+  );
+}
 function Title({ item }: { item: RecordItem }) {
   return item.url ? (
     <a className={link} href={item.url}>
@@ -40,7 +100,7 @@ function Records({
 }) {
   if (!items.length) return <p className="text-sm text-gray-600">{empty}</p>;
   return (
-    <div className="divide-y divide-gray-200 text-sm">
+    <div className="space-y-3 text-sm">
       {items.map((r) => (
         <article key={r.id} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]">
           <div className="text-gray-600">
@@ -105,10 +165,7 @@ function Summary({ values }: { values: [string, number | string | null][] }) {
   return (
     <dl className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
       {values.map(([label, value]) => (
-        <div
-          className="flex flex-col border-t border-gray-300 pt-2"
-          key={label}
-        >
+        <div className="flex flex-col " key={label}>
           <dt className="text-sm">{label}</dt>
           <dd className="order-first text-2xl font-semibold tabular-nums">
             {value ?? '—'}
@@ -125,9 +182,8 @@ function Score({ records }: { records: RecordItem[] }) {
     <section id="areas">
       <h2 className={heading}>Personal target progress</h2>
       <p className="mb-4 text-sm">
-        Trial model · {method.from}–{method.to} · fixed period. The bars use
-        proposed personal targets. Coverage shows how many indicators have
-        evidence.
+        Proposed targets for {method.from}–{method.to}, independent of the year
+        filter.
       </p>
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
         <strong className="text-xl">
@@ -140,20 +196,18 @@ function Score({ records }: { records: RecordItem[] }) {
           available
         </span>
         <label className="text-sm">
-          Weighting{' '}
-          <select
-            value={equal ? 'equal' : 'custom'}
-            onChange={(e) => setEqual(e.target.value === 'equal')}
-          >
-            <option value="custom">Personal weights</option>
-            <option value="equal">Equal weights</option>
-          </select>
-        </label>
+          <input
+            type="checkbox"
+            checked={equal}
+            onChange={(e) => setEqual(e.target.checked)}
+          />{' '}
+          Weight areas equally
+        </label>{' '}
       </div>
       {scores.map((row) => (
         <div
           key={row.area}
-          className="grid grid-cols-[1fr_auto] items-center gap-2 border-t border-gray-200 py-2 text-sm sm:grid-cols-[minmax(0,1fr)_30%_4rem_6rem]"
+          className="grid grid-cols-[1fr_auto] items-center gap-2 py-2 text-sm sm:grid-cols-[minmax(0,1fr)_30%_4rem_6rem]"
         >
           <a href={'#' + row.area} className="font-medium hover:underline">
             {areas[row.area][0]}
@@ -235,15 +289,8 @@ function Career({
     (r) => r.source === 'project' || r.source === 'position',
   );
   const selected = milestones.filter((r) => r.year === year);
-  const spans = continuing.filter(
-    (r) =>
-      r.year !== null &&
-      r.end !== null &&
-      r.end > r.year &&
-      r.type !== 'Studies',
-  );
-  const last = to;
-  const width = last - from + 1;
+  const spans = careerRows(continuing);
+  const columns = Array.from({ length: to - from + 1 }, (value, i) => from + i);
   const related = items.filter(
     (r) =>
       r.source === 'cv' &&
@@ -259,29 +306,49 @@ function Career({
       {spans.length > 0 && (
         <div className="mb-6">
           <p className="mb-2 text-sm text-gray-600">
-            Multi-year roles and projects, {from}–{last}. Dates show the full
-            recorded period.
+            Recorded years of work and project activity, {from}–{to}.
           </p>
-          {spans.map((r) => (
-            <div
-              key={r.id}
-              className="grid grid-cols-[44%_1fr] items-center gap-3 border-b border-gray-200 py-2 text-xs sm:text-sm"
-            >
-              <div>{r.type === 'Appointment' ? r.organisation : r.title}</div>
-              <div>
-                <div aria-hidden="true" className="mb-1 h-2 bg-black/5">
-                  <div
-                    className="h-full rounded bg-emerald-800"
-                    style={{
-                      marginLeft: `${(100 * (Math.max(from, r.year ?? from) - from)) / width}%`,
-                      width: `${(100 * (Math.min(last, r.end ?? last) - Math.max(from, r.year ?? from) + 1)) / width}%`,
-                    }}
-                  />
+          {spans.map(({ label, roles, years: activeYears, ongoing }) => {
+            const first = Math.min(...activeYears);
+            const last = Math.max(...activeYears);
+            const dates =
+              activeYears.size === last - first + 1
+                ? first + '–' + (ongoing ? 'present' : last)
+                : Array.from(activeYears).sort().join(', ');
+            return (
+              <div
+                key={label}
+                className="grid grid-cols-[44%_1fr] items-center gap-3 py-2 text-xs sm:text-sm"
+              >
+                <div>
+                  {label}
+                  {roles.size > 1 && (
+                    <div className="text-xs text-gray-600">
+                      {Array.from(roles).join(' · ')}
+                    </div>
+                  )}
                 </div>
-                {r.year}–{r.status === 'ongoing' ? 'present' : r.end}
+                <div>
+                  <div
+                    aria-hidden="true"
+                    className="mb-1 flex h-2 overflow-hidden rounded bg-black/5"
+                  >
+                    {columns.map((y) => (
+                      <span
+                        key={y}
+                        className={
+                          activeYears.has(y)
+                            ? 'flex-1 bg-emerald-800'
+                            : 'flex-1'
+                        }
+                      />
+                    ))}
+                  </div>
+                  {dates}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
       <p className="mb-2 text-sm">
@@ -382,15 +449,23 @@ function Development({
     <section id="development">
       <h2 className={heading}>Annual development</h2>
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <label>
-          Show{' '}
-          <select value={mode} onChange={(e) => setMode(e.target.value)}>
-            <option value="area">Contributions by area</option>
-            <option value="responsibility">Recorded responsibilities</option>
-            <option value="research">Research contribution points</option>
-            <option value="milestone">Career milestones</option>
-          </select>
-        </label>
+        <div className={styles.choices} role="group" aria-label="Measure">
+          {Object.entries({
+            area: 'Contributions',
+            responsibility: 'Roles',
+            research: 'Research points',
+            milestone: 'Milestones',
+          }).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={mode === id}
+              onClick={() => setMode(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>{' '}
         <label>
           <input
             type="checkbox"
@@ -399,27 +474,15 @@ function Development({
           />{' '}
           Running total
         </label>
-        <label>
-          Inspect{' '}
-          <select
-            value={active}
-            onChange={(e) => setChosen(Number(e.target.value))}
-          >
-            {years.map((y) => (
-              <option key={y}>{y}</option>
-            ))}
-          </select>
-        </label>
       </div>
-      <p className="my-3 text-sm text-gray-600">
-        Each contribution appears in its first year and may span several areas.
-        All charts share a scale. A dash means no matching record.
-      </p>
+      <p className="my-4 text-sm text-gray-600">
+        Select a year for records. Contributions can span several areas.
+      </p>{' '}
       <div
         className={`grid gap-x-8 gap-y-6 ${years.length > 8 ? 'lg:grid-cols-2' : 'sm:grid-cols-2'}`}
       >
         {rows.map((row) => (
-          <figure key={row.area} className="border-t border-gray-300 pt-2">
+          <figure key={row.area}>
             <figcaption className="text-sm font-semibold">
               {areas[row.area][0]}
             </figcaption>
@@ -617,6 +680,43 @@ function Breakdown({ items }: { items: RecordItem[] }) {
   );
 }
 
+function Funding({ records }: { records: RecordItem[] }) {
+  const grants = records.filter((r) => r.funding);
+  if (!grants.length) {
+    return <p id="funding">No funding decisions recorded in this period.</p>;
+  }
+  return (
+    <section id="funding">
+      <div className="overflow-x-auto">
+        <table>
+          <caption>Entrepreneurial funding and crowdfunding</caption>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Programme</th>
+              <th>Role</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            {grants.map((r) => (
+              <tr key={r.id}>
+                <td>{r.date}</td>
+                <th scope="row">
+                  <a href={r.url} className="underline">
+                    {r.title}
+                  </a>
+                </th>
+                <td>{r.funding?.role}</td>
+                <td>{r.funding?.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
 function AreaSection({
   area,
   records,
@@ -645,12 +745,16 @@ export default function ImpactExplorer({
   records,
   citations,
   asOf,
-  children,
+  researchSources,
+  code,
+  audience,
 }: {
   records: RecordItem[];
   citations: { year: number; total: number }[];
   asOf: number;
-  children: ReactNode;
+  researchSources: ReactNode;
+  code: ReactNode;
+  audience: ReactNode;
 }) {
   const earliest = Math.min(asOf, ...records.flatMap((r) => r.year ?? []));
   const [period, setPeriod] = useState('all');
@@ -719,16 +823,27 @@ export default function ImpactExplorer({
     <>
       <section id="overview">
         <div className="mb-5 flex flex-wrap items-center gap-3 text-sm">
-          <label>
-            Activity period{' '}
-            <select value={period} onChange={(e) => setPeriod(e.target.value)}>
-              <option value="all">All available years</option>
-              <option value="recent">Last five years</option>
-              <option value="current">Current year ({asOf})</option>
-              <option value="custom">Custom range</option>
-              {options}
-            </select>
-          </label>
+          <div
+            className={styles.choices}
+            role="group"
+            aria-label="Activity period"
+          >
+            {Object.entries({
+              all: 'All years',
+              recent: '5 years',
+              current: String(asOf),
+              custom: 'Custom',
+            }).map(([id, label]) => (
+              <button
+                type="button"
+                key={id}
+                aria-pressed={period === id}
+                onClick={() => setPeriod(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>{' '}
           {period === 'custom' && (
             <>
               <label>
@@ -761,214 +876,266 @@ export default function ImpactExplorer({
         <Summary
           values={[
             ['Scholarly works', research.length],
-            ['First-author credits', first.length || null],
-            ['Conference poster credits', ofType('Conference poster').length],
-            [
-              'Documented presentations',
-              items.filter(role('Presenter')).length || null,
-            ],
-            ['Teaching engagements', ofType('Teaching').length],
-            [
-              'Workshops co-facilitated',
-              items.filter(role('Co-facilitator')).length || null,
-            ],
-            ['Symposia co-organised', ofType('Conference organisation').length],
-            ['Projects active', projects.length],
-            [
-              'Sub-projects coordinated',
-              items.filter(role('Sub-project coordinator')).length || null,
-            ],
-            ['Individual grants awarded', awards.length],
-            ['Software releases', ofType('Research software').length],
-            ['Datasets', ofType('Dataset').length],
+            ['Projects', projects.length],
             ['Podcast episodes', ofType('Podcast episode').length],
-            ['Guest episodes', ofType('Guest podcast').length],
             ['Blog articles', ofType('Blog post').length],
-            [
-              'Recurring cover collaborations',
-              ofType('Recurring commission').length || null,
-            ],
           ]}
         />
-        <p className="mt-3 text-sm text-gray-600">
-          Recorded credits · {from === to ? to : `${from}–${to}`}. A dash means
-          insufficient evidence. Platform snapshots and the trial model have
-          their own dates.
-        </p>
+        <details>
+          <summary>
+            <span>More figures · {from === to ? to : from + '–' + to}</span>
+          </summary>
+          <Summary
+            values={[
+              ['First-author credits', first.length || null],
+              ['Conference poster credits', ofType('Conference poster').length],
+              [
+                'Documented presentations',
+                items.filter(role('Presenter')).length || null,
+              ],
+              ['Teaching engagements', ofType('Teaching').length],
+              [
+                'Workshops co-facilitated',
+                items.filter(role('Co-facilitator')).length || null,
+              ],
+              [
+                'Symposia co-organised',
+                ofType('Conference organisation').length,
+              ],
+
+              [
+                'Sub-projects coordinated',
+                items.filter(role('Sub-project coordinator')).length || null,
+              ],
+              ['Individual grants awarded', awards.length],
+              ['Software releases', ofType('Research software').length],
+              ['Datasets', ofType('Dataset').length],
+
+              ['Guest episodes', ofType('Guest podcast').length],
+
+              [
+                'Recurring cover collaborations',
+                ofType('Recurring commission').length || null,
+              ],
+            ]}
+          />
+          <p className="mt-3 text-sm text-gray-600">
+            A dash means insufficient evidence.
+          </p>
+        </details>
       </section>
-      <Career items={active} from={from} to={to} />
-      <Score records={records} />
-      <Development key={from + '-' + to} items={items} from={from} to={to} />
-      {timeline.years.length > 0 ? (
-        <PublicationsTimeline
-          key={period + from + to}
-          timeline={timeline}
-          citations={citationsInRange}
-          source="https://scholar.google.com/citations?user=SoRPj4cAAAAJ&hl=en"
-        />
-      ) : (
-        <p>No publications or media recorded in this period.</p>
-      )}
-      <AreaSection area="research" records={items}>
-        <p className="text-sm">
-          Scholarly works include journal articles, proceedings papers,
-          editorials and volumes. The breakdown also includes theses, abstracts,
-          software and datasets.
-        </p>
-        <Breakdown items={scholarly} />
-        <p className="mt-3 text-sm">
-          {knownOpen.length
-            ? `Open access: ${Math.round((knownOpen.filter((r) => r.openAccess).length / knownOpen.length) * 100)}% of ${knownOpen.length} classified records (${scholarly.length} in total).`
-            : 'Open-access status is unrecorded.'}{' '}
-          {cited[0] && (
-            <>
-              Most cited matched work in this period: <Title item={cited[0]} />{' '}
-              ({cited[0].scholarCitations} lifetime citations).
-            </>
-          )}
-        </p>
-        {children}
-      </AreaSection>
-      <AreaSection area="independence" records={items}>
-        <p>
-          First-author credit and coordination are counted only where
-          documented. The Vienna grant supported entrepreneurship. No personal
-          research grant is claimed.
-        </p>
-        {items
-          .filter((r) => r.funding)
-          .map((r) => (
-            <p className="mt-2 text-sm" key={r.id}>
-              {r.date} · <Title item={r} /> · {r.funding?.role} ·{' '}
-              {r.funding?.status}
-            </p>
-          ))}
-      </AreaSection>
-      <AreaSection area="leadership" records={active}>
-        <Summary
-          values={[
-            ['Leadership roles', leaders.length],
-            [
-              'Projects co-founded',
-              projects.filter(role('Co-founder')).length || null,
-            ],
-            [
-              'Conference organisation',
-              ofType('Conference organisation').length,
-            ],
-            ['Consultancy engagements', ofType('Consultancy').length],
-          ]}
-        />
-      </AreaSection>
-      <AreaSection area="teaching" records={items}>
-        <Summary
-          values={[
-            ['Linked events', distinct(events.map((r) => r.eventId))],
-            ['Teaching hours', teachingHours],
-            ['Attendance instances', attendance],
-            ['Unique participants', null],
-            [
-              'Poster works',
-              distinct(
-                ofType('Conference poster').map((r) => r.workId ?? r.id),
-              ),
-            ],
-            [
-              'Invited talks',
-              distinct(
-                items
-                  .filter(role('Invited speaker'))
-                  .map((r) => r.eventId ?? r.id),
-              ),
-            ],
-            ['Conference abstracts', ofType('Conference abstract').length],
-            [
-              'Workshop credits',
-              ofType('Workshop').length +
-                ofType('Workshop contribution').length,
-            ],
-          ]}
-        />
-        <p className="mt-3 text-sm">
-          Conference credits do not establish who presented. The two 2018 Roman
-          market posters have separate venue records. Attendance and teaching
-          hours are shown only when recorded.
-        </p>
-        <Breakdown items={items.filter((r) => r.areas.includes('teaching'))} />
-      </AreaSection>
-      <AreaSection area="digital" records={active}>
-        <Summary
-          values={[
-            ['Research software', ofType('Research software').length],
-            ['Datasets', ofType('Dataset').length],
-            ['DOI links', distinct(scholarly.map((r) => doi(r.url)))],
-            [
-              'Digital projects',
-              projects.filter((r) => r.areas.includes('digital')).length,
-            ],
-          ]}
-        />
-        <p>
-          Includes institutional teams, software, data and interface design. A
-          continuing project appears once in the selected period.
-        </p>
-      </AreaSection>
-      <AreaSection area="design" records={active}>
-        <Summary
-          values={[
-            ['Illustration credits', ofType('Illustration').length],
-            [
-              'Recurring commissions',
-              ofType('Recurring commission').length || null,
-            ],
-            ['Published cover count', ofType('Published cover').length || null],
-          ]}
-        />
-        <p className="mt-3">
-          Illustration outputs and recurring commissions are separate credits.
-          Issue-level totals are incomplete.
-        </p>
-      </AreaSection>
-      <AreaSection area="communication" records={active}>
-        <Summary
-          values={[
-            ['Episodes published', episodes.length],
-            ['Co-host credits', cohosts.length],
-            [
-              'Recorded audio',
-              duration === null
-                ? null
-                : Math.floor(duration / 3600) +
-                  ' h ' +
-                  Math.floor((duration % 3600) / 60) +
-                  ' min',
-            ],
-            ['Guest appearances', ofType('Guest podcast').length],
-          ]}
-        />
-        <p className="mt-3">
-          Things We Threw Away is a co-hosted podcast. Episode credits cover
-          writing, recording and editing. Downloads and listening time are
-          unrecorded.
-        </p>
-        <Breakdown
-          items={pubs.filter((r) => r.areas.includes('communication'))}
-        />
-      </AreaSection>
-      <AreaSection area="community" records={active}>
-        <Summary
-          values={[
-            ['Mapathons', ofType('Mapathon').length],
-            ['Drawing challenges', ofType('Instagram challenge').length],
-            ['Community events', ofType('Community event').length],
-            ['Team prizes', ofType('Recognition').length],
-          ]}
-        />
-        <p>
-          Project participation, community mapping and drawing challenges are
-          listed separately. No participant totals are inferred.
-        </p>
-      </AreaSection>
+      <Views
+        label="Progress over time"
+        panels={{
+          outputs: [
+            'Output',
+            <div key="outputs" id="outputs">
+              {timeline.years.length > 0 ? (
+                <PublicationsTimeline
+                  key={period + from + to}
+                  timeline={timeline}
+                  citations={citationsInRange}
+                  source="https://scholar.google.com/citations?user=SoRPj4cAAAAJ&hl=en"
+                />
+              ) : (
+                <p>No publications or media recorded in this period.</p>
+              )}
+            </div>,
+          ],
+          development: [
+            'By area',
+            <Development
+              key={from + '-' + to}
+              items={items}
+              from={from}
+              to={to}
+            />,
+          ],
+          career: [
+            'Career',
+            <Career key="career" items={active} from={from} to={to} />,
+          ],
+          areas: ['Targets', <Score key="areas" records={records} />],
+        }}
+      />
+      <Views
+        label="Explore by topic"
+        panels={{
+          research: [
+            'Research',
+            <AreaSection key="research" area="research" records={items}>
+              <p className="mt-3 text-sm">
+                {knownOpen.length
+                  ? `Open access: ${Math.round((knownOpen.filter((r) => r.openAccess).length / knownOpen.length) * 100)}% of ${knownOpen.length} classified records (${scholarly.length} in total).`
+                  : 'Open-access status is unrecorded.'}{' '}
+                {cited[0] && (
+                  <>
+                    Most cited in this selection · <Title item={cited[0]} /> (
+                    {cited[0].scholarCitations} lifetime citations).
+                  </>
+                )}
+              </p>
+              {researchSources}
+              <details>
+                <summary>
+                  <span>Research outputs by year</span>
+                </summary>
+                <Breakdown items={scholarly} />
+              </details>
+            </AreaSection>,
+          ],
+          independence: [
+            'Funding',
+            <AreaSection key="independence" area="independence" records={items}>
+              <Funding records={items} />
+            </AreaSection>,
+          ],
+          leadership: [
+            'Leadership',
+            <AreaSection key="leadership" area="leadership" records={active}>
+              <Summary
+                values={[
+                  ['Leadership roles', leaders.length],
+                  [
+                    'Projects co-founded',
+                    projects.filter(role('Co-founder')).length || null,
+                  ],
+                  [
+                    'Conference organisation',
+                    ofType('Conference organisation').length,
+                  ],
+                  ['Consultancy engagements', ofType('Consultancy').length],
+                ]}
+              />
+            </AreaSection>,
+          ],
+          teaching: [
+            'Teaching',
+            <AreaSection key="teaching" area="teaching" records={items}>
+              <Summary
+                values={[
+                  ['Linked events', distinct(events.map((r) => r.eventId))],
+                  ['Teaching hours', teachingHours],
+                  ['Attendance instances', attendance],
+                  ['Unique participants', null],
+                  [
+                    'Poster works',
+                    distinct(
+                      ofType('Conference poster').map((r) => r.workId ?? r.id),
+                    ),
+                  ],
+                  [
+                    'Invited talks',
+                    distinct(
+                      items
+                        .filter(role('Invited speaker'))
+                        .map((r) => r.eventId ?? r.id),
+                    ),
+                  ],
+                  [
+                    'Conference abstracts',
+                    ofType('Conference abstract').length,
+                  ],
+                  [
+                    'Workshop credits',
+                    ofType('Workshop').length +
+                      ofType('Workshop contribution').length,
+                  ],
+                ]}
+              />
+              <p className="mt-3 text-sm">
+                Conference credits do not establish who presented. The two 2018
+                Roman market posters have separate venue records. Attendance and
+                teaching hours are shown only when recorded.
+              </p>
+              <Breakdown
+                items={items.filter((r) => r.areas.includes('teaching'))}
+              />
+            </AreaSection>,
+          ],
+          digital: [
+            'Software',
+            <AreaSection key="digital" area="digital" records={active}>
+              <Summary
+                values={[
+                  ['Research software', ofType('Research software').length],
+                  ['Datasets', ofType('Dataset').length],
+                  ['DOI links', distinct(scholarly.map((r) => doi(r.url)))],
+                  [
+                    'Digital projects',
+                    projects.filter((r) => r.areas.includes('digital')).length,
+                  ],
+                ]}
+              />
+              {code}
+            </AreaSection>,
+          ],
+          design: [
+            'Illustration',
+            <AreaSection key="design" area="design" records={active}>
+              <Summary
+                values={[
+                  ['Illustration credits', ofType('Illustration').length],
+                  [
+                    'Recurring commissions',
+                    ofType('Recurring commission').length || null,
+                  ],
+                  [
+                    'Published cover count',
+                    ofType('Published cover').length || null,
+                  ],
+                ]}
+              />
+              <p className="mt-3">
+                Illustration outputs and recurring commissions are separate
+                credits. Issue-level totals are incomplete.
+              </p>
+            </AreaSection>,
+          ],
+          communication: [
+            'Media',
+            <AreaSection
+              key="communication"
+              area="communication"
+              records={active}
+            >
+              <Summary
+                values={[
+                  ['Episodes published', episodes.length],
+                  ['Co-host credits', cohosts.length],
+                  [
+                    'Recorded audio',
+                    duration === null
+                      ? null
+                      : Math.floor(duration / 3600) +
+                        ' h ' +
+                        Math.floor((duration % 3600) / 60) +
+                        ' min',
+                  ],
+                  ['Guest appearances', ofType('Guest podcast').length],
+                ]}
+              />
+              <Breakdown
+                items={pubs.filter((r) => r.areas.includes('communication'))}
+              />
+              {audience}
+            </AreaSection>,
+          ],
+          community: [
+            'Community',
+            <AreaSection key="community" area="community" records={active}>
+              <Summary
+                values={[
+                  ['Mapathons', ofType('Mapathon').length],
+                  ['Drawing challenges', ofType('Instagram challenge').length],
+                  ['Community events', ofType('Community event').length],
+                  ['Team prizes', ofType('Recognition').length],
+                ]}
+              />
+            </AreaSection>,
+          ],
+        }}
+      />
       <ActivityMap key={'locations' + from + '-' + to} items={active} />
     </>
   );

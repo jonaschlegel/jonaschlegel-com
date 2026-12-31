@@ -512,3 +512,45 @@ export const pointLabels: Record<keyof typeof contributionWeights, string> = {
   digital: 'Software, vocabulary or dataset',
   review: 'Academic book review',
 };
+
+// Group only the chart rows. Yearly records retain the original roles and dates.
+export function careerRows(items: ImpactRecord[]) {
+  const rows = new Map<
+    string,
+    { label: string; roles: Set<string>; years: Set<number>; ongoing: boolean }
+  >();
+  for (const item of [...items].sort(
+    (a, b) => (a.year ?? 0) - (b.year ?? 0) || (a.end ?? 0) - (b.end ?? 0),
+  )) {
+    if (item.year === null || item.end === null) continue;
+    const org = item.organisation;
+    const htw = org?.startsWith('Hochschule für Technik und Wirtschaft');
+    const appointment = item.type === 'Appointment';
+    if (!appointment && item.source !== 'project') continue;
+    if (!appointment && !htw && item.end === item.year) continue;
+    const label = htw
+      ? 'HTW Berlin'
+      : appointment && org
+        ? org.startsWith(
+            'Ludwig Boltzmann Institute for Archaeological Prospection',
+          )
+          ? 'LBI ArchPro'
+          : org
+        : item.title;
+    const id = htw || appointment ? 'institution:' + label : item.id;
+    const row = rows.get(id) ?? {
+      label,
+      roles: new Set<string>(),
+      years: new Set<number>(),
+      ongoing: false,
+    };
+    if (htw) row.roles.add(appointment ? item.title : 'Fieldwork');
+    else if (appointment) row.roles.add(item.title);
+    for (let y = item.year; y <= item.end; y++) row.years.add(y);
+    row.ongoing ||= item.status === 'ongoing';
+    rows.set(id, row);
+  }
+  return Array.from(rows.values())
+    .filter((row) => row.years.size > 1)
+    .sort((a, b) => Math.max(...b.years) - Math.max(...a.years));
+}

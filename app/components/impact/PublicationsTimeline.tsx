@@ -54,7 +54,7 @@ export default function PublicationsTimeline({
         <div
           role="group"
           aria-label="Chart totals"
-          className="flex rounded-full bg-gray-100 p-1 text-sm"
+          className="flex gap-5 text-sm"
         >
           {(['annual', 'cumulative'] as const).map((option) => (
             <button
@@ -62,14 +62,14 @@ export default function PublicationsTimeline({
               key={option}
               aria-pressed={mode === option}
               onClick={() => setMode(option)}
-              className="cursor-pointer rounded-full px-4 py-2 font-semibold aria-pressed:bg-emerald-900 aria-pressed:text-white"
+              className="cursor-pointer py-2 underline-offset-6 aria-pressed:text-emerald-900 aria-pressed:underline decoration-2"
             >
               {option === 'annual' ? 'By year' : 'Running total'}
             </button>
           ))}
         </div>
       </div>
-      <div className="rounded-xl border border-gray-200 bg-white px-2 py-5 sm:px-6">
+      <div className="py-2">
         {[
           {
             title: 'Publications and media',
@@ -199,10 +199,7 @@ export default function PublicationsTimeline({
             </div>
           </figure>
         ))}
-        <div
-          aria-live="polite"
-          className="rounded-lg bg-primary-cream p-4 text-sm"
-        >
+        <div aria-live="polite" className="text-sm">
           <h3 className="font-semibold">
             {selected} {selected > first && `compared with ${selected - 1}`}
           </h3>

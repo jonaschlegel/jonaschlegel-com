@@ -1,7 +1,3 @@
-.page details {
-  border-bottom: 1px solid #e5e7eb;
-}
-
 .page summary {
   position: relative;
   display: block;
@@ -84,8 +80,7 @@
 .page :is(section, details, header)[id] {
   scroll-margin-top: 6rem;
 }
-.page select,
-.yearButton {
+.page select {
   max-width: 100%;
   min-height: 2.5rem;
   padding: 0.5rem 0.7rem;
@@ -95,9 +90,31 @@
   color: #183e34;
   cursor: pointer;
 }
-.yearButton[aria-pressed='true'] {
-  background: #075344;
-  color: white;
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.choices button,
+.yearButton {
+  cursor: pointer;
+  min-height: 2.5rem;
+  color: #515e59;
+  font-size: 0.9375rem;
+}
+.yearButton {
+  padding-inline: 0.45rem;
+}
+.choices button:is(:hover, [aria-pressed='true']),
+.yearButton:is(:hover, [aria-pressed='true']) {
+  color: #075344;
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+  text-decoration-thickness: 2px;
+}
+.page tbody tr:nth-child(odd) {
+  background: #f6f8f6;
 }
 .page table {
   width: 100%;
@@ -110,7 +127,6 @@
   margin: 0.75rem 0;
 }
 .page :is(td, th) {
-  border-bottom: 1px solid #d4ddd9;
   padding: 0.5rem 0.35rem;
 }
 .page summary {

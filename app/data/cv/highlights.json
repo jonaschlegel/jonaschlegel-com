@@ -299,13 +299,16 @@
   },
   {
     "id": "indigo-consultancy",
-    "date": "2026",
+    "date": "From June 2026",
+    "endDate": "Present",
+    "status": "ongoing",
+    "organisation": "archaeoINK",
     "category": "Consultancy",
-    "title": "External consultancy for Project INDIGO",
-    "description": "Advised on terminology and knowledge management after the original research appointment.",
+    "title": "INDIGO 2.0 consultancy through archaeoINK",
+    "description": "Occasional advice on terminology and knowledge management.",
     "roles": ["External consultant"],
     "evidence": "Self-reported",
-    "project": "Project INDIGO",
+    "project": "INDIGO 2.0",
     "url": "https://projectindigo.eu/"
   },
   {

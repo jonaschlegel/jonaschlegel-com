@@ -1,13 +1,13 @@
-import type { ReactNode } from 'react';
 import github from '../../data/github-public.json';
 import { snapshots } from '../../data/impact-records';
-import type { ImpactRecord } from '../../data/impact-model';
 
 export function Bibliometrics({ data }: { data: ImpactData }) {
   const history = snapshots(data);
   return (
-    <section className="mt-6" id="citations">
-      <h3 className="font-semibold">Citation sources</h3>
+    <details id="citations">
+      <summary>
+        <span>Citation sources</span>
+      </summary>
       <div className="overflow-x-auto">
         <table>
           <caption>
@@ -58,7 +58,7 @@ export function Bibliometrics({ data }: { data: ImpactData }) {
         Google Scholar’s i10-index counts works cited at least ten times. Counts
         from other databases are kept separate.
       </p>
-    </section>
+    </details>
   );
 }
 
@@ -137,109 +137,60 @@ export function GithubActivity() {
   );
 }
 
-export function FundingAndSources({
-  data,
-  records,
-  children,
-}: {
-  data: ImpactData;
-  records: ImpactRecord[];
-  children: ReactNode;
-}) {
-  const grants = records.filter((r) => r.funding);
+export function Audience({ data }: { data: ImpactData }) {
   return (
-    <>
-      <section id="funding">
-        <h2 className="font-merriweather text-2xl font-semibold">
-          Funding and crowdfunding
-        </h2>
-        <div className="overflow-x-auto">
-          <table>
-            <caption>Public decisions and campaigns</caption>
-            <thead>
-              <tr>
-                <th>Year</th>
-                <th>Programme</th>
-                <th>Role</th>
-                <th>Outcome</th>
-              </tr>
-            </thead>
-            <tbody>
-              {grants.map((r) => (
-                <tr key={r.id}>
-                  <td>{r.date}</td>
+    <section id="audience">
+      <h2 className="font-merriweather text-2xl font-semibold">
+        Audience snapshots
+      </h2>
+      <div className="overflow-x-auto">
+        <table>
+          <caption>
+            Followers by account. The same person may follow several accounts.
+          </caption>
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th>Earlier</th>
+              <th>Latest</th>
+              <th>Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.current.digitalPresence.platformMetrics.map((m) => {
+              const before = data.socialHistory
+                .filter((s) => s.platformId === m.platformId)
+                .sort((a, b) => b.date.localeCompare(a.date))[0];
+              const delta =
+                before && m.followers != null
+                  ? m.followers - before.followers
+                  : null;
+              return (
+                <tr key={m.platformId}>
                   <th scope="row">
-                    <a href={r.url} className="underline">
-                      {r.title}
-                    </a>
+                    {data.platforms.find((p) => p.id === m.platformId)?.name}
                   </th>
-                  <td>{r.funding?.role}</td>
-                  <td>{r.funding?.status}</td>
+                  <td>
+                    {before ? `${before.followers} · ${before.date}` : '—'}
+                  </td>
+                  <td>
+                    {m.followers} · {m.recordedAt ?? 'Undated'}
+                  </td>
+                  <td>
+                    {delta !== null && before
+                      ? `${delta > 0 ? '+' : ''}${delta}${before.followers ? ' (' + ((100 * delta) / before.followers).toFixed(1) + '%)' : ''}`
+                      : '—'}
+                  </td>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-sm">
-          The start-up grant supported my practice. The crowdfunding campaign
-          did not reach its target. No amount or application success rate is
-          reported.
-        </p>
-      </section>
-      <section id="audience">
-        <h2 className="font-merriweather text-2xl font-semibold">
-          Audience snapshots
-        </h2>
-        <div className="overflow-x-auto">
-          <table>
-            <caption>
-              Followers by account. The same person may follow several accounts.
-            </caption>
-            <thead>
-              <tr>
-                <th>Channel</th>
-                <th>Earlier</th>
-                <th>Latest</th>
-                <th>Change</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.current.digitalPresence.platformMetrics.map((m) => {
-                const before = data.socialHistory
-                  .filter((s) => s.platformId === m.platformId)
-                  .sort((a, b) => b.date.localeCompare(a.date))[0];
-                const delta =
-                  before && m.followers != null
-                    ? m.followers - before.followers
-                    : null;
-                return (
-                  <tr key={m.platformId}>
-                    <th scope="row">
-                      {data.platforms.find((p) => p.id === m.platformId)?.name}
-                    </th>
-                    <td>
-                      {before ? `${before.followers} · ${before.date}` : '—'}
-                    </td>
-                    <td>
-                      {m.followers} · {m.recordedAt ?? 'Undated'}
-                    </td>
-                    <td>
-                      {delta !== null && before
-                        ? `${delta > 0 ? '+' : ''}${delta}${before.followers ? ' (' + ((100 * delta) / before.followers).toFixed(1) + '%)' : ''}`
-                        : '—'}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-sm">
-          {data.current.sciComm.newsletterSubscribers} newsletter subscribers.
-          Snapshot dates do not support a monthly growth series.
-        </p>
-      </section>
-      {children}
-    </>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-sm">
+        {data.current.sciComm.newsletterSubscribers} newsletter subscribers.
+        Snapshot dates do not support a monthly growth series.
+      </p>
+    </section>
   );
 }

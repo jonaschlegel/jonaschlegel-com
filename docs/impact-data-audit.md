@@ -34,7 +34,7 @@ Internal maintenance report. Generated with `node scripts/impact-audit.mjs`. Do 
 - 2025 · GLOBALISE Research Portal · Interface designer
 - 2026 · GLOBALISE portal development · Developer
 - 2026 · Map Annotation Tool · Sub-project coordinator
-- 2026 · External consultancy for Project INDIGO · External consultant
+- From June 2026 · INDIGO 2.0 consultancy through archaeoINK · External consultant
 - 2026 · Adventuress Archaeology cover commissions · Illustrator
 - 29 November 2026 · Sranan Story Collective launch · Contributor
 
@@ -139,7 +139,7 @@ Internal maintenance report. Generated with `node scripts/impact-audit.mjs`. Do 
 | GLOBALISE portal development | Independent evidence for personal role | Medium | Organiser or project record |
 | Map Annotation Tool | Source URL | Medium | Original record |
 | Map Annotation Tool | Independent evidence for personal role | Medium | Organiser or project record |
-| External consultancy for Project INDIGO | Independent evidence for personal role | Medium | Organiser or project record |
+| INDIGO 2.0 consultancy through archaeoINK | Independent evidence for personal role | Medium | Organiser or project record |
 | Adventuress Archaeology cover commissions | Independent evidence for personal role | Medium | Organiser or project record |
 | Adventuress Archaeology cover commissions | Commissioning organisation and published issue links | Medium | Magazine credits |
 | Montlingerberg · Montlingerberg, Switzerland | Project dates | Medium | Field report |

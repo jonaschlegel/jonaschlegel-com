@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
   areas,
   areaKeys,
+  careerRows,
   distinct,
   during,
   isResearch,
@@ -180,4 +181,42 @@ await test('Scholar snapshots and linked work citations reconcile independently 
     ),
     3,
   );
+});
+
+await test('career rows combine appointments and HTW fieldwork without filling gaps', () => {
+  const role = {
+    source: 'position',
+    type: 'Appointment',
+    organisation:
+      'Ludwig Boltzmann Institute for Archaeological Prospection and Virtual Archaeology',
+  };
+  const htw = 'Hochschule für Technik und Wirtschaft';
+  const rows = careerRows([
+    record({ ...role, title: 'Researcher', date: '2018', endDate: '2023' }),
+    record({
+      ...role,
+      title: 'Student Assistant',
+      date: '2017',
+      endDate: '2018',
+    }),
+    record({
+      ...role,
+      title: 'Student Assistant',
+      organisation: htw + ', Berlin, Germany',
+      date: '2014',
+    }),
+    record({
+      source: 'project',
+      type: 'Project',
+      organisation: htw + ' / Freie Universität',
+      date: '2017',
+    }),
+  ]);
+  assert.deepEqual(
+    rows.map((row) => row.label),
+    ['LBI ArchPro', 'HTW Berlin'],
+  );
+  assert.equal(rows[0].years.size, 7);
+  assert.equal(rows[0].roles.size, 2);
+  assert.deepEqual([...rows[1].years], [2014, 2017]);
 });

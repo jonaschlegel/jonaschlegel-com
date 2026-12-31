@@ -99,34 +99,37 @@ export default function ActivityMap({ items }: { items: ImpactRecord[] }) {
         Collaborations and locations
       </h2>
       <p>
-        {countries.size} countries linked to recorded activities. Venue and
-        institutional locations do not establish travel. Remote contributions
-        appear in the list only.
+        {countries.size} countries represented. Locations include institutions
+        and venues, even for remote work.
       </p>
-      <div className="my-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
-        {facets.map((key) => (
-          <label key={key}>
-            {key}
-            <select
-              className="block w-full"
-              value={filters[key] ?? ''}
-              onChange={(e) =>
-                setFilters({ ...filters, [key]: e.target.value })
-              }
-            >
-              <option value="">All</option>
-              {Array.from(
-                new Set(all.flatMap((r) => values(r, key)).filter(Boolean)),
-              )
-                .sort()
-                .map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-            </select>
-          </label>
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-4 text-sm">
+      <details>
+        <summary>
+          <span>Filter locations</span>
+        </summary>
+        <div className="my-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+          {facets.map((key) => (
+            <label key={key}>
+              {key}
+              <select
+                className="block w-full"
+                value={filters[key] ?? ''}
+                onChange={(e) =>
+                  setFilters({ ...filters, [key]: e.target.value })
+                }
+              >
+                <option value="">All</option>
+                {Array.from(
+                  new Set(all.flatMap((r) => values(r, key)).filter(Boolean)),
+                )
+                  .sort()
+                  .map((option) => (
+                    <option key={option}>{option}</option>
+                  ))}
+              </select>
+            </label>
+          ))}
+        </div>
+
         <button
           className="cursor-pointer underline"
           onClick={() => setFilters({})}
@@ -134,6 +137,8 @@ export default function ActivityMap({ items }: { items: ImpactRecord[] }) {
         >
           Clear location filters
         </button>
+      </details>
+      <div className="text-sm">
         <button
           className="cursor-pointer underline"
           type="button"
