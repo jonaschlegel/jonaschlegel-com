@@ -3,23 +3,23 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import PublicationsTimeline from '../components/impact/PublicationsTimeline';
+import Image from 'next/image';
+import ImpactExplorer from '../components/impact/ImpactExplorer';
 import {
-  buildCoverage,
-  collectCvProjects,
-  outputProfile,
-} from '../data/impact-coverage';
-import {
-  buildPublicationTimeline,
-  collectMedia,
-  derivePublicationCounts,
-  type PublicationRecord,
-} from '../data/impact-utils';
+  Bibliometrics,
+  FundingAndSources,
+  GithubActivity,
+} from '../components/impact/ImpactSources';
+import { dashboardRecords } from '../data/impact-records';
+import { method, contributionWeights, pointLabels } from '../data/impact-model';
+import cover from '../images/archive/adventuress-cover.jpg';
+import survey from '../images/archive/geophysical-prospection.webp';
+import suriname from '../images/archive/suriname-tijdmachine-1.webp';
+import reunions from '../images/archive/necessary-reunions.png';
+import hub from '../images/archive/pastforwardhub-1.webp';
 import blog from '../data/archaeoink-blog.json';
 import posts from '../data/archaeoink-posts.json';
-import education from '../data/cv/educational-experience.json';
-import jobs from '../data/cv/work-experience.json';
-import highlights from '../data/cv/highlights.json';
+
 import { generateImpactOGImageUrl } from '../lib/og-utils';
 import { generateSEOMetadata } from '../lib/seo';
 
@@ -46,64 +46,56 @@ export const metadata: Metadata = generateSEOMetadata({
 /** Impact dashboard page showing multi-dimensional academic and professional impact. */
 const ImpactPage = async () => {
   const dataPath = path.join(process.cwd(), 'app/data/impact.json');
-  const pubsPath = path.join(process.cwd(), 'app/data/cv/publications.json');
-  const [impactRaw, pubsRaw] = await Promise.all([
-    fs.readFile(dataPath, 'utf8'),
-    fs.readFile(pubsPath, 'utf8'),
-  ]);
-  const impactData: ImpactData = JSON.parse(impactRaw);
-  const publications: PublicationRecord[] = JSON.parse(pubsRaw);
-
-  const { current, platforms, guestAppearances, lastUpdated } = impactData;
-  const media = collectMedia(
-    publications,
-    [...blog, ...posts],
-    guestAppearances,
+  const impactData: ImpactData = JSON.parse(
+    await fs.readFile(dataPath, 'utf8'),
   );
-  const workProjects = collectCvProjects(jobs);
-  const studyProjects = collectCvProjects(education);
-  const projects = [...workProjects, ...studyProjects];
-  const coverage = buildCoverage(
-    Number(lastUpdated.slice(0, 4)),
-    publications,
-    [...highlights, ...impactData.instagramChallenges],
-    media,
-    projects.flatMap((project) =>
-      project.startDate && project.endDate
-        ? [
-            {
-              ...project,
-              startDate: project.startDate,
-              endDate: project.endDate,
-            },
-          ]
-        : [],
-    ),
-  );
-  const profile = outputProfile(coverage);
-  const areaMax = Math.max(
-    1,
-    ...profile.rows.flatMap((row) =>
-      row.cells.map((cell) => cell.items.length),
-    ),
-  );
-  const counts = derivePublicationCounts(publications);
+  const { platforms, current, lastUpdated, guestAppearances } = impactData;
   const social = current.digitalPresence.platformMetrics;
-  const followers = social.reduce(
-    (sum, item) => sum + (item.followers ?? 0),
-    0,
-  );
-  const outcomes = highlights.filter((item) =>
-    ['Individual grant', 'Recognition', 'Workshop'].includes(item.category),
-  );
-  const timeline = buildPublicationTimeline([...publications, ...media]);
-  const heading = 'font-merriweather text-2xl font-semibold mb-4';
+  const records = dashboardRecords(impactData);
   const link = 'text-primary-green underline underline-offset-4';
+  const heading = 'font-merriweather text-2xl font-semibold mb-4';
   const stats = [
-    ['Citations', current.academic.totalCitations, 'Google Scholar'],
-    ['Podcast episodes', counts.podcastEpisodes, 'Things We Threw Away'],
-    ['Public repositories', current.openSource.publicRepos, 'GitHub'],
-    ['Followers', followers, 'Across six accounts'],
+    ['Google Scholar citations', current.academic.totalCitations],
+    ['h-index', current.academic.hIndex],
+    ['i10-index', current.academic.i10Index],
+    ['Public repositories', current.openSource.publicRepos],
+  ] as const;
+  const gallery = [
+    [
+      survey,
+      'Geophysical survey map',
+      'Geophysical prospection',
+      '/projects/geophysical-prospection-study',
+      'First author · interpretation and maps',
+    ],
+    [
+      reunions,
+      'Historical map annotation interface',
+      'Necessary Reunions',
+      '/projects/necessary-reunions',
+      'Development · IIIF and linked data',
+    ],
+    [
+      cover,
+      'Women in archaeology across time',
+      'Adventuress Archaeology',
+      '/projects/adventuress-cover',
+      'Cover design · research and illustration',
+    ],
+    [
+      hub,
+      'PastForwardHub platform',
+      'PastForwardHub',
+      'https://pastforwardhub.com/',
+      'Co-founder · design and development',
+    ],
+    [
+      suriname,
+      'Suriname Time Machine research interface',
+      'Suriname Time Machine',
+      'https://surinametijdmachine.org/',
+      'Community mapping · heritage data',
+    ],
   ] as const;
   const structuredData = {
     '@context': 'https://schema.org',
@@ -113,8 +105,7 @@ const ImpactPage = async () => {
     mainEntity: {
       '@type': 'Person',
       name: 'Jona Schlegel',
-      jobTitle:
-        'Freelance Archaeological Illustrator & Archaeology Web Developer',
+      jobTitle: 'Researcher and archaeological illustrator',
       url: 'https://jonaschlegel.com',
       sameAs: platforms.filter((p) => p.url).map((p) => p.url),
     },
@@ -147,181 +138,146 @@ const ImpactPage = async () => {
           </p>
         </header>
 
-        <section aria-label="Work and reach">
-          <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {stats.map(([name, value, source]) => (
-              <div
-                key={name}
-                className="flex flex-col rounded-lg bg-primary-cream p-4"
-              >
-                <dt className="font-semibold">{name}</dt>
-                <dd className="order-first text-3xl font-bold tabular-nums">
-                  {value.toLocaleString('en-GB')}
-                </dd>
-                <dd className="text-sm text-gray-600">{source}</dd>
+        <nav
+          aria-label="Impact sections"
+          className="flex flex-wrap gap-x-5 gap-y-3 text-sm"
+        >
+          {Object.entries({
+            overview: 'Overview',
+            career: 'Career',
+            areas: 'Areas',
+            development: 'Trends',
+            research: 'Research',
+            independence: 'Independence',
+            leadership: 'Leadership',
+            teaching: 'Teaching',
+            digital: 'Software',
+            design: 'Illustration',
+            communication: 'Media',
+            community: 'Community',
+            locations: 'Locations',
+            selected: 'Highlights',
+            methods: 'Methods',
+          }).map(([id, label]) => (
+            <a key={id} className={link} href={'#' + id}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <section aria-label="Latest figures">
+          <p className="mb-4 text-lg">
+            I work across archaeology, digital humanities and illustration, from
+            field surveys to research tools and public workshops.
+          </p>
+          <dl className="grid grid-cols-2 gap-4 bg-primary-cream p-5 sm:grid-cols-4">
+            {stats.map(([label, value]) => (
+              <div key={label} className="flex flex-col">
+                <dt className="text-sm">{label}</dt>
+                <dd className="order-first text-3xl font-bold">{value}</dd>
               </div>
             ))}
           </dl>
-          <p className="my-4 text-sm text-gray-600">
-            Google Scholar, GitHub, Instagram, Bluesky and Mastodon updated in
-            December 2026. Other figures are older. Followers may overlap.
+          <p className="mt-2 text-xs text-gray-600">
+            Latest platform snapshots · all years
           </p>
         </section>
-        <PublicationsTimeline
-          timeline={timeline}
+        <ImpactExplorer
+          records={records}
           citations={impactData.citationHistory}
-          source={platforms.find((p) => p.id === 'google-scholar')?.url}
-        />
-        <section>
-          <h2 className={heading}>
-            Work by area, {profile.years[0]}–{profile.years.at(-1)}
-          </h2>
-          <p className="mb-5 text-sm text-gray-600">
-            Each chart uses the same scale. Projects count in their first
-            recorded year in this period and may appear in several areas. Grants
-            and awards are excluded.
-          </p>
-          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-            {profile.rows.map((row) => (
-              <figure key={row.area} className="border-t border-gray-200 pt-3">
-                <figcaption className="flex justify-between text-sm font-semibold">
-                  {row.label}
-                  <span>{row.count} total</span>
-                </figcaption>
-                <div className="mt-6 flex text-center text-xs tabular-nums">
-                  {row.cells.map((cell) => (
-                    <div key={cell.year} className="flex-1">
-                      <span className="sr-only">
-                        {cell.year} contributions:{' '}
-                      </span>
-                      <span className="relative block h-24 border-b border-gray-300">
-                        <span
-                          className="absolute inset-x-[20%] bottom-0 rounded-t-sm bg-emerald-800"
-                          style={{
-                            height: `${(100 * cell.items.length) / areaMax}%`,
-                          }}
-                        >
-                          <span className="absolute inset-x-0 bottom-full mb-1 font-semibold">
-                            {cell.items.length}
-                          </span>
-                        </span>
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="mt-1 block text-gray-600"
-                      >
-                        {cell.year}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </figure>
-            ))}
-          </div>
-        </section>
-        <section>
-          <h2 className={heading}>Selected contributions and recognition</h2>
-          <ul className="grid gap-5 sm:grid-cols-3">
-            {outcomes.map((item) => (
-              <li key={item.title} className="border-t border-gray-300 pt-3">
-                <p className="mb-1 text-sm text-gray-600">
-                  {item.category} · {item.date.slice(-4)}
+          asOf={Number(lastUpdated.slice(0, 4))}
+        >
+          <Bibliometrics data={impactData} />
+        </ImpactExplorer>
+        <GithubActivity />
+        <FundingAndSources data={impactData} records={records}>
+          <section id="selected">
+            <h2 className={heading}>Selected work and recognition</h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {gallery.map(([src, alt, title, url, description]) => (
+                <figure key={title}>
+                  <Image
+                    src={src}
+                    alt={alt}
+                    className="mb-3 aspect-[3/2] w-full object-contain bg-primary-cream"
+                    sizes="(max-width: 640px) 90vw, 300px"
+                  />
+                  <figcaption>
+                    <a href={url} className={link}>
+                      {title}
+                    </a>
+                    <p className="mt-1 text-sm">{description}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            {records
+              .filter((r) => r.type === 'Recognition')
+              .map((r) => (
+                <p key={r.id} className="mt-5">
+                  <a className={link} href={r.url}>
+                    {r.title}
+                  </a>{' '}
+                  · {r.description}
                 </p>
-                <a className={link} href={item.url}>
-                  {item.title}
-                </a>
-                {item.category !== 'Individual grant' && (
-                  <p className="mt-2 text-sm">{item.description}</p>
-                )}
-              </li>
+              ))}
+          </section>
+        </FundingAndSources>
+        {impactData.targets.visible && (
+          <section id="plans">
+            <h2 className={heading}>Plans for {impactData.targets.year}</h2>
+            {Object.entries(impactData.targets.goals).map(([name, value]) => (
+              <p key={name}>
+                {name} · {value}
+              </p>
             ))}
-          </ul>
+          </section>
+        )}
+        <section id="methods">
+          <h2 className={heading}>Sources and methods</h2>
+          <div className="max-w-3xl space-y-3 text-sm">
+            <p>
+              The CV supplies publications, employment and projects. Roles come
+              from documented credits or my own account. Author order alone does
+              not establish a role. A project can have several roles. Each
+              linked event counts once in the event total.
+            </p>
+            <p>
+              Model {method.version} measures progress against proposed personal
+              reference levels for {method.from}–{method.to}. For each available
+              indicator, divide the recorded value by its target and cap at
+              100%. Average within each area, then average the areas using the
+              selected weights. Missing indicators carry no weight. Coverage
+              measures available data, not confidence or academic standing.
+            </p>
+            <p>
+              Years with no entries show no recorded activity. Undated projects
+              appear only under all years. Teams share project outcomes. Plans,
+              unconfirmed claims and private information are excluded.
+            </p>
+          </div>
+          <details>
+            <summary>
+              <span>Research contribution weights</span>
+            </summary>
+            <p className="text-sm">
+              Articles need an explicit peer-review status and authorship
+              credit. Digital outputs can contribute to both research and
+              software indicators.
+            </p>
+            <div className="grid gap-2 text-sm sm:grid-cols-3">
+              {Object.entries(contributionWeights).map(([key, n]) => (
+                <div key={key}>
+                  {pointLabels[key as keyof typeof pointLabels]} · {n}
+                </div>
+              ))}
+            </div>
+          </details>
         </section>
-        <section>
-          <h2 className={heading}>Projects across my career</h2>
-          <p className="mb-3">
-            The CV lists {workProjects.length} project entries from work and{' '}
-            {studyProjects.length} from education, including field seasons,
-            teaching and software development.
-          </p>
-          <p className="text-sm text-gray-600">
-            {projects.filter((project) => !project.startDate).length} entries
-            have no project date and are excluded from yearly counts.{' '}
-            <a href="#cv-projects" className={link}>
-              View all {projects.length} entries
-            </a>
-          </p>
-        </section>
-
         <details>
           <summary>
-            <span>Sources and individual records</span>
+            <span>Platform sources and media links</span>
           </summary>
           <div className="grid gap-8 sm:grid-cols-2">
-            <section id="cv-projects" className="scroll-mt-24 sm:col-span-2">
-              <h3 className="mb-3 font-semibold">CV projects</h3>
-              <div className="grid gap-6 sm:grid-cols-2">
-                {[
-                  { label: 'Work', entries: workProjects },
-                  { label: 'Education', entries: studyProjects },
-                ].map((group) => (
-                  <div key={group.label}>
-                    <h4 className="mb-2 font-semibold">{group.label}</h4>
-                    <ul className="space-y-3 text-sm">
-                      {group.entries.map((project) => (
-                        <li
-                          key={[
-                            project.title,
-                            project.location,
-                            project.startDate,
-                          ].join('|')}
-                        >
-                          {project.url ? (
-                            <a className={link} href={project.url}>
-                              {project.title}
-                            </a>
-                          ) : (
-                            <strong>{project.title}</strong>
-                          )}
-                          <p className="text-gray-600">
-                            {project.location}
-                            {project.startDate && ` · ${project.startDate}`}
-                            {project.endDate &&
-                              project.endDate !== project.startDate &&
-                              ` – ${project.endDate}`}
-                          </p>
-                          {project['role(s)']?.join(', ')}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </section>
-            {profile.rows.map((row) => (
-              <section key={row.area}>
-                <h3 className="mb-2 font-semibold">{row.label}</h3>
-                <ul className="space-y-2 text-sm">
-                  {row.cells
-                    .slice()
-                    .reverse()
-                    .flatMap((cell) =>
-                      cell.items.map((item) => (
-                        <li key={item.title}>
-                          {cell.year} ·{' '}
-                          {item.url ? (
-                            <a className={link} href={item.url}>
-                              {item.title}
-                            </a>
-                          ) : (
-                            item.title
-                          )}
-                        </li>
-                      )),
-                    )}
-                </ul>
-              </section>
-            ))}
             {Object.entries({
               academic: 'Research profiles',
               social: 'Social accounts',

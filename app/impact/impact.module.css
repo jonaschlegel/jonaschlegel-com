@@ -80,3 +80,45 @@
 .page details:has(:target)::details-content {
   transition: none;
 }
+
+.page :is(section, details, header)[id] {
+  scroll-margin-top: 6rem;
+}
+.page select,
+.yearButton {
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #bfcbc6;
+  border-radius: 0.4rem;
+  background: white;
+  color: #183e34;
+  cursor: pointer;
+}
+.yearButton[aria-pressed='true'] {
+  background: #075344;
+  color: white;
+}
+.page table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.page caption {
+  text-align: left;
+  margin: 0.75rem 0;
+}
+.page :is(td, th) {
+  border-bottom: 1px solid #d4ddd9;
+  padding: 0.5rem 0.35rem;
+}
+.page summary {
+  overflow-wrap: anywhere;
+}
+.page article {
+  overflow-wrap: anywhere;
+}
+.page section {
+  min-width: 0;
+}

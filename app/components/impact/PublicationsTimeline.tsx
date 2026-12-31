@@ -224,9 +224,40 @@ export default function PublicationsTimeline({
           <a href={source} className="underline">
             Google Scholar
           </a>{' '}
-          citation history starts in {citationStart}. Blank years have no
-          citation data.
+          {citations.length
+            ? `citations shown from ${citationStart}. Running totals start in the selected period.`
+            : 'has no citation data for this period.'}
         </p>
+        <details>
+          <summary>
+            <span>Chart data</span>
+          </summary>
+          <div className="overflow-x-auto">
+            <table>
+              <caption>
+                {mode === 'annual'
+                  ? 'Annual figures'
+                  : 'Running totals in this period'}
+              </caption>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Outputs</th>
+                  <th>Citations</th>
+                </tr>
+              </thead>
+              <tbody>
+                {outputs.map((row, i) => (
+                  <tr key={row.year}>
+                    <th scope="row">{row.year}</th>
+                    <td>{row.value}</td>
+                    <td>{references[i]?.value ?? 'Unknown'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
   );

@@ -1,13 +1,34 @@
 {
   "lastUpdated": "2026-12-31",
   "citationHistory": [
-    { "year": 2020, "total": 1 },
-    { "year": 2021, "total": 1 },
-    { "year": 2022, "total": 5 },
-    { "year": 2023, "total": 18 },
-    { "year": 2024, "total": 18 },
-    { "year": 2025, "total": 17 },
-    { "year": 2026, "total": 10 }
+    {
+      "year": 2020,
+      "total": 1
+    },
+    {
+      "year": 2021,
+      "total": 1
+    },
+    {
+      "year": 2022,
+      "total": 5
+    },
+    {
+      "year": 2023,
+      "total": 18
+    },
+    {
+      "year": 2024,
+      "total": 18
+    },
+    {
+      "year": 2025,
+      "total": 17
+    },
+    {
+      "year": 2026,
+      "total": 10
+    }
   ],
   "instagramChallenges": [
     {
@@ -266,7 +287,6 @@
       "publications": 17,
       "Citation statement received": 25,
       "Citation statement given": 47,
-
       "active": true
     },
     {
@@ -481,12 +501,31 @@
           "platformId": "instagram-archaeoink",
           "followers": 3217,
           "posts": 498,
-          "likes": 0
+          "likes": 0,
+          "recordedAt": "2026-12-26"
         },
-        { "platformId": "bluesky", "followers": 3720, "posts": 186 },
-        { "platformId": "twitter", "followers": 322, "posts": 528 },
-        { "platformId": "linkedin", "followers": 713, "posts": 12 },
-        { "platformId": "mastodon", "followers": 26, "posts": 40 },
+        {
+          "platformId": "bluesky",
+          "followers": 3720,
+          "posts": 186,
+          "recordedAt": "2026-12-26"
+        },
+        {
+          "platformId": "twitter",
+          "followers": 322,
+          "posts": 528
+        },
+        {
+          "platformId": "linkedin",
+          "followers": 713,
+          "posts": 12
+        },
+        {
+          "platformId": "mastodon",
+          "followers": 26,
+          "posts": 40,
+          "recordedAt": "2026-12-26"
+        },
         {
           "platformId": "behance",
           "followers": 2,
@@ -545,11 +584,31 @@
             "posts": 0,
             "likes": 0
           },
-          { "platformId": "bluesky", "followers": 0, "posts": 0 },
-          { "platformId": "twitter", "followers": 0, "posts": 0 },
-          { "platformId": "linkedin", "followers": 0, "posts": 0 },
-          { "platformId": "mastodon", "followers": 0, "posts": 0 },
-          { "platformId": "behance", "followers": 0, "views": 0 }
+          {
+            "platformId": "bluesky",
+            "followers": 0,
+            "posts": 0
+          },
+          {
+            "platformId": "twitter",
+            "followers": 0,
+            "posts": 0
+          },
+          {
+            "platformId": "linkedin",
+            "followers": 0,
+            "posts": 0
+          },
+          {
+            "platformId": "mastodon",
+            "followers": 0,
+            "posts": 0
+          },
+          {
+            "platformId": "behance",
+            "followers": 0,
+            "views": 0
+          }
         ]
       },
       "community": {
@@ -574,47 +633,192 @@
   ],
   "scoringThresholds": {
     "academic": [
-      { "metric": "hIndex", "min": 0, "max": 15, "weight": 0.25 },
-      { "metric": "totalCitations", "min": 0, "max": 200, "weight": 0.2 },
-      { "metric": "totalPublications", "min": 0, "max": 20, "weight": 0.2 },
+      {
+        "metric": "hIndex",
+        "min": 0,
+        "max": 15,
+        "weight": 0.25
+      },
+      {
+        "metric": "totalCitations",
+        "min": 0,
+        "max": 200,
+        "weight": 0.2
+      },
+      {
+        "metric": "totalPublications",
+        "min": 0,
+        "max": 20,
+        "weight": 0.2
+      },
       {
         "metric": "conferencesPresentations",
         "min": 0,
         "max": 15,
         "weight": 0.15
       },
-      { "metric": "collaborators", "min": 0, "max": 30, "weight": 0.2 }
+      {
+        "metric": "collaborators",
+        "min": 0,
+        "max": 30,
+        "weight": 0.2
+      }
     ],
     "sciComm": [
-      { "metric": "podcastEpisodes", "min": 0, "max": 50, "weight": 0.25 },
-      { "metric": "podcastSubscribers", "min": 0, "max": 500, "weight": 0.2 },
-      { "metric": "blogPosts", "min": 0, "max": 50, "weight": 0.15 },
+      {
+        "metric": "podcastEpisodes",
+        "min": 0,
+        "max": 50,
+        "weight": 0.25
+      },
+      {
+        "metric": "podcastSubscribers",
+        "min": 0,
+        "max": 500,
+        "weight": 0.2
+      },
+      {
+        "metric": "blogPosts",
+        "min": 0,
+        "max": 50,
+        "weight": 0.15
+      },
       {
         "metric": "newsletterSubscribers",
         "min": 0,
         "max": 1000,
         "weight": 0.2
       },
-      { "metric": "guestAppearances", "min": 0, "max": 10, "weight": 0.2 }
+      {
+        "metric": "guestAppearances",
+        "min": 0,
+        "max": 10,
+        "weight": 0.2
+      }
     ],
     "digitalPresence": [
-      { "metric": "totalFollowers", "min": 0, "max": 5000, "weight": 0.5 },
-      { "metric": "totalPlatforms", "min": 0, "max": 10, "weight": 0.5 }
+      {
+        "metric": "totalFollowers",
+        "min": 0,
+        "max": 5000,
+        "weight": 0.5
+      },
+      {
+        "metric": "totalPlatforms",
+        "min": 0,
+        "max": 10,
+        "weight": 0.5
+      }
     ],
     "community": [
-      { "metric": "eventsOrganized", "min": 0, "max": 10, "weight": 0.4 },
-      { "metric": "communityMembers", "min": 0, "max": 500, "weight": 0.6 }
+      {
+        "metric": "eventsOrganized",
+        "min": 0,
+        "max": 10,
+        "weight": 0.4
+      },
+      {
+        "metric": "communityMembers",
+        "min": 0,
+        "max": 500,
+        "weight": 0.6
+      }
     ],
     "creative": [
-      { "metric": "productsListed", "min": 0, "max": 50, "weight": 0.4 },
-      { "metric": "supporters", "min": 0, "max": 100, "weight": 0.3 },
-      { "metric": "projects", "min": 0, "max": 20, "weight": 0.3 }
+      {
+        "metric": "productsListed",
+        "min": 0,
+        "max": 50,
+        "weight": 0.4
+      },
+      {
+        "metric": "supporters",
+        "min": 0,
+        "max": 100,
+        "weight": 0.3
+      },
+      {
+        "metric": "projects",
+        "min": 0,
+        "max": 20,
+        "weight": 0.3
+      }
     ],
     "openSource": [
-      { "metric": "publicRepos", "min": 0, "max": 30, "weight": 0.3 },
-      { "metric": "stars", "min": 0, "max": 100, "weight": 0.3 },
-      { "metric": "contributions", "min": 0, "max": 500, "weight": 0.25 },
-      { "metric": "forks", "min": 0, "max": 50, "weight": 0.15 }
+      {
+        "metric": "publicRepos",
+        "min": 0,
+        "max": 30,
+        "weight": 0.3
+      },
+      {
+        "metric": "stars",
+        "min": 0,
+        "max": 100,
+        "weight": 0.3
+      },
+      {
+        "metric": "contributions",
+        "min": 0,
+        "max": 500,
+        "weight": 0.25
+      },
+      {
+        "metric": "forks",
+        "min": 0,
+        "max": 50,
+        "weight": 0.15
+      }
     ]
-  }
+  },
+  "bibliometrics": [
+    {
+      "platform": "google-scholar",
+      "recordedAt": "2026-12-26",
+      "publications": 33,
+      "citations": 69,
+      "hIndex": 5,
+      "i10Index": 3
+    },
+    {
+      "platform": "openalex",
+      "recordedAt": "2026-12-31",
+      "publications": 34,
+      "citations": 75,
+      "hIndex": 5,
+      "i10Index": 2,
+      "sourceUrl": "https://openalex.org/A5070976567"
+    }
+  ],
+  "targets": {
+    "visible": false,
+    "year": 2027,
+    "goals": {
+      "First-author research article": 1,
+      "Research funding application": 1,
+      "Map Annotation Tool implementation": 1,
+      "Instagram followers": 5000,
+      "Research blog articles": 12,
+      "Illustration commissions": "Ongoing",
+      "Independent research development": "Ongoing",
+      "International research collaborations": "Planned"
+    }
+  },
+  "socialHistory": [
+    {
+      "platformId": "instagram-archaeoink",
+      "date": "2026-04-11",
+      "followers": 2641
+    },
+    {
+      "platformId": "bluesky",
+      "date": "2026-04-11",
+      "followers": 3672
+    },
+    {
+      "platformId": "mastodon",
+      "date": "2026-04-11",
+      "followers": 24
+    }
+  ]
 }

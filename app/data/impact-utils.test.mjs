@@ -186,8 +186,9 @@ await test('profile counts distinct projects and appearances across six areas', 
   const titles = writing.cells.flatMap((c) =>
     c.items.map((item) => item.title),
   );
-  for (const guest of data.guestAppearances)
+  for (const guest of data.guestAppearances) {
     assert.ok(titles.includes(guest.title));
+  }
 });
 
 await test('funding and prizes stay separate from recorded outputs', async () => {

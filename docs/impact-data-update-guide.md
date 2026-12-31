@@ -195,19 +195,20 @@ Update `citationHistory` with annual counts in ascending year order. Include mea
 
 ---
 
-## Work by area and funding
+## Dashboard architecture
 
-The table use distinct records per area over the five calendar years ending in `lastUpdated`. A continuing project appears in its first year in the window. The same work can appear in several areas. Avoid summing across areas.
+The public record list is built on the server by `app/data/impact-records.ts`. It joins the CV bibliography, highlights, employment and education projects, the two writing archives, guest episodes and Instagram challenges. Keep the originals authoritative. The public interface receives a projected record, never raw snapshots or private financial data.
 
-Record grants received personally in CV highlights under `Individual grant`. Describe contributions to other funded projects as work credits only. Grants and awards do not increase output counts.
+- Add stable IDs once and keep them on subsequent edits. Assign an `eventId` for several roles at one event, `workId` for presentations of the same work, and `relatedIds` for a related abstract or release. Use the same `project` label as the connected project title. Match cross-posts with `alsoPublishedAt`. Do not infer roles from author order.
+- Edit `roles`, `credit`, `peerReviewed`, `openAccess`, `organisation`, `topic` and `scholarCitations` only with evidence. Add a source URL or label activity as self-reported. Conference roles, teaching hours and participant instances need separate evidence. Publish only confirmed personal records or an explicit account from Jona. Keep unchecked leads in the audit.
+- Use `app/data/cv/highlights.json` for new contributions. For grants include the funder, programme, role, type and status. The Vienna grant is entrepreneurial. Never convert a contributor role, team grant or unsuccessful campaign into personal funding. Keep financial records entirely outside tracked files. Do not put private material into a public CV, even with a visibility flag.
+- Record ongoing projects using a start date and Present. Named milestones under a job carry their own dates. Activity charts count a project when it begins. The period selector includes projects spanning any selected year. Undated entries appear under all years only. Multiple roles may span several areas. Never sum them as distinct achievements.
+- For a newly published Adventuress issue, record one linked cover under the same project, with its title, publication date, issue URL, role, subject and technique. The existing cover concept and collaboration alone do not prove a published issue.
+- Maintain `bibliometrics` snapshots separately by platform. Save the old Scholar values and collection date before replacing current values. Preserve previous social figures in `socialHistory` with the old measurement date. The legacy history contains placeholder zeroes and is excluded. Do not derive annual rates from partial intervals.
+- Run `node scripts/impact-github.mjs` to refresh the public PR cache manually. No tokens are used. Only public non-bot results are queried. The dependency-title filter is a heuristic, so review the diff. Names of external owners are not proof of employment. Only authored merged PRs are grouped by merge year. Reviews count distinct PRs, not review actions. Do not import private repositories.
+- Use the annual counts and tables for historical analysis. Personal progress version 1.0 is a fixed 2022–2026 trial, not a historical score series. Adjust labels, contribution points and weights centrally in `app/data/impact-model.ts`. Increase the version when changing targets or definitions. Missing evidence is excluded and documented zeroes remain zero. Coverage measures populated indicators. Legacy radar thresholds are unused.
+- Set `targets.visible` only for approved public goals. The optional 2027 goals are disabled. Keep personal plans outside tracked files and never use a public environment variable for them.
 
-Update the CV bibliography, highlights, connected projects, guest episodes, `app/data/archaeoink-blog.json` and `app/data/archaeoink-posts.json`. For a cross-post, set `alsoPublishedAt` on the Substack entry to the exact blog URL. The chart uses the earliest date for linked versions. Check the project and category mappings in `app/data/impact-coverage.ts` when adding new work. Only assign several areas when the roles support them. The legacy radar thresholds do not affect this page.
+## Validation
 
-Run `node --test app/data/impact-utils.test.mjs` and inspect the table and sources.
-
-## After Updating
-
-1. Run `pnpm build` to verify the page renders correctly
-2. Check `localhost:3000/impact` in the browser
-3. Check that snapshot dates and CV-derived counts are correctly labelled
-4. Commit with message like: `chore: update impact data Q2 2026`
+Run `node scripts/impact-audit.mjs` to regenerate the internal report, then `node --test app/data/*.test.mjs`, `pnpm check`, and `env -u NODE_ENV pnpm build`. Check the period and map filters, keyboard chart navigation, data tables, and CV records at phone, tablet and desktop widths. Inspect the production HTML for omitted private fields. Do not publish the audit through the site.

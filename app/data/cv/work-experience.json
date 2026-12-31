@@ -15,7 +15,8 @@
         "endDate": "August 2025",
         "location": "Chalcis, Greece",
         "role(s)": ["cesium magnetic prospection"],
-        "url": "https://hmc-project.squarespace.com/en/team"
+        "url": "https://hmc-project.squarespace.com/en/team",
+        "id": "hmc-project-chalcis-greece"
       },
       {
         "title": "PastForwardHub",
@@ -23,7 +24,8 @@
         "endDate": "Present",
         "location": "Vienna, Austria",
         "role(s)": ["co-founder", "design", "web development"],
-        "url": "https://pastforwardhub.com/"
+        "url": "https://pastforwardhub.com/",
+        "id": "pastforwardhub-vienna-austria"
       },
       {
         "title": "Things We Threw Away",
@@ -35,7 +37,8 @@
           "podcast episode recording",
           "podcast episode editing"
         ],
-        "url": "https://thingswethrewaway.substack.com/"
+        "url": "https://thingswethrewaway.substack.com/",
+        "id": "things-we-threw-away-amsterdam-netherlands"
       }
     ]
   },
@@ -60,7 +63,8 @@
           "IIIF viewer",
           "web design"
         ],
-        "url": "https://necessaryreunions.org/"
+        "url": "https://necessaryreunions.org/",
+        "id": "necessary-reunions-amsterdam-netherlands"
       },
       {
         "title": "Suriname Time Machine",
@@ -72,7 +76,15 @@
           "web development",
           "heritage data accessibility"
         ],
-        "url": "https://www.huygens.knaw.nl/en/projecten/suriname-time-machine/"
+        "url": "https://www.huygens.knaw.nl/en/projecten/suriname-time-machine/",
+        "id": "suriname-time-machine-amsterdam-netherlands"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026",
+        "title": "Full-time research appointment",
+        "description": "Moved to full-time research at the Huygens Institute."
       }
     ]
   },
@@ -97,32 +109,39 @@
           "web development",
           "thesaurus creation"
         ],
-        "url": "https://projectindigo.eu/"
+        "url": "https://projectindigo.eu/",
+        "id": "project-indigo-vienna-austria",
+        "description": "Developed controlled vocabularies, semantic data models, documentation workflows and interfaces for the Urban Chameleon platform and INDIGO Graffiti Thesaurus."
       },
       {
         "title": "Montlingerberg",
         "location": "Montlingerberg, Switzerland",
-        "role(s)": ["GPR survey", "magnetic survey", "GIS data interpretation"]
+        "role(s)": ["GPR survey", "magnetic survey", "GIS data interpretation"],
+        "id": "montlingerberg-montlingerberg-switzerland"
       },
       {
         "title": "Herforst",
         "location": "Herforst, Germany",
-        "role(s)": ["3D modelling", "GIS data interpretation"]
+        "role(s)": ["3D modelling", "GIS data interpretation"],
+        "id": "herforst-herforst-germany"
       },
       {
         "title": "Roman city in Serbia",
         "location": "Glac, Serbia",
-        "role(s)": ["GPR survey", "magnetic survey", "GIS data interpretation"]
+        "role(s)": ["GPR survey", "magnetic survey", "GIS data interpretation"],
+        "id": "roman-city-in-serbia-glac-serbia"
       },
       {
         "title": "Pliska",
         "location": "Pliska, Bulgaria",
-        "role(s)": ["GPR survey", "magnetic survey", "GIS data interpretation"]
+        "role(s)": ["GPR survey", "magnetic survey", "GIS data interpretation"],
+        "id": "pliska-pliska-bulgaria"
       },
       {
         "title": "Excavating the Linear Pottery settlement in Kleinhadersdorf",
         "location": "Kleinhadersdorf, Austria",
-        "role(s)": ["excavation", "terrestrial laser scanning"]
+        "role(s)": ["excavation", "terrestrial laser scanning"],
+        "id": "excavating-the-linear-pottery-settlement-in-kleinhadersdorf-kleinhadersdorf-austria"
       },
       {
         "title": "Excavating on the Königsberg",
@@ -131,12 +150,14 @@
           "excavation",
           "terrestrial laser scanning",
           "excavation leader"
-        ]
+        ],
+        "id": "excavating-on-the-k-nigsberg-tieschen-austria"
       },
       {
         "title": "Magnetic survey",
         "location": "Eggendorf am Walde, Austria",
-        "role(s)": ["magnetic survey"]
+        "role(s)": ["magnetic survey"],
+        "id": "magnetic-survey-eggendorf-am-walde-austria"
       },
       {
         "title": "Magnetic and ground-penetrating radar survey",
@@ -146,17 +167,20 @@
           "ground-penetrating radar survey",
           "report writing",
           "GIS data interpretation"
-        ]
+        ],
+        "id": "magnetic-and-ground-penetrating-radar-survey-triesen-liechtenstein"
       },
       {
         "title": "Terrestrial survey",
         "location": "Piber, Austria",
-        "role(s)": ["terrestrial survey"]
+        "role(s)": ["terrestrial survey"],
+        "id": "terrestrial-survey-piber-austria"
       },
       {
         "title": "Magnetic survey",
         "location": "Oberiet, Switzerland",
-        "role(s)": ["magnetic survey"]
+        "role(s)": ["magnetic survey"],
+        "id": "magnetic-survey-oberiet-switzerland"
       }
     ],
     "url": "https://www.lbi-archpro.ac.at/en/"
@@ -314,42 +338,48 @@
           "excavation",
           "surveying with total station",
           "technical documentation"
-        ]
+        ],
+        "id": "rescue-excavations-of-a-roman-villa-inden-germany"
       },
       {
         "title": "Technical documentation of a Roman gate situation",
         "startDate": "May 2012",
         "endDate": "May 2012",
         "location": "Langerwehe, Germany",
-        "role(s)": ["surveying with total station"]
+        "role(s)": ["surveying with total station"],
+        "id": "technical-documentation-of-a-roman-gate-situation-langerwehe-germany"
       },
       {
         "title": "Survey of medieval grinding stone quarries",
         "startDate": "February 2012",
         "endDate": "February 2012",
         "location": "Nideggen, Germany",
-        "role(s)": ["surveying with total station"]
+        "role(s)": ["surveying with total station"],
+        "id": "survey-of-medieval-grinding-stone-quarries-nideggen-germany"
       },
       {
         "title": "Technical documentation of a barroque garden",
         "startDate": "January 2012",
         "endDate": "January 2012",
         "location": "Brühl, Germany",
-        "role(s)": ["technical drawing", "surveying with total station"]
+        "role(s)": ["technical drawing", "surveying with total station"],
+        "id": "technical-documentation-of-a-barroque-garden-br-hl-germany"
       },
       {
         "title": "Part of a neolithic settlement rescue excavation",
         "startDate": "November 2011",
         "endDate": "December 2011",
         "location": "Emden, Germany",
-        "role(s)": ["technical drawing", "written documentation", "excavation"]
+        "role(s)": ["technical drawing", "written documentation", "excavation"],
+        "id": "part-of-a-neolithic-settlement-rescue-excavation-emden-germany"
       },
       {
         "title": "Part of an iron age storage pit rescue excavation",
         "startDate": "October 2011",
         "endDate": "November 2011",
         "location": "Weilerswist, Germany",
-        "role(s)": ["technical drawing", "written documentation", "excavation"]
+        "role(s)": ["technical drawing", "written documentation", "excavation"],
+        "id": "part-of-an-iron-age-storage-pit-rescue-excavation-weilerswist-germany"
       }
     ]
   },

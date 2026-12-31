@@ -18,6 +18,7 @@ type SocialPlatformData = {
 
 /** Time-varying metrics for a single platform. */
 type PlatformMetrics = {
+  recordedAt?: string;
   platformId: string;
   followers?: number;
   posts?: number;
@@ -136,7 +137,24 @@ type ScoringThreshold = {
 };
 
 /** The complete impact data structure stored in impact.json. */
+type BibliometricSnapshot = {
+  platform: string;
+  recordedAt?: string;
+  publications?: number;
+  citations?: number;
+  hIndex?: number;
+  i10Index?: number;
+  sourceUrl?: string;
+  highlyInfluentialCitations?: number;
+};
 type ImpactData = {
+  bibliometrics: BibliometricSnapshot[];
+  targets: {
+    visible: boolean;
+    year: number;
+    goals: Record<string, string | number>;
+  };
+  socialHistory: { platformId: string; date: string; followers: number }[];
   citationHistory: { year: number; total: number }[];
   instagramChallenges: {
     title: string;

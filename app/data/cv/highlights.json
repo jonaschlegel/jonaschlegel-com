@@ -4,139 +4,344 @@
     "category": "Recognition",
     "title": "HackaLOD jury prize — I Was Here",
     "description": "Team jury prize with Thunnis van Oort, Kay Pepping, Arthur van Schravendijk, Nisha Marapin and Martijn Arts, Middelburg.",
-    "url": "https://www.huygens.knaw.nl/onderzoekers-van-suriname-tijdmachine-winnen-juryprijs-hackalod-2026/"
+    "url": "https://www.huygens.knaw.nl/onderzoekers-van-suriname-tijdmachine-winnen-juryprijs-hackalod-2026/",
+    "id": "hackalod-jury-prize-i-was-here",
+    "project": "I Was Here",
+    "location": "Middelburg, Netherlands",
+    "roles": ["Team member"],
+    "eventId": "hackalod-2026",
+    "evidence": "Institutional report"
   },
   {
     "date": "28 October 2026",
     "category": "Teaching",
     "title": "UpLeveled Figma introduction",
-    "description": "Guest lecture on Figma."
+    "description": "Guest lecture on Figma.",
+    "id": "upleveled-figma-introduction",
+    "organisation": "UpLeveled",
+    "roles": ["Guest lecturer"],
+    "evidence": "Self-reported"
   },
   {
     "date": "30 September 2026",
     "category": "Workshop",
     "title": "Suriname Time Machine workshop",
     "description": "Co-presented with Thunnis van Oort at the Nationaal Archief Suriname in Paramaribo; participants used smartphones to add location information to archival images.",
-    "url": "https://www.huygens.knaw.nl/en/in-media/suriname-time-machine-in-the-surinamese-media/"
+    "url": "https://www.huygens.knaw.nl/en/in-media/suriname-time-machine-in-the-surinamese-media/",
+    "id": "suriname-time-machine-workshop",
+    "project": "Suriname Time Machine",
+    "organisation": "Nationaal Archief Suriname",
+    "location": "Paramaribo, Suriname",
+    "roles": ["Co-facilitator"],
+    "presence": "In person",
+    "eventId": "nas-workshop",
+    "evidence": "Institutional report"
   },
   {
     "date": "11 March 2026",
     "category": "Teaching",
     "title": "Figma, Wireframes, Prototypes",
-    "description": "Guest lecture for UpLeveled."
+    "description": "Guest lecture for UpLeveled.",
+    "id": "figma-wireframes-prototypes",
+    "organisation": "UpLeveled",
+    "roles": ["Guest lecturer"],
+    "evidence": "Self-reported"
   },
   {
     "date": "2025",
     "category": "Leadership",
     "title": "PastForwardHub",
     "description": "Co-founder, responsible for design and web development of the archaeology career platform.",
-    "url": "https://pastforwardhub.com/"
+    "url": "https://pastforwardhub.com/",
+    "id": "pastforwardhub",
+    "project": "PastForwardHub",
+    "roles": ["Co-founder"]
   },
   {
     "date": "2025",
     "category": "Web design",
     "title": "DH BeNeLux community website",
     "description": "Design and development of a digital humanities community hub, including conference history, maps and journal browsing.",
-    "url": "https://jonaschlegel.com/projects"
+    "url": "https://jonaschlegel.com/projects",
+    "id": "dh-benelux-community-website"
   },
   {
     "date": "2024",
     "category": "Individual grant",
     "title": "Vienna Business Agency Startup Grant",
-    "description": "I received the Vienna Business Agency’s Startup Grant in 2024.",
-    "url": "https://viennabusinessagency.at/current-funding/startup-grant/"
+    "description": "Received individual funding for the development of my freelance practice.",
+    "url": "https://viennabusinessagency.at/current-funding/startup-grant/",
+    "id": "vienna-business-agency-startup-grant",
+    "organisation": "Vienna Business Agency",
+    "funding": {
+      "funder": "Vienna Business Agency",
+      "programme": "Startup Grant",
+      "fundingType": "startup-grant",
+      "role": "recipient",
+      "status": "awarded",
+      "decisionDate": "2024"
+    },
+    "roles": ["Recipient"],
+    "evidence": "Self-reported"
   },
   {
     "date": "2024",
     "category": "Illustration",
     "title": "Roman burial reconstruction",
     "description": "Scientific reconstruction of a Roman-era mother–daughter burial for the Journal of Archaeological Science: Reports.",
-    "url": "https://doi.org/10.1016/j.jasrep.2024.104522"
+    "url": "https://doi.org/10.1016/j.jasrep.2024.104522",
+    "id": "roman-burial-reconstruction"
   },
   {
     "date": "2024",
     "category": "Illustration",
     "title": "Adventuress journal cover",
     "description": "Cover illustration concept celebrating women in archaeology.",
-    "url": "https://jonaschlegel.com/projects/adventuress-cover"
+    "url": "https://jonaschlegel.com/projects/adventuress-cover",
+    "id": "adventuress-journal-cover",
+    "project": "Adventuress Archaeology",
+    "roles": ["Illustrator"]
   },
   {
     "date": "2023",
     "category": "Design",
     "title": "PasTrace visual identity",
     "description": "Logo and brand identity for a cultural heritage photogrammetry company.",
-    "url": "https://jonaschlegel.com/projects"
+    "url": "https://jonaschlegel.com/projects",
+    "id": "pastrace-visual-identity"
   },
   {
     "date": "2021–2025",
     "category": "Public programme",
     "title": "archInk drawing challenges",
     "description": "Archaeological illustration and concept development for annual drawing challenges.",
-    "url": "https://www.archaeoink.com/blog/archInk-Inktober-and-archaeology"
+    "url": "https://www.archaeoink.com/blog/archInk-Inktober-and-archaeology",
+    "id": "archink-drawing-challenges"
   },
   {
     "date": "March–December 2025",
     "category": "Research project",
     "title": "Necessary Reunions",
     "description": "UX, web development, map annotation and linked data for a project led by Manjusha Kuruppath and Leon van Wissen.",
-    "url": "https://necessaryreunions.org/"
+    "url": "https://necessaryreunions.org/",
+    "id": "necessary-reunions"
   },
   {
     "date": "From 2025",
     "category": "Science communication",
     "title": "Things We Threw Away",
     "description": "Co-host of the archaeology podcast with Stefanie Ulrich.",
-    "url": "https://thingswethrewaway.substack.com/"
+    "url": "https://thingswethrewaway.substack.com/",
+    "id": "things-we-threw-away"
   },
   {
     "date": "29 September 2023",
     "category": "Invited presentation",
     "title": "Acquiring, Archiving and Annotating Contemporary Graffiti within project INDIGO",
     "description": "Invited short talk within the Documenting Graffiti Past and Present panel at Studying Written Artefacts, Hamburg.",
-    "url": "https://projectindigo.eu/project_details/results/"
+    "url": "https://projectindigo.eu/project_details/results/",
+    "id": "acquiring-archiving-and-annotating-contemporary-graffiti-wit",
+    "eventId": "hamburg-2023",
+    "relatedIds": ["pub-9dd56938c9"],
+    "roles": ["Invited speaker"],
+    "location": "Hamburg, Germany"
   },
   {
     "date": "June 2023",
     "category": "Session chair",
     "title": "goINDIGO 2023",
     "description": "Chaired the second keynote, About Graffiti Culture, and Session H, Attitudes and gazes from graffitis and street art, at the same symposium.",
-    "url": "https://go-indigo.eu/wp-content/uploads/2023/06/Verhoeven-e.a.-2023-goINDIGO2023_bookOfAbstracts.pdf#page=16"
+    "url": "https://go-indigo.eu/wp-content/uploads/2023/06/Verhoeven-e.a.-2023-goINDIGO2023_bookOfAbstracts.pdf#page=16",
+    "id": "goindigo-2023",
+    "eventId": "goindigo-2023",
+    "roles": ["Session chair"]
   },
   {
     "date": "July 2021",
     "category": "Field leadership",
     "title": "Königsberg teaching excavation",
-    "description": "Technical lead for the first teaching excavation season in Tieschen, Austria, with Wolfgang Neubauer.",
-    "url": "https://www.tieschen.gv.at/fileadmin/user_upload/gemeindezeitung/Gde-Ztg_Tieschen_20S_18.10.21.pdf#page=10"
+    "description": "Technical lead for the University of Vienna’s first teaching excavation at Königsberg in Tieschen, with Wolfgang Neubauer.",
+    "url": "https://www.tieschen.gv.at/fileadmin/user_upload/gemeindezeitung/Gde-Ztg_Tieschen_20S_18.10.21.pdf#page=10",
+    "id": "k-nigsberg-teaching-excavation",
+    "organisation": "University of Vienna",
+    "location": "Tieschen, Austria",
+    "roles": ["Technical lead"],
+    "presence": "In person",
+    "evidence": "Institutional report"
   },
   {
     "date": "March–September 2021",
     "category": "Teaching",
     "title": "Archaeological surveying, University of Vienna",
-    "description": "Student assistant teaching surveying and training students in ArcGIS Pro and HMC+ data processing and interpretation."
+    "description": "Student assistant teaching surveying and training students in ArcGIS Pro and HMC+ data processing and interpretation.",
+    "id": "archaeological-surveying-university-of-vienna",
+    "organisation": "University of Vienna",
+    "roles": ["Teaching assistant"],
+    "evidence": "Self-reported"
   },
   {
     "date": "2023",
     "category": "Professional development",
     "title": "Introduction to Archaeological Illustration",
-    "description": "Save Cultural Heritage Group."
+    "description": "Save Cultural Heritage Group.",
+    "id": "introduction-to-archaeological-illustration"
   },
   {
     "date": "2022",
     "category": "Professional development",
     "title": "Mapping Existing Datasets to CIDOC CRM",
-    "description": "ARIADNEplus Summer School, Prato."
+    "description": "ARIADNEplus Summer School, Prato.",
+    "id": "mapping-existing-datasets-to-cidoc-crm"
   },
   {
     "date": "2021",
     "category": "Professional development",
     "title": "Imagery in Action and Do-It-Yourself Geo Apps",
-    "description": "Esri Training, ArcGIS Pro MOOCs."
+    "description": "Esri Training, ArcGIS Pro MOOCs.",
+    "id": "imagery-in-action-and-do-it-yourself-geo-apps"
   },
   {
     "date": "2012 and 2013",
     "category": "Field training",
     "title": "Grottes de la Verpillière I and II",
-    "description": "Summer placements at Germolles, including instructing students in excavation techniques."
+    "description": "Summer placements at Germolles, including instructing students in excavation techniques.",
+    "id": "grottes-de-la-verpilli-re-i-and-ii"
+  },
+  {
+    "id": "organise-2022",
+    "date": "2022",
+    "category": "Conference organisation",
+    "title": "goINDIGO 2022 International Graffiti Symposium",
+    "description": "Venue selection, catering, hybrid conferencing and technical delivery.",
+    "roles": ["Co-organiser"],
+    "evidence": "Self-reported",
+    "location": "Vienna, Austria",
+    "project": "Project INDIGO",
+    "eventId": "goindigo-2022",
+    "url": "https://go-indigo.eu/"
+  },
+  {
+    "id": "organise-2023",
+    "date": "2023",
+    "category": "Conference organisation",
+    "title": "goINDIGO 2023 International Graffiti Symposium",
+    "description": "Coordinated logistics and technical delivery using the existing hybrid setup.",
+    "roles": ["Co-organiser"],
+    "evidence": "Self-reported",
+    "location": "Vienna, Austria",
+    "project": "Project INDIGO",
+    "eventId": "goindigo-2023",
+    "url": "https://go-indigo.eu/"
+  },
+  {
+    "id": "pfh-campaign",
+    "date": "2024",
+    "category": "Crowdfunding",
+    "title": "PastForwardHub Kickstarter campaign",
+    "description": "Helped develop and launch the campaign. It did not reach its funding target.",
+    "roles": ["Contributor"],
+    "evidence": "Self-reported",
+    "project": "PastForwardHub",
+    "funding": {
+      "funder": "Kickstarter",
+      "programme": "Crowdfunding",
+      "fundingType": "crowdfunding",
+      "role": "contributor",
+      "status": "unsuccessful"
+    },
+    "url": "https://pastforwardhub.com/"
+  },
+  {
+    "id": "nl-registration",
+    "date": "2025",
+    "category": "Business registration",
+    "title": "archaeoINK in the Netherlands",
+    "description": "Registered as a Dutch sole proprietorship.",
+    "roles": ["Business owner"],
+    "evidence": "Self-reported",
+    "organisation": "archaeoINK",
+    "url": "https://www.archaeoink.com/"
+  },
+  {
+    "id": "globalise-portal",
+    "date": "2025",
+    "category": "Research interface",
+    "title": "GLOBALISE Research Portal",
+    "description": "Designed interfaces for exploring historical sources.",
+    "roles": ["Interface designer"],
+    "evidence": "Self-reported",
+    "project": "GLOBALISE",
+    "organisation": "Huygens Institute",
+    "url": "https://www.huygens.knaw.nl/medewerkers/jona-schlegel/"
+  },
+  {
+    "id": "globalise-development",
+    "date": "2026",
+    "category": "Development",
+    "title": "GLOBALISE portal development",
+    "description": "Contributed to the research portal and design system.",
+    "roles": ["Developer"],
+    "evidence": "Self-reported",
+    "project": "GLOBALISE",
+    "organisation": "Huygens Institute",
+    "url": "https://github.com/globalise-huygens/globalise-research-portal"
+  },
+  {
+    "id": "mat-coordination",
+    "date": "2026",
+    "category": "Sub-project coordination",
+    "title": "Map Annotation Tool",
+    "description": "Coordinated requirements, stakeholder discussions and UX planning for the Citizen Science Incubator and Suriname Time Machine.",
+    "roles": ["Sub-project coordinator"],
+    "evidence": "Self-reported",
+    "project": "Suriname Time Machine",
+    "organisation": "Huygens Institute"
+  },
+  {
+    "id": "indigo-consultancy",
+    "date": "2026",
+    "category": "Consultancy",
+    "title": "External consultancy for Project INDIGO",
+    "description": "Advised on terminology and knowledge management after the original research appointment.",
+    "roles": ["External consultant"],
+    "evidence": "Self-reported",
+    "project": "Project INDIGO",
+    "url": "https://projectindigo.eu/"
+  },
+  {
+    "id": "recurring-covers",
+    "date": "2026",
+    "category": "Recurring commission",
+    "title": "Adventuress Archaeology cover commissions",
+    "description": "Established an ongoing cover illustration collaboration.",
+    "roles": ["Illustrator"],
+    "evidence": "Self-reported",
+    "project": "Adventuress Archaeology",
+    "url": "/projects/adventuress-cover"
+  },
+  {
+    "id": "mapathon",
+    "date": "9 March 2026",
+    "category": "Mapathon",
+    "title": "Suriname Time Machine mapathon",
+    "description": "Helped organise a community mapping event.",
+    "roles": ["Co-organiser"],
+    "evidence": "Organiser credit",
+    "project": "Suriname Time Machine",
+    "url": "https://nl.linkedin.com/posts/thunnis_participatie-suriname-tijdmachine-activity-7437150125497425921-JPRh",
+    "eventId": "stm-mapathon"
+  },
+  {
+    "id": "sranan-launch",
+    "date": "29 November 2026",
+    "category": "Community event",
+    "title": "Sranan Story Collective launch",
+    "description": "Made a limited contribution to the launch.",
+    "roles": ["Contributor"],
+    "evidence": "Self-reported role · event listing",
+    "project": "Suriname Time Machine",
+    "eventId": "sranan-launch",
+    "url": "https://www.huygens.knaw.nl/en/evenementen/launch-of-the-sranan-story-collective/",
+    "location": "Amsterdam, Netherlands"
   }
 ]

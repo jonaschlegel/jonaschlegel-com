@@ -134,10 +134,10 @@ export const projectsData = {
         'Coordinating co-founder responsibilities across design, development, marketing, and fundraising',
       ],
       outcome:
-        'Live platform with directory, job board, resources, and community features. Endorsed by EAA/ECA, ANA, and Direcția Patrimoniu Digital. Kickstarter campaign with 29 backers.',
+        'Live platform with directory, job board, resources, and community features. Endorsed by EAA/ECA, ANA, and Direcția Patrimoniu Digital. The Kickstarter campaign attracted 29 backers but did not reach its target.',
       impact: [
         'Endorsed by key archaeological organisations across Europe',
-        'Kickstarter-backed with growing community of supporting archaeologists',
+        'Developed a crowdfunding campaign with the founding team',
         'First dedicated global career platform for the archaeology sector',
       ],
       galleryImages: [

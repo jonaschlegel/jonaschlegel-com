@@ -8,7 +8,8 @@ import CvMap from '../components/CvMap';
 import CvTabs from '../components/CvTabs';
 import IllustrationBand from '../components/IllustrationBand';
 import { jonaConferenceImage } from '../data/content';
-import highlights from '../data/cv/highlights.json';
+import { highlights } from '../data/impact-records';
+import { publishable } from '../data/impact-model';
 import impactData from '../data/impact.json';
 import { generateSEOMetadata } from '../lib/seo';
 
@@ -85,7 +86,7 @@ const CvPage = async () => {
     await fs.readFile(publicationsPath, 'utf8'),
   );
   const publications: Publication[] = [
-    ...bibliography,
+    ...bibliography.filter((item) => publishable({ ...item, source: 'cv' })),
     ...highlights.map((item) => ({
       title: item.title,
       type: item.category,

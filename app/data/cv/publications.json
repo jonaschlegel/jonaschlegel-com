@@ -1,21 +1,57 @@
 [
   {
+    "id": "indigo-2-2026",
+    "date": "2026-12-12",
+    "title": "INDIGO 2.0: From Ephemeral Traces to Structured Heritage",
+    "type": "Journal article",
+    "journal": "GSA – Graffiti and Street Art",
+    "authors": [
+      "Geert Verhoeven",
+      "Norbert Pfeifer",
+      "Sebastian Mikolka-Flöry",
+      "Elena Parsy",
+      "Jona Schlegel",
+      "Martin Wieser",
+      "Stefan Wogrin"
+    ],
+    "roles": ["Co-author"],
+    "evidence": "Publisher record",
+    "url": "https://doi.org/10.48619/gsa.v4i2.a1459",
+    "evidenceUrl": "https://journals.wisethorough.com/index.php/GSA/article/view/1459",
+    "project": "Project INDIGO",
+    "topic": "Graffiti documentation",
+    "openAccess": true,
+    "location": "Online"
+  },
+  {
     "title": "Necessary Reunions v1.0",
     "authors": ["Jona Schlegel", "Leon van Wissen", "Manjusha Kuruppath"],
     "date": "2026-02-26",
     "url": "https://doi.org/10.5281/zenodo.18787726",
     "type": "Research software",
     "location": "Online",
-    "details": "Software citation; the repository also provides a separate software and data citation with additional contributors."
+    "details": "Software citation; the repository also provides a separate software and data citation with additional contributors.",
+    "id": "pub-3595d35e32",
+    "project": "Necessary Reunions",
+    "organisation": "Huygens Institute",
+    "roles": ["Software developer"],
+    "credit": ["Software"],
+    "openAccess": true,
+    "repository": "https://github.com/globalise-huygens/necessary-reunions"
   },
   {
     "title": "Episode 14: Raising the Ritual Glass",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "June 2026",
+    "date": "2026-06-12",
     "url": "https://thingswethrewaway.substack.com/p/episode-14-raising-the-ritual-glass",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-5e3d5d8498",
+    "project": "Things We Threw Away",
+    "durationSeconds": 2558,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Gazetteer of Early Modern Kerala",
@@ -32,7 +68,10 @@
     "type": "Dataset",
     "publisher": "DataverseNL",
     "location": "Online",
-    "abstract": "This gazetteer is created as part of the Necessary Reunions Project from March to December 2025 funded by an NWO XS grant (File Number: 406.XS.24.02.046). It is a structured directory of place information for early modern Kerala for those places listed in a set of fifteen maps created in the seventeenth and eighteenth centuries by the Dutch East India Company (VOC) that are presently part of the Leupe collection and the collection of the Ministry of Colonies (MIKO) at the National Archives in The Hague. This gazetteer maps historical toponyms in VOC maps to their modern equivalents and other names used in the textual archives of the VOC; identifies the location of places indicated on the maps; identifies visual and textual elements indicating the geographical features and place functions and links them with the associated places; and associates places to geographical regions or polities that the maps indicate they were part of."
+    "abstract": "This gazetteer is created as part of the Necessary Reunions Project from March to December 2025 funded by an NWO XS grant (File Number: 406.XS.24.02.046). It is a structured directory of place information for early modern Kerala for those places listed in a set of fifteen maps created in the seventeenth and eighteenth centuries by the Dutch East India Company (VOC) that are presently part of the Leupe collection and the collection of the Ministry of Colonies (MIKO) at the National Archives in The Hague. This gazetteer maps historical toponyms in VOC maps to their modern equivalents and other names used in the textual archives of the VOC; identifies the location of places indicated on the maps; identifies visual and textual elements indicating the geographical features and place functions and links them with the associated places; and associates places to geographical regions or polities that the maps indicate they were part of.",
+    "id": "pub-0338713dbe",
+    "project": "Necessary Reunions",
+    "organisation": "Huygens Institute"
   },
   {
     "title": "Linking Surinamese Heritage Data: Building a Community-Focused Platform",
@@ -41,7 +80,12 @@
     "url": "https://doi.org/10.5281/zenodo.20139428",
     "type": "Conference poster",
     "conference": "DH Benelux 2026",
-    "location": "Maastricht, Netherlands"
+    "location": "Maastricht, Netherlands",
+    "id": "pub-db8206cec6",
+    "project": "Suriname Time Machine",
+    "eventId": "dh-benelux-2026",
+    "roles": ["Poster contributor"],
+    "organisation": "Huygens Institute"
   },
   {
     "title": "Storytellers by Design: Critical Approaches to Curating Research-Driven Digital Experiences Using Design Methods",
@@ -54,7 +98,14 @@
     "url": "https://doi.org/10.5281/zenodo.19248660",
     "type": "Conference Contribution",
     "conference": "DH BeNeLux 2026",
-    "location": "Maastricht, Netherlands"
+    "location": "Maastricht, Netherlands",
+    "id": "pub-fac2b60068",
+    "eventId": "dh-benelux-2026",
+    "organisation": "Huygens Institute",
+    "kind": "Workshop contribution",
+    "roles": ["Workshop contributor"],
+    "evidenceUrl": "https://2026.dhbenelux.org/workshops/",
+    "evidence": "Conference programme"
   },
   {
     "title": "Introducing Spatial Anchors for Annotating and Georeferencing Historical Maps",
@@ -63,26 +114,41 @@
     "url": "https://doi.org/10.5281/zenodo.20346108",
     "type": "Conference poster",
     "conference": "IIIF 2026 Annual Conference and Showcase (IIIF2026)",
-    "location": "Amsterdam, Leiden & The Hague, The Netherlands"
+    "location": "Amsterdam, Leiden & The Hague, The Netherlands",
+    "id": "pub-f07bae231e",
+    "project": "Necessary Reunions",
+    "roles": ["Poster contributor"],
+    "organisation": "Huygens Institute"
   },
   {
     "title": "A Reparative Digital Infrastructure for Suriname's Past: Adapting the Time Machine Paradigm for a Postcolonial Context",
     "authors": ["Thunnis van Oort", "Jona Schlegel"],
     "date": "2026-05-28",
-    "url": "https://associationofcaribbeanhistorians.org/2025-papers-2/",
+    "url": "https://doi.org/10.5281/zenodo.20809454",
     "type": "Conference presentation",
     "conference": "57th Annual Conference of the Association of Caribbean Historians",
     "session": "Panel 14: Digital Humanities, Archives, and Public History in the Caribbean",
-    "location": "Kingston, Jamaica"
+    "location": "Kingston, Jamaica",
+    "id": "pub-28d40cbcf8",
+    "project": "Suriname Time Machine",
+    "organisation": "Huygens Institute",
+    "evidenceUrl": "https://associationofcaribbeanhistorians.org/2025-papers-2/",
+    "eventId": "ach-2026",
+    "details": "Conference slides deposited on 23 June 2026. Speaker credit unconfirmed."
   },
   {
     "title": "Episode 13: An Object Fluffle",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "May 2026",
+    "date": "2026-05-26",
     "url": "https://thingswethrewaway.substack.com/p/episode-13-an-object-fluffle",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-c29b2ba7e5",
+    "project": "Things We Threw Away",
+    "durationSeconds": 3237,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "The Suriname Time Machine: Mapping Visual Heritage",
@@ -92,25 +158,38 @@
     "type": "Conference presentation",
     "conference": "2and3D Photography 2026",
     "session": "Session 1, P03",
-    "location": "Amsterdam, Netherlands"
+    "location": "Amsterdam, Netherlands",
+    "id": "pub-2ef19d4c87",
+    "project": "Suriname Time Machine",
+    "organisation": "Huygens Institute"
   },
   {
     "title": "Episode 12: Rabbit Holes and Hare Tales",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "April 2026",
+    "date": "2026-04-30",
     "url": "https://thingswethrewaway.substack.com/p/episode-12-rabbit-holes-and-hare",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-31132f0345",
+    "project": "Things We Threw Away",
+    "durationSeconds": 3543,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Episode 11: Glass Biographies: Making, Using, Breaking, Dumping and Reusing",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "March 2026",
+    "date": "2026-03-19",
     "url": "https://thingswethrewaway.substack.com/p/episode-11-glass-biographies-making",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-fc637874dd",
+    "project": "Things We Threw Away",
+    "durationSeconds": 3632,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Starting a Citizen Science Project on Surinamese Heritage",
@@ -119,88 +198,142 @@
     "url": "https://nomadit.co.uk/conference/ecsa2026/paper/92948",
     "type": "Conference presentation",
     "conference": "ECSA 2026: Citizen Science between Centre and Periphery",
-    "location": "Oulu, Finland"
+    "location": "Oulu, Finland",
+    "id": "pub-42d1546a7f",
+    "project": "Suriname Time Machine",
+    "organisation": "Huygens Institute",
+    "eventId": "ecsa-oulu-2026",
+    "roles": ["Presenter"],
+    "evidenceUrl": "https://nomadit.co.uk/conference/ecsa2026/paper/92948",
+    "abstractUrl": "https://nomadit.co.uk/conference/ecsa2026/paper/92948",
+    "evidence": "CV and conference programme",
+    "details": "ECSA presentation. The programme includes an abstract."
   },
   {
     "title": "Episode 10: The Glass Exhibition",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "February 2026",
+    "date": "2026-02-19",
     "url": "https://thingswethrewaway.substack.com/p/episode-10-the-glass-exhibition",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-ddaeacff7b",
+    "project": "Things We Threw Away",
+    "durationSeconds": 1770,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Episode 8: The Lion's Horoscope",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "January 2026",
+    "date": "2026-01-08",
     "url": "https://thingswethrewaway.substack.com/p/episode-8-the-lions-horoscope",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-9c74d4ec0c",
+    "project": "Things We Threw Away",
+    "durationSeconds": 4831,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Episode 9: Plaster Cast Collections",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "January 2026",
+    "date": "2026-01-30",
     "url": "https://thingswethrewaway.substack.com/p/episode-9-plaster-cast-collections",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-0a7160def5",
+    "project": "Things We Threw Away",
+    "durationSeconds": 3882,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Episode 7: The Chios Kore",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "December 2025",
+    "date": "2025-12-13",
     "url": "https://thingswethrewaway.substack.com/p/episode-7-the-chios-kore",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-4f8cde24d7",
+    "project": "Things We Threw Away",
+    "durationSeconds": 2553,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Trash Talk 1: The Etymology of Podcast",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "December 2025",
+    "date": "2025-12-22",
     "url": "https://thingswethrewaway.substack.com/p/trash-talk-1-the-etymology-of-podcast",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-2d3b688edf",
+    "project": "Things We Threw Away",
+    "durationSeconds": 602,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Episode 6: Wooden Objects",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "November 2025",
+    "date": "2025-11-20",
     "url": "https://thingswethrewaway.substack.com/p/episode-6-wooden-objects",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-a18f0b2cbc",
+    "project": "Things We Threw Away",
+    "durationSeconds": 2205,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Episode 4: Anachronistic Objects",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "October 2025",
+    "date": "2025-10-11",
     "url": "https://thingswethrewaway.substack.com/p/episode-4-anachronistic-objects",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-f95c4b5825",
+    "project": "Things We Threw Away",
+    "durationSeconds": 2619,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Episode 5: A Roman Cradle",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "October 2025",
+    "date": "2025-10-30",
     "url": "https://thingswethrewaway.substack.com/p/a-roman-cradle",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-9320981e02",
+    "project": "Things We Threw Away",
+    "durationSeconds": 3054,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Episode 3: Drawing a Hammer",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "September 2025",
+    "date": "2025-09-18",
     "url": "https://thingswethrewaway.substack.com/p/drawing-a-hammer",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-acadb08956",
+    "project": "Things We Threw Away",
+    "durationSeconds": 1769,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Excavating a Professional Path through the Stratigraphy of Projects, Skills and Freelance Realities",
@@ -210,25 +343,36 @@
     "type": "Conference presentation",
     "conference": "31st EAA Annual Meeting",
     "session": "261 There Is Life Outside the Box: Alternative Career Paths in Archaeology",
-    "location": "Belgrade (Virtual)"
+    "location": "Belgrade (Virtual)",
+    "id": "pub-5590187e59"
   },
   {
     "title": "Episode 1: The ArchaeoEnthusiasts",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "August 2025",
+    "date": "2025-08-07",
     "url": "https://thingswethrewaway.substack.com/p/episode-1-the-archaeoenthusiasts",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-4cbc0a4007",
+    "project": "Things We Threw Away",
+    "durationSeconds": 2963,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Episode 2: Provenance Is Not a Region in France",
     "authors": ["Jona Schlegel", "Stefanie Ulrich"],
-    "date": "August 2025",
+    "date": "2025-08-29",
     "url": "https://thingswethrewaway.substack.com/p/episode-2-provenance-is-not-a-region",
     "type": "Podcast episode",
     "podcast": "Things We Threw Away",
-    "location": "Online"
+    "location": "Online",
+    "id": "pub-05841902cc",
+    "project": "Things We Threw Away",
+    "durationSeconds": 2671,
+    "evidence": "Episode metadata",
+    "roles": ["Co-host"]
   },
   {
     "title": "Disseminate | Analyse | Understand Graffiti-Scapes. Proceedings of the GoINDIGO2023 International Graffiti Symposium",
@@ -244,7 +388,11 @@
     "details": "Co-editor.",
     "publisher": "Urban Creativity",
     "location": "Lisbon, Portugal",
-    "abstract": "In the year of Hip-Hop's 50th anniversary and the 40th birthday of Wild Style, goINDIGO 2023 managed to bring various disciplines together to discuss the various ways of dissipating and understanding bits of graffiti bytes. The proceedings of this symposium pick up and reiterate where the previous proceedings left off: with the contemporary ways of disseminating old or new graffiti. Afterwards, several papers discuss practical and theoretical ways to unravel graffiti-scapes and develop new insights. In summation, tackling graffiti as sociocultural artefacts demands multidisciplinary frameworks. The editors hope the interconnected graffiti themes covered here and in the goINDIGO 2022 proceedings provide inspiration and an up-to-date overview of various framework components to deal with ancient and contemporary graffiti-scapes."
+    "abstract": "In the year of Hip-Hop's 50th anniversary and the 40th birthday of Wild Style, goINDIGO 2023 managed to bring various disciplines together to discuss the various ways of dissipating and understanding bits of graffiti bytes. The proceedings of this symposium pick up and reiterate where the previous proceedings left off: with the contemporary ways of disseminating old or new graffiti. Afterwards, several papers discuss practical and theoretical ways to unravel graffiti-scapes and develop new insights. In summation, tackling graffiti as sociocultural artefacts demands multidisciplinary frameworks. The editors hope the interconnected graffiti themes covered here and in the goINDIGO 2022 proceedings provide inspiration and an up-to-date overview of various framework components to deal with ancient and contemporary graffiti-scapes.",
+    "id": "pub-440a96b721",
+    "project": "Project INDIGO",
+    "roles": ["Co-editor"],
+    "kind": "Edited volume"
   },
   {
     "title": "Editorial Introduction: Dissipating and Unravelling Bits of Graffiti Bytes",
@@ -261,7 +409,9 @@
     "pages": "6-11",
     "publisher": "Urban Creativity",
     "location": "Lisbon, Portugal",
-    "abstract": "In the year of Hip-Hop's 50th anniversary and the 40th birthday of Wild Style, goINDIGO 2023 managed to bring various disciplines together to discuss the various ways of dissipating and understanding bits of graffiti bytes. The proceedings of this symposium pick up and reiterate where the previous proceedings left off: with the contemporary ways of disseminating old or new graffiti. Afterwards, several papers discuss practical and theoretical ways to unravel graffiti-scapes and develop new insights. In summation, tackling graffiti as sociocultural artefacts demands multidisciplinary frameworks. The editors hope the interconnected graffiti themes covered here and in the goINDIGO 2022 proceedings provide inspiration and an up-to-date overview of various framework components to deal with ancient and contemporary graffiti-scapes."
+    "abstract": "In the year of Hip-Hop's 50th anniversary and the 40th birthday of Wild Style, goINDIGO 2023 managed to bring various disciplines together to discuss the various ways of dissipating and understanding bits of graffiti bytes. The proceedings of this symposium pick up and reiterate where the previous proceedings left off: with the contemporary ways of disseminating old or new graffiti. Afterwards, several papers discuss practical and theoretical ways to unravel graffiti-scapes and develop new insights. In summation, tackling graffiti as sociocultural artefacts demands multidisciplinary frameworks. The editors hope the interconnected graffiti themes covered here and in the goINDIGO 2022 proceedings provide inspiration and an up-to-date overview of various framework components to deal with ancient and contemporary graffiti-scapes.",
+    "id": "pub-dd8a1f14c7",
+    "project": "Project INDIGO"
   },
   {
     "title": "Getting Hold of the Urban Chameleon",
@@ -273,7 +423,10 @@
     "pages": "48-61",
     "publisher": "Urban Creativity",
     "location": "Lisbon, Portugal",
-    "abstract": "This paper presents Urban Chameleon, an online platform currently developed within INDIGO, an academic project that aims to inventory, disseminate, and analyse contemporary graffiti along the Donaukanal (Eng. Danube Canal) in Vienna, Austria. Urban Chameleon serves as a digital space to visually and analytically explore these graffiti. The paper provides an in-depth overview of the platform's development process, including data modelling underpinnings and Web development technologies. The text further discusses the platform's potential applications for researchers, heritage professionals, graffitists and the wider public interested in engaging with the vibrant and dynamic graffiti-scape along the Danube Canal. In that way, the article contributes to the ongoing discourse on graffiti as a multi-faceted, modern cultural practice with heritage value."
+    "abstract": "This paper presents Urban Chameleon, an online platform currently developed within INDIGO, an academic project that aims to inventory, disseminate, and analyse contemporary graffiti along the Donaukanal (Eng. Danube Canal) in Vienna, Austria. Urban Chameleon serves as a digital space to visually and analytically explore these graffiti. The paper provides an in-depth overview of the platform's development process, including data modelling underpinnings and Web development technologies. The text further discusses the platform's potential applications for researchers, heritage professionals, graffitists and the wider public interested in engaging with the vibrant and dynamic graffiti-scape along the Danube Canal. In that way, the article contributes to the ongoing discourse on graffiti as a multi-faceted, modern cultural practice with heritage value.",
+    "id": "pub-00f6594ca8",
+    "project": "Project INDIGO",
+    "scholarCitations": 1
   },
   {
     "title": "Each Graffito Deserves Its Polygon",
@@ -285,7 +438,10 @@
     "pages": "163-185",
     "publisher": "Urban Creativity",
     "location": "Lisbon, Portugal",
-    "abstract": "Time has remained one of the hardest-to-grasp properties of nature despite humans talking about time… all the time. However, even academic fields that are indifferent to the exact physical or philosophical characteristics of time must find ways to engage with the temporal dimension of their data. This applies to all of the Digital Humanities and maybe most to archaeology, a discipline focused on examining space- and time-bound anthropogenic activities. Like archaeological sites and landscapes, graffiti-scapes are spatially and temporally stratified. That is why the academic graffiti project INDIGO uses an archaeological lens to document, disseminate and investigate an urban graffiti-scape in space and time. However, since archaeologists still lack effective practical approaches to manage and visualise the temporal data dimension (besides a handful of data modelling standards and tools, both mainly created by geographers), INDIGO is currently developing graffiti-specific approaches to manage, visualise and analyse the uncertain spatio-temporal boundaries characterising these contemporary artefacts. After a general introduction to time and its relevance for archaeology and the study of graffiti, this paper explains why and how INDIGO uses polygons as digital representations for each real-world graffito. These polygons, stored in a human- and machine-readable file format and annotated with detailed temporal data, aim to provide a nuanced documentation of a graffiti-scape's spatio-temporal dimensions."
+    "abstract": "Time has remained one of the hardest-to-grasp properties of nature despite humans talking about time… all the time. However, even academic fields that are indifferent to the exact physical or philosophical characteristics of time must find ways to engage with the temporal dimension of their data. This applies to all of the Digital Humanities and maybe most to archaeology, a discipline focused on examining space- and time-bound anthropogenic activities. Like archaeological sites and landscapes, graffiti-scapes are spatially and temporally stratified. That is why the academic graffiti project INDIGO uses an archaeological lens to document, disseminate and investigate an urban graffiti-scape in space and time. However, since archaeologists still lack effective practical approaches to manage and visualise the temporal data dimension (besides a handful of data modelling standards and tools, both mainly created by geographers), INDIGO is currently developing graffiti-specific approaches to manage, visualise and analyse the uncertain spatio-temporal boundaries characterising these contemporary artefacts. After a general introduction to time and its relevance for archaeology and the study of graffiti, this paper explains why and how INDIGO uses polygons as digital representations for each real-world graffito. These polygons, stored in a human- and machine-readable file format and annotated with detailed temporal data, aim to provide a nuanced documentation of a graffiti-scape's spatio-temporal dimensions.",
+    "id": "pub-fdc0617336",
+    "project": "Project INDIGO",
+    "scholarCitations": 2
   },
   {
     "title": "INDIGO and the Graffito: Navigating Definitions and Digital Representations",
@@ -295,7 +451,10 @@
     "type": "Presentation",
     "conference": "Leaving a Mark: Onsite – On Surface – Online",
     "location": "Karlsruhe, Germany",
-    "details": "Invited workshop presentation, 8 December 2023."
+    "details": "Invited workshop presentation, 8 December 2023.",
+    "id": "pub-57f76ade66",
+    "project": "Project INDIGO",
+    "roles": ["Invited speaker"]
   },
   {
     "title": "Documenting Graffiti Past and Present: Disparate Traditions, Shared Objectives",
@@ -312,7 +471,11 @@
     "type": "Panel discussion",
     "conference": "Studying Written Artefacts: Challenges and Perspectives, Excellence Cluster: Understanding Written Artefacts Conference 2023",
     "location": "Hamburg, Germany",
-    "details": "Panel participation and invited short talk: Acquiring, Archiving and Annotating Contemporary Graffiti within project INDIGO."
+    "details": "Panel participation and invited short talk: Acquiring, Archiving and Annotating Contemporary Graffiti within project INDIGO.",
+    "id": "pub-9dd56938c9",
+    "project": "Project INDIGO",
+    "roles": ["Invited speaker"],
+    "eventId": "hamburg-2023"
   },
   {
     "title": "Eggendorf Am Walde and Niederleis − Two Newly Discovered Middle Neolithic Kreisgrabenanlagen in Lower Austria",
@@ -334,7 +497,9 @@
     "pages": "97-108",
     "publisher": "VML Verlag Marie Leidorf",
     "type": "Conference paper",
-    "details": "In Rondels Revisited, Berliner Archäologische Forschungen 21, edited by Wolfram Schier, pp. 97–108."
+    "details": "In Rondels Revisited, Berliner Archäologische Forschungen 21, edited by Wolfram Schier, pp. 97–108.",
+    "id": "pub-af0de20597",
+    "scholarCitations": 1
   },
   {
     "title": "The Challenges of Preservation: Digitizing Graffiti in the Urban Landscape",
@@ -349,7 +514,9 @@
     "type": "Conference paper",
     "journal": "AIUCD 2023 - La Memoria Digitale",
     "pages": "338-342",
-    "location": "Siena, Italy"
+    "location": "Siena, Italy",
+    "id": "pub-bffff70fa4",
+    "scholarCitations": 2
   },
   {
     "title": "goINDIGO 2023 International Graffiti Symposium: Disseminate | Analyse | Understand Graffiti-Scapes. Book of Abstracts",
@@ -393,7 +560,10 @@
     "date": "June 2023",
     "url": "https://doi.org/10.5281/zenodo.8029994",
     "type": "Booklet",
-    "pages": "1-50"
+    "pages": "1-50",
+    "id": "pub-913cd9c98b",
+    "project": "Project INDIGO",
+    "eventId": "goindigo-2023"
   },
   {
     "title": "Catching the Urban Chameleon",
@@ -403,7 +573,11 @@
     "type": "Presentation",
     "conference": "goINDIGO 2023: Disseminate | Analyse | Understand Graffiti-Scapes",
     "location": "Vienna, Austria",
-    "details": "Presented by Jona Schlegel on 14 June 2023."
+    "details": "Presented by Jona Schlegel on 14 June 2023.",
+    "id": "pub-23bbf57794",
+    "project": "Project INDIGO",
+    "eventId": "goindigo-2023",
+    "roles": ["Presenter"]
   },
   {
     "title": "One Polygon at a Time – Trying to Manage a Graffiti-Scape's Spatio-Temporality",
@@ -413,7 +587,11 @@
     "type": "Presentation",
     "conference": "goINDIGO 2023: Disseminate | Analyse | Understand Graffiti-Scapes",
     "location": "Vienna, Austria",
-    "details": "Presented by Geert Verhoeven."
+    "details": "Presented by Geert Verhoeven.",
+    "id": "pub-4606d74193",
+    "project": "Project INDIGO",
+    "eventId": "goindigo-2023",
+    "roles": ["Contributor"]
   },
   {
     "title": "Document | Archive | Disseminate Graffiti-Scapes. Proceedings of the GoINDIGO2022 International Graffiti Symposium",
@@ -430,7 +608,11 @@
     "details": "Co-editor.",
     "publisher": "Urban Creativity",
     "location": "Lisbon, Portugal",
-    "abstract": "goINDIGO 2022 has managed to bring various disciplines together. That is why the editors hope that the contributions in these proceedings can collectively be considered a proper methodological status quo on the inventorying and dissemination of graffiti records. Because most academic efforts focus on the analyses of graffiti, these proceedings also hope to kickstart further discussion and interdisciplinary scholarly action on the (need for) proper documentation and dissemination of graffiti. Critical, maybe even uncomfortable, reflections like those vented in this volume form an essential part of this discourse."
+    "abstract": "goINDIGO 2022 has managed to bring various disciplines together. That is why the editors hope that the contributions in these proceedings can collectively be considered a proper methodological status quo on the inventorying and dissemination of graffiti records. Because most academic efforts focus on the analyses of graffiti, these proceedings also hope to kickstart further discussion and interdisciplinary scholarly action on the (need for) proper documentation and dissemination of graffiti. Critical, maybe even uncomfortable, reflections like those vented in this volume form an essential part of this discourse.",
+    "id": "pub-cf131d76ef",
+    "project": "Project INDIGO",
+    "roles": ["Co-editor"],
+    "kind": "Edited volume"
   },
   {
     "title": "“Different Folks, Different Strokes”: GoINDIGO 2022's « Creators vs Academics » Discussion Round'",
@@ -464,7 +646,9 @@
       "Digital media are ESSENTIAL",
       "The four attending graffiti creators agreed to participate following their contact and invitation via Instagram. When introducing themselves, each conveyed their own, often close, relationship to the Donaukanal as well as their different levels of experience and exposure within Vienna’s wider graffiti scene. JANER ONE (active since 2012), for instance, took hope from doing graffiti in “tough times” and identified the Donaukanal as a really big playground—”it does not have many rules, and the few rules it has, you must pick up by yourself”—and a site of graffiti history. MANUEL SKIRL (active since 2006) meanwhile recounted how the openness and inclusiveness of the Donaukanal offered the chance to begin creating and, in time, to develop a personal style in “more artistic” directions. SERT (active since 2009) highlighted moving to Vienna partly to be close to the Donaukanal after growing up in a “pretty small village” in the countryside. SNUF’s (active since 2012) first piece was at the prestigious Donaukanal, the “best art gallery of the city with almost daily changing exhibitions”. Each of the four brought their personal, ‘inside’ perspectives to the discussion of the selected statements that is recorded in the following text. This text is not, however, a verbatim nor sequential account of that discussion. Firstly, although retaining the ‘feel’ of the discussion has been prioritised, the text has been edited for readability, and some superfluous content removed.Secondly, as is often the way with the most exploratory of dialogues, the main topic of conversation shifted quickly and regularly. Thus, although the six statements were originally detailed by Merrill (in his capacity as moderator) following a preamble at the start of the discussion round, in this text these statements (and their more detailed elaborations) have been chronologically redeployed to structure the text in a manner that might better serve the reader. The reordering of the transcription in this way means that in some places the text does not always flow consecutively in the way it did during the discussion. These places are indicated by […] and they do not only represent hops forward, but also hops backward in time.",
       "Finally, it is essential to know that all authors—of which none was a minor—have read this text and confirmed in writing that they were fine with their statements. This agreement notwithstanding, one must understand that these statements were raised in a lively discussion and must also be understood and treated this way."
-    ]
+    ],
+    "id": "pub-675cc535c8",
+    "project": "Project INDIGO"
   },
   {
     "title": "Making a Mark—Towards a Graffiti Thesaurus",
@@ -483,7 +667,10 @@
     "pages": "203-219",
     "publisher": "Urban Creativity",
     "location": "Lisbon, Portugal",
-    "abstract": "What does it mean to create graffiti? What exactly is (or are) graffiti? Graffiti and street art differ, right? Almost everyone has an opinion on what constitutes (modern) graffiti. Consequently, the term has taken on the most varied meanings in the conversations of academics, in media coverage, or in daily life. So how can one be sure about the meaning of the term (or any graffiti-related term, for that matter)? This is why glossaries, dictionaries, and other types of lists with definitions exist on websites, at the beginning or end of coffee-table books, and in scientific articles. However, there is currently no generally available, updateable, broadly accepted and easy-to-expand list of graffiti-related terms. Therefore, in order to meet the need for systematisation and consistency required for a more comprehensive study of graffiti, project INDIGO embarked on the journey to create a graffiti thesaurus. Being a finite set of terms (i.e. a controlled vocabulary) with hierarchical relations, this thesaurus will make INDIGO’s graffiti classification explicit and hopes to serve as a reference for the broader (academic) graffiti community."
+    "abstract": "What does it mean to create graffiti? What exactly is (or are) graffiti? Graffiti and street art differ, right? Almost everyone has an opinion on what constitutes (modern) graffiti. Consequently, the term has taken on the most varied meanings in the conversations of academics, in media coverage, or in daily life. So how can one be sure about the meaning of the term (or any graffiti-related term, for that matter)? This is why glossaries, dictionaries, and other types of lists with definitions exist on websites, at the beginning or end of coffee-table books, and in scientific articles. However, there is currently no generally available, updateable, broadly accepted and easy-to-expand list of graffiti-related terms. Therefore, in order to meet the need for systematisation and consistency required for a more comprehensive study of graffiti, project INDIGO embarked on the journey to create a graffiti thesaurus. Being a finite set of terms (i.e. a controlled vocabulary) with hierarchical relations, this thesaurus will make INDIGO’s graffiti classification explicit and hopes to serve as a reference for the broader (academic) graffiti community.",
+    "id": "pub-215e43552d",
+    "project": "Project INDIGO",
+    "scholarCitations": 5
   },
   {
     "title": "Finding Listeners for Walls That Speak",
@@ -502,7 +689,10 @@
     "pages": "25-44",
     "publisher": "Urban Creativity",
     "location": "Lisbon, Portugal",
-    "abstract": "Colourful and quickly changing: graffiti can be considered the chameleon skin of any urban landscape (Curtis, 2005). Two millennia ago, people were already writing their thoughts on the urban surfaces of Greek Aphrodisias in present-day Turkey (Chaniotis, 2011) or Roman Pompeii in Italy (Garrucci, 1856), and this practice has lived on throughout many cultures until this very day (Lovata & Olton, 2015; McDonald, 2013). Because of this long history and the multitude of surfaces on which graffiti have appeared, defining ‘graffiti’ is complicated. A safe but overly general definition could be that graffiti are a multifaceted, ‘self-authorised’ (Blanché, 2015) form of personal mark-making that exploits the public space using a visual intervention. ‘Graffiti’ can thus be an umbrella term for many ancient and contemporary mark-making practices, including engravings, paintings, sprayings, stickers, and other personal expressions attached to public (urban) surfaces in legal or illegal ways. [Note that we use the adjective ’ancient’ instead of the commonly found ‘historic’ since the latter excludes prehistoric paintings and inscriptions from the graffiti definition. For more info on how to define ‘graffiti’, see Schlegel et al. in this volume]."
+    "abstract": "Colourful and quickly changing: graffiti can be considered the chameleon skin of any urban landscape (Curtis, 2005). Two millennia ago, people were already writing their thoughts on the urban surfaces of Greek Aphrodisias in present-day Turkey (Chaniotis, 2011) or Roman Pompeii in Italy (Garrucci, 1856), and this practice has lived on throughout many cultures until this very day (Lovata & Olton, 2015; McDonald, 2013). Because of this long history and the multitude of surfaces on which graffiti have appeared, defining ‘graffiti’ is complicated. A safe but overly general definition could be that graffiti are a multifaceted, ‘self-authorised’ (Blanché, 2015) form of personal mark-making that exploits the public space using a visual intervention. ‘Graffiti’ can thus be an umbrella term for many ancient and contemporary mark-making practices, including engravings, paintings, sprayings, stickers, and other personal expressions attached to public (urban) surfaces in legal or illegal ways. [Note that we use the adjective ’ancient’ instead of the commonly found ‘historic’ since the latter excludes prehistoric paintings and inscriptions from the graffiti definition. For more info on how to define ‘graffiti’, see Schlegel et al. in this volume].",
+    "id": "pub-85d5b8e7b4",
+    "project": "Project INDIGO",
+    "scholarCitations": 2
   },
   {
     "title": "Facing a Chameleon—How Project INDIGO Discovers and Records New Graffiti",
@@ -520,7 +710,10 @@
     "issue": "2022: document | archive | disseminate graffiti-scapes",
     "pages": "63-85",
     "publisher": "Urban Creativity",
-    "location": "Lisbon, Portugal"
+    "location": "Lisbon, Portugal",
+    "id": "pub-87f7025da4",
+    "project": "Project INDIGO",
+    "scholarCitations": 5
   },
   {
     "title": "‘Imagine Being a Racist’: GoINDIGO 2022’s «Ethics & Legality in Graffiti Research» Discussion Round",
@@ -541,7 +734,10 @@
     "issue": "2022: document | archive | disseminate graffiti-scapes",
     "pages": "45-62",
     "publisher": "Urban Creativity",
-    "location": "Lisbon, Portugal"
+    "location": "Lisbon, Portugal",
+    "id": "pub-87ae4e81e0",
+    "project": "Project INDIGO",
+    "scholarCitations": 1
   },
   {
     "title": "Dem Donaukanal-Chamäleon auf der Spur",
@@ -550,7 +746,8 @@
     "url": "https://www.derstandard.at/story/2000144976673/dem-donaukanal-chamaeleon-auf-der-spur",
     "type": "News blog",
     "journal": "Der Standard - Archäologieblog",
-    "location": "Vienna, Austria"
+    "location": "Vienna, Austria",
+    "id": "pub-cd3d111ec0"
   },
   {
     "title": "AUTOGRAF—AUTomated Orthorectification of GRAFfiti Photos",
@@ -570,7 +767,11 @@
     "journal": "Heritage",
     "volume": "5",
     "issue": "4",
-    "pages": "2987-3009"
+    "pages": "2987-3009",
+    "id": "pub-af9abba943",
+    "project": "Project INDIGO",
+    "topic": "Graffiti documentation",
+    "scholarCitations": 14
   },
   {
     "title": "INDIGO - Status-Quo Presentation",
@@ -587,7 +788,9 @@
     "url": "https://zenodo.org/record/7232644",
     "type": "Presentation",
     "conference": "goINDIGO 2022 International Graffiti Symposium",
-    "location": "Vienna, Austria"
+    "location": "Vienna, Austria",
+    "id": "pub-356d200a36",
+    "project": "Project INDIGO"
   },
   {
     "title": "GoINDIGO 2022 International Graffiti Symposium: Book of Abstracts",
@@ -603,7 +806,10 @@
     "date": "May 2022",
     "url": "https://doi.org/10.5281/zenodo.6591241",
     "type": "Booklet",
-    "location": "Vienna, Austria"
+    "location": "Vienna, Austria",
+    "id": "pub-16a06d4ff8",
+    "project": "Project INDIGO",
+    "eventId": "goindigo-2022"
   },
   {
     "title": "Towards a Graffiti Thesaurus in SKOS",
@@ -618,7 +824,11 @@
     "type": "Presentation",
     "conference": "goINDIGO 2022: Document | Archive | Disseminate Graffiti-Scapes",
     "location": "Vienna, Austria",
-    "details": "Co-presented by Jona Schlegel and Massimiliano Carloni on 12 May 2022."
+    "details": "Co-presented by Jona Schlegel and Massimiliano Carloni on 12 May 2022.",
+    "id": "pub-6be1f978d0",
+    "project": "Project INDIGO",
+    "eventId": "goindigo-2022",
+    "roles": ["Presenter"]
   },
   {
     "title": "Discovering & Recording New Graffiti within Project INDIGO",
@@ -633,7 +843,11 @@
     "type": "Presentation",
     "conference": "goINDIGO 2022: Document | Archive | Disseminate Graffiti-Scapes",
     "location": "Vienna, Austria",
-    "details": "Presented by Geert Verhoeven."
+    "details": "Presented by Geert Verhoeven.",
+    "id": "pub-4ef83663f8",
+    "project": "Project INDIGO",
+    "eventId": "goindigo-2022",
+    "roles": ["Contributor"]
   },
   {
     "title": "Project INDIGO - Document, Disseminate & Analyse a Graffiti-Scape",
@@ -657,7 +871,9 @@
     "url": "https://doi.org/10.5281/zenodo.6339489",
     "type": "Presentation",
     "conference": "3D Virtual Reconstruction and Visualization of Complex Architectures – 9th International Workshop (3D-ARCH 2022)",
-    "location": "Mantova, Italy"
+    "location": "Mantova, Italy",
+    "id": "pub-8a1a34973b",
+    "project": "Project INDIGO"
   },
   {
     "title": "PROJECT INDIGO – Document, Disseminate & Analyse a Graffiti-Scape",
@@ -675,7 +891,11 @@
     "type": "Journal article",
     "journal": "The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences",
     "volume": "XLVI-2/W1-2022",
-    "pages": "513-520"
+    "pages": "513-520",
+    "id": "pub-e179ee657e",
+    "project": "Project INDIGO",
+    "topic": "Graffiti documentation",
+    "scholarCitations": 22
   },
   {
     "title": "Eggendorf am Walde (NÖ) – Die Kreisgrabenanlage und das Fortleben einer bandkeramischen Großsiedlung im Mittelneolithikum",
@@ -693,7 +913,8 @@
     "url": "",
     "type": "Presentation",
     "conference": "rondel'22 - Ritualarena, Kalenderbau oder performative Architektur?",
-    "location": "Online "
+    "location": "Online ",
+    "id": "pub-d67a4c1add"
   },
   {
     "title": "Prospecting the UNESCO World Heritage Site of Müstair (Switzerland)",
@@ -714,7 +935,15 @@
     "journal": "Remote Sensing",
     "volume": "13",
     "issue": "13",
-    "pages": "2515-2535"
+    "pages": "2515-2535",
+    "id": "pub-b424010a7e",
+    "topic": "Archaeological prospection",
+    "scholarCitations": 1,
+    "roles": ["First author"],
+    "credit": ["Formal analysis", "Visualisation"],
+    "peerReviewed": true,
+    "openAccess": true,
+    "evidenceUrl": "/projects/geophysical-prospection-study"
   },
   {
     "title": "Towards an Automated Analysis of Geophysical Archaeological Prospection Data",
@@ -738,7 +967,9 @@
     "url": "https://www.chnt.at/wp-content/uploads/Towards-an-automated-analysis-of-geophysical-archaeological-prospection-data.pdf",
     "type": "Conference paper",
     "journal": "Proceedings of the 25th Conference on Cultural Heritage and New Technologies.",
-    "pages": "1-4"
+    "pages": "1-4",
+    "id": "pub-689cc62598",
+    "scholarCitations": 2
   },
   {
     "title": "CrowdSlide - a Mobile Web Application for Building a Database of Gravitational Mass Movements Using Volunteer Field Reports",
@@ -747,7 +978,8 @@
     "url": "https://doi.org/10.5194/egusphere-egu2020-16503",
     "type": "Conference abstract",
     "volume": "EGU2020",
-    "pages": "16503"
+    "pages": "16503",
+    "id": "pub-9a941fd740"
   },
   {
     "title": "Pliska – Integrated Geophysical Prospection of the First Early Medieval Bulgarian Capital",
@@ -769,7 +1001,10 @@
     "journal": "Bulgarian e-Journal of Archaeology",
     "volume": "9",
     "issue": "2",
-    "pages": "229-261"
+    "pages": "229-261",
+    "id": "pub-a049ade537",
+    "topic": "Archaeological prospection",
+    "scholarCitations": 12
   },
   {
     "title": "Non-Invasive Archaeological Prospection of Pliska",
@@ -783,7 +1018,8 @@
     "url": "",
     "type": "Presentation",
     "conference": "The Pliska Phenomenon and Early Medieval Archaeology in Central and South-Eastern Europe",
-    "location": "Shumen, Bulgaria"
+    "location": "Shumen, Bulgaria",
+    "id": "pub-3e53f6aa33"
   },
   {
     "title": "Geophysical Archaeological Prospection at the Inner City of Pliska in 2018",
@@ -801,7 +1037,8 @@
     "url": "",
     "type": "Presentation",
     "conference": "LVIII National Archaeological Conference",
-    "location": "Byala, Bulgaria"
+    "location": "Byala, Bulgaria",
+    "id": "pub-73efa74a89"
   },
   {
     "title": "Speicher-Herforst - a Roman Industrial Landscape in the Hinterland of the Augusta Treverorum (Trier, UNESCO World Heritage)",
@@ -818,7 +1055,8 @@
     "url": "",
     "type": "Presentation",
     "conference": "DigiKult 2019",
-    "location": " Krems, Austria"
+    "location": " Krems, Austria",
+    "id": "pub-416a66a07f"
   },
   {
     "title": "The pottery production centre of Speicher-Herforst: A Roman industrial landscape in the hinterland of the Augusta Treverorum (Trier, UNESCO World Heritage)",
@@ -835,7 +1073,9 @@
     "type": "Conference abstract",
     "conference": "CHNT 2019",
     "location": "Vienna, Austria",
-    "details": "Extended abstract; separate from the DigiKult presentation."
+    "details": "Extended abstract; separate from the DigiKult presentation.",
+    "id": "pub-9f4c1ce16e",
+    "relatedIds": ["pub-416a66a07f"]
   },
   {
     "title": "A digitally reconstructed Roman marketplace disintegrates",
@@ -850,7 +1090,10 @@
     "type": "Conference poster",
     "conference": "CHNT / Visual Heritage 2018",
     "location": "Vienna, Austria",
-    "details": "Separate venue credit from the Digital Heritage poster in San Francisco."
+    "details": "Separate venue credit from the Digital Heritage poster in San Francisco.",
+    "id": "pub-a872ff856e",
+    "workId": "roman-market-2018",
+    "roles": ["Poster contributor"]
   },
   {
     "title": "Spatial Contextualization of Cultural Heritage - The Cupola of the Torres de Las Damas in the Alhambra",
@@ -867,7 +1110,8 @@
     "url": "https://archiv.chnt.at/spatial-contextualization-of-cultural-heritage-the-cupola-of-the-torres-de-las-damas-on-the-alhambra/",
     "type": "Conference paper",
     "conference": "CHNT 2018",
-    "location": "Vienna, Austria"
+    "location": "Vienna, Austria",
+    "id": "pub-972003489a"
   },
   {
     "title": "Recreating an Ancient Roman Delicacy Market",
@@ -876,7 +1120,10 @@
     "url": "https://doi.org/10.1109/DigitalHeritage44163.2018",
     "type": "Conference poster",
     "conference": "Digital Heritage 2018",
-    "location": "San Francisco, USA"
+    "location": "San Francisco, USA",
+    "id": "pub-e6d7303d7b",
+    "workId": "roman-market-2018",
+    "roles": ["Poster contributor"]
   },
   {
     "title": "Seleukeia Sidera Antik Kenti 2016-2017 Jeofizik Çalışmalarının Sonuçları",
@@ -892,7 +1139,8 @@
     "url": "https://seleukeiasiderakazilari.sdu.edu.tr/page28.html",
     "type": "Presentation",
     "conference": "34 ARKEOMETRİ SONUÇLARI TOPLANTISI",
-    "location": "Çanakkale, Turkey"
+    "location": "Çanakkale, Turkey",
+    "id": "pub-233ea5516d"
   },
   {
     "title": "Entdeckung Und Erkundung Des Antiken Stadtgrundrisses von Seleukeia Sidera, Türkei – Ein Erster Überblick",
@@ -901,7 +1149,8 @@
     "url": "https://feldarchaeologie.de/wordpress/wp-content/uploads/2018/06/2018_Programm_Ulm_und_Abstracts.pdf",
     "type": "Presentation",
     "conference": "VGFA 2018",
-    "location": "Ulm, Germany"
+    "location": "Ulm, Germany",
+    "id": "pub-ba74ece9c3"
   },
   {
     "title": "Seleukeia Sidera",
@@ -910,7 +1159,9 @@
     "url": "",
     "type": "Master thesis",
     "institution": "Hochschule für Technik und Wirtschaft Berlin and Freie Universität Berlin",
-    "location": "Berlin, Germany"
+    "location": "Berlin, Germany",
+    "id": "pub-5f922ac18b",
+    "kind": "Thesis"
   },
   {
     "title": "Auswertung von berührungslosen Prospektionsmethoden am Beispiel der antiken Fundstätte Kale Tepe bei Gönen, Isparta",
@@ -919,7 +1170,9 @@
     "url": "",
     "type": "Bachelor thesis",
     "institution": "Hochschule für Technik und Wirtschaft Berlin",
-    "location": "Berlin, Germany"
+    "location": "Berlin, Germany",
+    "id": "pub-d2f53bdf7d",
+    "kind": "Thesis"
   },
   {
     "title": "Grabungstechnik Praktische Archäologie",
@@ -929,6 +1182,7 @@
     "type": "Video",
     "language": "German",
     "location": "Germany",
-    "platform": "YouTube"
+    "platform": "YouTube",
+    "id": "pub-88516c4d79"
   }
 ]
