@@ -94,7 +94,7 @@ textarea:focus-visible {
 }
 
 .eyebrow {
-  color: #007a57;
+  color: #006b4e;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -754,6 +754,11 @@ textarea:focus-visible {
   text-decoration: none;
 }
 
+.work-detail h1 {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
 .work-detail__layout {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.5fr);
@@ -1102,10 +1107,8 @@ textarea:focus-visible {
   }
 
   .archive-navigation {
-    width: calc(100vw - 2rem);
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    column-gap: clamp(0.65rem, 4vw, 1.4rem);
   }
 
   .archive-navigation a {

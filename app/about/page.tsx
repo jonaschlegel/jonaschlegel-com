@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import educationData from '../data/cv/educational-experience.json';
@@ -115,11 +116,11 @@ const programmingKnowledge = [
     content: 'SQL, PostgreSQL, SQLite',
   },
 
-{
-  title: 'Version control & code collaboration',
-  content: 'GitHub, Gitea, GitLab',
-},
- {
+  {
+    title: 'Version control & code collaboration',
+    content: 'GitHub, Gitea, GitLab',
+  },
+  {
     title: 'Development tools & version control',
     content: 'Git, pnpm',
   },
@@ -150,8 +151,7 @@ const softwareKnowledge = [
   },
   {
     title: 'Database & vocabulary tools',
-    content:
-      'Microsoft Access, OpenAtlas, Skosmos, dbdiagram.io',
+    content: 'Microsoft Access, OpenAtlas, Skosmos, dbdiagram.io',
   },
   {
     title: '3D modelling & spatial sketching',
@@ -182,13 +182,13 @@ const softwareKnowledge = [
     content: 'Sketchfab',
   },
   {
-  title: 'Knowledge management & collaboration',
-  content: 'Notion, Obsidian, Miro,',
-},
-{
-  title: 'Research & reference management',
-  content: 'Zotero, Zenodo',
-},
+    title: 'Knowledge management & collaboration',
+    content: 'Notion, Obsidian, Miro,',
+  },
+  {
+    title: 'Research & reference management',
+    content: 'Zotero, Zenodo',
+  },
   {
     title: 'Writing & office',
     content:
@@ -326,14 +326,20 @@ export default function AboutPage() {
           <p className="archive-eyebrow">About / CV</p>
           <h1>Archaeology, made visible.</h1>
           <p className="about-archive__lead">
-            I am originally trained as a landscape archaeologist. I studied
-            field as well as landscape archaeology in Berlin, and then moved to
-            Vienna to work at the Ludwig Boltzmann Institute for Archaeological
-            Prospection and Virtual Archaeology. Now I work at the Huygens
-            institute to work with projects on Dutch and colonial history. Over
-            the years I have been drawing, illustrating, 3D modelling adn web
-            developing.
+            I trained in landscape archaeology in Berlin and worked in
+            archaeological prospection in Vienna. At the Huygens Institute, I
+            develop digital research tools for projects on Dutch and colonial
+            history. Through archaeoINK, I also work in scientific illustration
+            and web development.
           </p>
+          <nav
+            aria-label="More about my work"
+            className="mt-5 flex flex-wrap gap-x-6 gap-y-3 underline underline-offset-4"
+          >
+            <Link href="/cv">Full CV</Link>
+            <Link href="/projects">Projects</Link>
+            <Link href="/services">Services and enquiries</Link>
+          </nav>
         </div>
         <figure>
           <Image

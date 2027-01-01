@@ -2,7 +2,7 @@
 
 import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import CalendlyButton from '../components/CalendlyButton';
 import adventuressCover from '../images/archive/adventuress-cover.jpg';
 import necessaryReunions from '../images/archive/necessary-reunions.png';
@@ -147,7 +147,8 @@ function ProjectPair({ examples }: { examples: readonly ProjectExample[] }) {
 }
 
 /** Focused services page organised around client needs rather than techniques. */
-export default function ServicesContent() {
+export default function ServicesContent({ canSend }: { canSend: boolean }) {
+  const requestId = useRef<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -157,22 +158,51 @@ export default function ServicesContent() {
     website: '',
   });
   const [submissionStatus, setSubmissionStatus] = useState<
-    'idle' | 'sending' | 'success' | 'error'
+    'idle' | 'sending' | 'success' | 'error' | 'draft'
   >('idle');
 
+  const draft = [
+    formData.name,
+    formData.email,
+    formData.projectType,
+    formData.timeline,
+    formData.description,
+  ].join('\n\n');
+  const emailLink =
+    'mailto:jonaschlegel@gmail.com?subject=Project%20enquiry&body=' +
+    encodeURIComponent(draft);
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (!canSend) {
+      setSubmissionStatus('draft');
+      return;
+    }
     setSubmissionStatus('sending');
 
     try {
+      requestId.current ??= crypto.randomUUID();
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Idempotency-Key': requestId.current,
+        },
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) throw new Error('Delivery failed');
+      const result: unknown = await response.json();
+      if (
+        !response.ok ||
+        !result ||
+        typeof result !== 'object' ||
+        !('ok' in result) ||
+        result.ok !== true
+      ) {
+        throw new Error('Delivery failed');
+      }
 
+      requestId.current = null;
       setSubmissionStatus('success');
       setFormData({
         name: '',
@@ -297,162 +327,198 @@ export default function ServicesContent() {
             and where you are stuck. I will reply within a few working days.
           </p>
           <div className="mt-7">
+            <a
+              className="mb-4 block underline"
+              href="mailto:jonaschlegel@gmail.com"
+            >
+              jonaschlegel@gmail.com
+            </a>
             <CalendlyButton text="Or book a short call" />
           </div>
         </div>
 
         <form
           onSubmit={handleSubmit}
+          onChange={() => {
+            requestId.current = null;
+            setSubmissionStatus('idle');
+          }}
           className="space-y-6 border-t border-primary-dark pt-7 lg:col-span-7"
         >
-          <div className="sr-only" aria-hidden="true">
-            <label htmlFor="website">Website</label>
-            <input
-              id="website"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              value={formData.website}
-              onChange={(event) =>
-                setFormData((previous) => ({
-                  ...previous,
-                  website: event.target.value,
-                }))
-              }
-            />
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="name"
-                className="mb-1.5 block text-sm font-medium text-primary-dark"
-              >
-                Name
-              </label>
-              <input
-                id="name"
-                required
-                autoComplete="name"
-                value={formData.name}
-                onChange={(event) =>
-                  setFormData((previous) => ({
-                    ...previous,
-                    name: event.target.value,
-                  }))
-                }
-                className="w-full border border-gray-300 bg-white px-4 py-3 text-sm text-primary-dark transition-colors focus:border-primary-green focus:outline-none"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="email"
-                className="mb-1.5 block text-sm font-medium text-primary-dark"
-              >
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                required
-                autoComplete="email"
-                value={formData.email}
-                onChange={(event) =>
-                  setFormData((previous) => ({
-                    ...previous,
-                    email: event.target.value,
-                  }))
-                }
-                className="w-full border border-gray-300 bg-white px-4 py-3 text-sm text-primary-dark transition-colors focus:border-primary-green focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="projectType"
-                className="mb-1.5 block text-sm font-medium text-primary-dark"
-              >
-                What kind of project?
-              </label>
-              <select
-                id="projectType"
-                required
-                value={formData.projectType}
-                onChange={(event) =>
-                  setFormData((previous) => ({
-                    ...previous,
-                    projectType: event.target.value,
-                  }))
-                }
-                className="w-full border border-gray-300 bg-white px-4 py-3 text-sm text-primary-dark transition-colors focus:border-primary-green focus:outline-none"
-              >
-                <option value="">Select one</option>
-                {projectTypes.map((type) => (
-                  <option key={`project-type-${type}`} value={type}>
-                    {type}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label
-                htmlFor="timeline"
-                className="mb-1.5 block text-sm font-medium text-primary-dark"
-              >
-                Timeline
-              </label>
-              <select
-                id="timeline"
-                required
-                value={formData.timeline}
-                onChange={(event) =>
-                  setFormData((previous) => ({
-                    ...previous,
-                    timeline: event.target.value,
-                  }))
-                }
-                className="w-full border border-gray-300 bg-white px-4 py-3 text-sm text-primary-dark transition-colors focus:border-primary-green focus:outline-none"
-              >
-                <option value="">Select one</option>
-                {timelines.map((timeline) => (
-                  <option key={`timeline-${timeline}`} value={timeline}>
-                    {timeline}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="description"
-              className="mb-1.5 block text-sm font-medium text-primary-dark"
-            >
-              Tell me about it
-            </label>
-            <textarea
-              id="description"
-              required
-              rows={6}
-              value={formData.description}
-              onChange={(event) =>
-                setFormData((previous) => ({
-                  ...previous,
-                  description: event.target.value,
-                }))
-              }
-              placeholder="What is the research about? Who should it reach? What do you need help with?"
-              className="w-full resize-y border border-gray-300 bg-white px-4 py-3 text-sm text-primary-dark transition-colors focus:border-primary-green focus:outline-none"
-            />
-          </div>
-
-          <button
+          {!canSend && (
+            <p>
+              Use this form to draft an enquiry, then send it from your email
+              app.
+            </p>
+          )}
+          <fieldset
             disabled={submissionStatus === 'sending'}
+            className="min-w-0 space-y-6"
+          >
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.website}
+                onChange={(event) =>
+                  setFormData((previous) => ({
+                    ...previous,
+                    website: event.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="name"
+                  className="mb-1.5 block text-sm font-medium text-primary-dark"
+                >
+                  Name
+                </label>
+                <input
+                  id="name"
+                  required
+                  autoComplete="name"
+                  value={formData.name}
+                  onChange={(event) =>
+                    setFormData((previous) => ({
+                      ...previous,
+                      name: event.target.value,
+                    }))
+                  }
+                  className="w-full border border-gray-300 bg-white px-4 py-3 text-sm text-primary-dark transition-colors focus:border-primary-green focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="email"
+                  className="mb-1.5 block text-sm font-medium text-primary-dark"
+                >
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  required
+                  autoComplete="email"
+                  value={formData.email}
+                  onChange={(event) =>
+                    setFormData((previous) => ({
+                      ...previous,
+                      email: event.target.value,
+                    }))
+                  }
+                  className="w-full border border-gray-300 bg-white px-4 py-3 text-sm text-primary-dark transition-colors focus:border-primary-green focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="projectType"
+                  className="mb-1.5 block text-sm font-medium text-primary-dark"
+                >
+                  What kind of project?
+                </label>
+                <select
+                  id="projectType"
+                  required
+                  value={formData.projectType}
+                  onChange={(event) =>
+                    setFormData((previous) => ({
+                      ...previous,
+                      projectType: event.target.value,
+                    }))
+                  }
+                  className="w-full border border-gray-300 bg-white px-4 py-3 text-sm text-primary-dark transition-colors focus:border-primary-green focus:outline-none"
+                >
+                  <option value="">Select one</option>
+                  {projectTypes.map((type) => (
+                    <option key={`project-type-${type}`} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label
+                  htmlFor="timeline"
+                  className="mb-1.5 block text-sm font-medium text-primary-dark"
+                >
+                  Timeline
+                </label>
+                <select
+                  id="timeline"
+                  required
+                  value={formData.timeline}
+                  onChange={(event) =>
+                    setFormData((previous) => ({
+                      ...previous,
+                      timeline: event.target.value,
+                    }))
+                  }
+                  className="w-full border border-gray-300 bg-white px-4 py-3 text-sm text-primary-dark transition-colors focus:border-primary-green focus:outline-none"
+                >
+                  <option value="">Select one</option>
+                  {timelines.map((timeline) => (
+                    <option key={`timeline-${timeline}`} value={timeline}>
+                      {timeline}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="description"
+                className="mb-1.5 block text-sm font-medium text-primary-dark"
+              >
+                Tell me about it
+              </label>
+              <textarea
+                id="description"
+                aria-describedby="description-limit"
+                required
+                rows={6}
+                value={formData.description}
+                onChange={(event) =>
+                  setFormData((previous) => ({
+                    ...previous,
+                    description: event.target.value,
+                  }))
+                }
+                placeholder="What is the research about? Who should it reach? What do you need help with?"
+                className="w-full resize-y border border-gray-300 bg-white px-4 py-3 text-sm text-primary-dark transition-colors focus:border-primary-green focus:outline-none"
+              />
+            </div>
+
+            <p className="text-sm" id="description-limit">
+              {formData.description.length.toLocaleString('en-GB')} / 5,000
+              characters
+              {formData.description.length > 5000 &&
+                canSend &&
+                ' · Shorten your message or email it directly.'}
+            </p>
+          </fieldset>
+          <button
+            disabled={
+              (canSend && formData.description.length > 5000) ||
+              submissionStatus === 'sending'
+            }
             className="bg-primary-dark px-8 py-4 text-sm font-semibold text-primary-cream transition-colors hover:bg-primary-green disabled:cursor-wait disabled:opacity-60"
           >
-            {submissionStatus === 'sending' ? 'Sending…' : 'Send project note'}
+            {submissionStatus === 'sending'
+              ? 'Sending…'
+              : canSend
+                ? 'Send project note'
+                : 'Prepare email'}
           </button>
           <div className="text-sm" aria-live="polite">
             {submissionStatus === 'success' && (
@@ -460,17 +526,34 @@ export default function ServicesContent() {
                 Thank you. Your message has been sent.
               </p>
             )}
-            {submissionStatus === 'error' && (
-              <p className="my-0 text-gray-700">
-                The form could not send your message. Please email{' '}
+            {(submissionStatus === 'error' || submissionStatus === 'draft') && (
+              <div>
+                <p>
+                  {submissionStatus === 'error'
+                    ? 'We could not confirm sending. Your draft is still here.'
+                    : 'Your draft is ready. Send it from your email app.'}
+                </p>
                 <a
-                  href="mailto:jonaschlegel@gmail.com"
-                  className="font-semibold text-primary-green underline"
+                  href={
+                    emailLink.length < 1800
+                      ? emailLink
+                      : 'mailto:jonaschlegel@gmail.com'
+                  }
+                  className="underline"
                 >
-                  jonaschlegel@gmail.com
+                  {emailLink.length < 1800
+                    ? 'Open draft in your email app'
+                    : 'Copy the draft below into an email to jonaschlegel@gmail.com'}
                 </a>
-                .
-              </p>
+                <textarea
+                  aria-label="Email draft"
+                  readOnly
+                  value={draft}
+                  rows={6}
+                  className="mt-3 w-full bg-white p-3"
+                  onFocus={(e) => e.currentTarget.select()}
+                />
+              </div>
             )}
           </div>
         </form>

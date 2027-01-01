@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://jonaschlegel.com';
 
   // Get visible projects from content data
-  const visibleProjects = projectsData.projectsList.filter((p) => !p.hidden);
+  const visibleProjects = projectsData.projectsList;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -39,11 +39,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/cv`,
       changeFrequency: 'monthly',
       priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/impact`,
-      changeFrequency: 'monthly',
-      priority: 0.7,
     },
     {
       url: `${baseUrl}/imprint`,

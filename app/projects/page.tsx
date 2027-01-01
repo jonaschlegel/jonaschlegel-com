@@ -34,7 +34,7 @@ export const metadata: Metadata = generateSEOMetadata({
 
 /** Projects listing page showing all portfolio items with structured data. */
 export default function ProjectsPage() {
-  const visibleProjects = projectsData.projectsList.filter((p) => !p.hidden);
+  const visibleProjects = projectsData.projectsList;
   const projectOverviews: ProjectOverview[] = visibleProjects.map((project) => {
     const services = project.services.join(' ').toLowerCase();
     const category = services.includes('web development')

@@ -151,7 +151,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 key={`info-${item.label}`}
                 className="flex gap-6 py-3 first:pt-0 last:pb-0"
               >
-                <dt className="w-28 shrink-0 text-sm text-neutral-500">
+                <dt className="w-28 shrink-0 text-sm text-neutral-600">
                   {item.label}
                 </dt>
                 <dd className="text-sm text-neutral-800">{item.value}</dd>
@@ -269,7 +269,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 ) : (
                   <span>{pub.title}</span>
                 )}
-                <span className="text-neutral-500"> — {pub.venue}</span>
+                <span className="text-neutral-600"> — {pub.venue}</span>
               </li>
             ))}
           </ul>

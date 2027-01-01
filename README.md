@@ -94,6 +94,25 @@ The project enquiry form sends email through Resend. Copy `.env.example` to
 `.env.local`, add a Resend API key, and use a sender address from a verified
 domain. `CONTACT_TO_EMAIL` controls where enquiries are delivered.
 
+Configure `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` and `CONTACT_TO_EMAIL` in the
+hosting environment as server secrets. The sender must use a domain verified
+in Resend. Keep credentials out of source control. Without these values,
+`/services#contact` prepares a draft for the visitor's email app. The visitor
+must send it. With delivery enabled, the form clears only after Resend returns
+a message ID. A failed attempt keeps the enquiry available to copy or email.
+
+Run `node --test app/lib/contact-server.test.mjs` for offline checks. After a
+deployment, verify an authorised test submission against the provider's
+delivery status and the receiving inbox. Confirm that Reply addresses the
+visitor. Provider acceptance alone cannot confirm delivery.
+
+## Impact preview
+
+Use `pnpm dev` and open `/impact` locally. Production returns 404 for both
+the dashboard and its social preview and omits it from navigation and the
+sitemap. Shared CV facts remain public. Keep private data out of the repository.
+
+
 ## Image Assets
 
 Content and UI images live in `app/images` and are imported from TypeScript or TSX files so Next.js can read their dimensions and optimize them through `next/image`. The `public` folder is reserved for assets that must keep a stable public URL, such as favicons, manifests, and downloadable files.

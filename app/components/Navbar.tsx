@@ -27,18 +27,12 @@ export default function Navbar() {
         <ul className="archive-navigation">
           {navLinks.map((item) => (
             <li key={`navigation-${item.name}`}>
-              {'external' in item ? (
-                <a href={item.href} target="_blank" rel="noreferrer">
-                  {item.name}
-                </a>
-              ) : (
-                <Link
-                  href={item.href}
-                  aria-current={isCurrent(item.href) ? 'page' : undefined}
-                >
-                  {item.name}
-                </Link>
-              )}
+              <Link
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.name}
+              </Link>
             </li>
           ))}
         </ul>

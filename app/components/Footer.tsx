@@ -33,6 +33,7 @@ export default function Footer() {
           KVK {KVK_NUMBER}
         </a>
         <Link href="/imprint">Imprint</Link>
+        <Link href="/terms-and-conditions">Terms</Link>
         <Link href="/privacy-policy">Privacy</Link>
       </div>
     </footer>

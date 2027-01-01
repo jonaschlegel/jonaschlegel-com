@@ -62,7 +62,7 @@ export default function Imprint() {
             href={KVK_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary-green hover:underline"
+            className="text-primary-green underline underline-offset-4"
           >
             {KVK_NUMBER}
           </a>

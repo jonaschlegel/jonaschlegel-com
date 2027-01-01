@@ -272,9 +272,7 @@ export default function WorkArchive({
       items.filter((item) => {
         if (!item.visible) return false;
         const matchesCategory =
-          activeFilter === 'all'
-            ? item.collection === 'main'
-            : item.category === activeFilter;
+          activeFilter === 'all' || item.category === activeFilter;
         const matchesQuery =
           !normalizedQuery ||
           item.title.toLocaleLowerCase().includes(normalizedQuery);
@@ -362,12 +360,6 @@ export default function WorkArchive({
           {records.length} {records.length === 1 ? 'record' : 'records'}
           {imageCount !== records.length ? ` · ${imageCount} works` : ''}
         </span>
-        {activeFilter === 'all' ? (
-          <span>
-            All shows the main collection. Illustration also includes archInk
-            and studies.
-          </span>
-        ) : null}
       </div>
 
       {records.length ? (

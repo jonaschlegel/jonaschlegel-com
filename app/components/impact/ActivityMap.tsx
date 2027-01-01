@@ -131,7 +131,7 @@ export default function ActivityMap({ items }: { items: ImpactRecord[] }) {
         </div>
 
         <button
-          className="cursor-pointer underline"
+          className="min-h-11 cursor-pointer underline"
           onClick={() => setFilters({})}
           type="button"
         >
@@ -140,7 +140,7 @@ export default function ActivityMap({ items }: { items: ImpactRecord[] }) {
       </details>
       <div className="text-sm">
         <button
-          className="cursor-pointer underline"
+          className="min-h-11 cursor-pointer underline"
           type="button"
           aria-expanded={show}
           onClick={() => setShow(!show)}

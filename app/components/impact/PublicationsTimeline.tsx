@@ -201,6 +201,7 @@ export default function PublicationsTimeline({
         ))}
         <div aria-live="polite" className="text-sm">
           <h3 className="font-semibold">
+            {mode === 'cumulative' && 'Annual activity in '}
             {selected} {selected > first && `compared with ${selected - 1}`}
           </h3>
           <p className="mt-1">

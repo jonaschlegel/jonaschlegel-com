@@ -313,7 +313,7 @@ const createClusterIcon = (count: number) => {
   return L.divIcon({
     html: `<div style="
       background-color: ${color};
-      color: white;
+      color: #121912;
       width: ${sizeMap[size as keyof typeof sizeMap]}px;
       height: ${sizeMap[size as keyof typeof sizeMap]}px;
       border-radius: 50%;

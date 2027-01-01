@@ -2,7 +2,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { Fragment } from 'react';
 import CvMap from '../components/CvMap';
 import CvTabs from '../components/CvTabs';
@@ -360,17 +359,9 @@ const CvPage = async () => {
               <div>
                 <h1 className="text-4xl font-bold mb-4">Curriculum Vitae</h1>
                 <p className="text-lg text-gray-600 max-w-3xl">
-                  Comprehensive overview of my professional journey in
-                  archaeological research, science communication, and education.
-                  Explore my academic background, professional experience, and
-                  key contributions to the field of archaeology.
+                  Archaeological research, digital heritage, illustration and
+                  teaching.
                 </p>
-                <Link
-                  href="/impact"
-                  className="mt-3 inline-block text-sm text-primary-green underline"
-                >
-                  Explore the impact dashboard
-                </Link>
               </div>
             </div>
           </header>

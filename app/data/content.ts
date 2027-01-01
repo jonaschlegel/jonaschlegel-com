@@ -7,7 +7,6 @@ import {
 } from 'react-icons/bs';
 import jonaConference from '../images/jona-images/jona-oulu_conference-presentation.jpg';
 import adventuressCover from '../images/archive/adventuress-cover.jpg';
-import archaeoZine from '../images/archive/archaeo-zine.jpg';
 import archaeologyJournaling from '../images/archive/archaeology-journaling.png';
 import archaeologyOfBias from '../images/archive/archaeology-of-bias.png';
 import archeomatch from '../images/archive/archeomatch.png';
@@ -26,8 +25,6 @@ import pastrace from '../images/all-work/pastrace-brand-identity.webp';
 import romanBurial from '../images/archive/roman-burial.jpg';
 import surinameTijdmachine from '../images/archive/suriname-tijdmachine-1.webp';
 import surinameTijdmachineDetail from '../images/archive/suriname-tijdmachine-2.webp';
-import trowelJournalBlog from '../images/archive/trowel-journal-blog.jpg';
-import urbanChameleon from '../images/archive/urban-chameleon.jpg';
 import { archink2021Gallery } from '../content/galleries/archink-2021';
 import { archink2022Gallery } from '../content/galleries/archink-2022';
 import { archink2023Gallery } from '../content/galleries/archink-2023';
@@ -37,19 +34,10 @@ import { archink2025Gallery } from '../content/galleries/archink-2025';
 /** Navigation links used in the header and footer. */
 export const navLinks = [
   { name: 'Selected', href: '/' },
-  { name: 'All work', href: '/work' },
-  { name: 'About / CV', href: '/about' },
+  { name: 'Work', href: '/work' },
+  { name: 'Projects', href: '/projects' },
+  { name: 'About', href: '/about' },
   { name: 'Contact', href: '/#contact' },
-  {
-    name: 'Writing ↗',
-    href: 'https://archaeoink.substack.com/',
-    external: true,
-  },
-  {
-    name: 'Podcast ↗',
-    href: 'https://thingswethrewaway.substack.com/',
-    external: true,
-  },
 ] as const;
 
 /** Portfolio projects data including metadata, images, and service tags. */
@@ -785,116 +773,6 @@ export const projectsData = {
       externalUrl:
         'https://www.archaeoink.com/blog/archInk-Inktober-and-archaeology',
     },
-    {
-      id: '15',
-      name: 'Urban Chameleon',
-      slug: 'urban-chameleon',
-      image: urbanChameleon,
-      description:
-        "Interactive platform for exploring and analysing graffiti as cultural heritage along Vienna's Danube Canal.",
-      services: ['web development & design for archaeology'],
-      isFeatured: false,
-      hidden: true,
-      year: '2023',
-      location: 'Vienna, Austria',
-      institution:
-        'Ludwig Boltzmann Institute for Archaeological Prospection and Virtual Archaeology',
-      role: 'Wireframing, Mockup, Prototyping, Web Development',
-      duration: '2 months intensive work',
-      tools: [
-        'Next.js 13+',
-        'React',
-        'SCSS',
-        'TypeScript',
-        'Figma',
-        'Miro',
-        'OpenAtlas',
-        'Resium/CesiumJS',
-      ],
-      objective:
-        'Create an interactive platform for exploring and analysing graffiti in spatial and temporal context, preserving graffiti as cultural heritage.',
-      targetGroup: [
-        'Researchers needing efficient graffiti metadata queries',
-        'Graffitists wanting their work represented and preserved',
-        'General public exploring graffiti along the Danube Canal',
-      ],
-      challenges: [
-        'Graffiti are inherently transient, requiring dynamic temporal display',
-        'Managing and visualising large datasets with high-resolution 3D surface models in real-time',
-      ],
-      outcome:
-        'Public-facing digital platform for Project INDIGO documenting 13km of continuous graffiti along the Danube Canal.',
-      impact: [
-        'First interactive platform mapping graffiti as cultural heritage along the Danube Canal',
-        'Used by researchers at the Ludwig Boltzmann Institute for ongoing graffiti documentation',
-      ],
-    },
-    {
-      id: '16',
-      name: 'Trowel Journal Blog',
-      slug: 'trowel-journal-blog',
-      image: trowelJournalBlog,
-      description:
-        'Personal blog sharing ideas on archaeology, illustration, and scientific communication.',
-      services: [
-        'web development & design for archaeology',
-        'archaeological research & communication',
-      ],
-      isFeatured: false,
-      hidden: true,
-      year: '2023 - present',
-      role: 'Content creation, Web development, Design',
-      duration: 'Ongoing, weekly publication since October 2023',
-      tools: ['Next.js', 'Markdown', 'Tailwind CSS'],
-      objective:
-        'Share practical techniques, digital tools, and personal reflections on archaeology, illustration, and science communication.',
-      targetGroup: [
-        'Archaeologists seeking accessible content on techniques and digital tools',
-        'Illustrators looking for tips on scientific and archaeological illustration',
-        'Science communicators needing approachable methods for complex topics',
-      ],
-      challenges: [
-        'Balancing professionalism with personal expression across audiences',
-        'Maintaining consistent weekly publishing schedule alongside other work',
-        'Keeping Markdown-based content structure scalable as volume grows',
-      ],
-      outcome:
-        'International readership, referenced in academic publications and university course materials.',
-      impact: [
-        'Referenced in university course materials internationally',
-        'Weekly publication since October 2023 with growing international readership',
-      ],
-    },
-    {
-      id: '17',
-      name: 'archaeo Zine',
-      slug: 'archaeo-zine',
-      image: archaeoZine,
-      description:
-        'Illustrated zines translating peer-reviewed research into accessible formats for public audiences.',
-      services: [
-        'scientific & archaeological illustration',
-        'archaeological research & communication',
-      ],
-      isFeatured: false,
-      hidden: true,
-      year: 'Ongoing',
-      role: 'Illustration, Design, Content development',
-      tools: ['Procreate', 'Digital printing', 'Photography'],
-      objective:
-        'Democratize archaeological knowledge by transforming complex research into accessible, engaging zine formats.',
-      targetGroup: [
-        'Museum visitors and educators',
-        'Teachers and students in schools',
-        'Conference attendees and field archaeology audiences',
-      ],
-      challenges: [
-        'Translating complex academic research into visually engaging short formats',
-        'Balancing scientific accuracy with accessibility for non-specialist audiences',
-      ],
-      outcome:
-        'Zines on post-excavation processing, medieval cooking, and community archaeology, distributed at museums, schools, and conferences.',
-    },
   ],
 };
 
@@ -905,6 +783,8 @@ export const footerdata = {
     { name: 'Selected', href: '/' },
     { name: 'All work', href: '/work' },
     { name: 'About / CV', href: '/about' },
+    { name: 'Services', href: '/services' },
+    { name: 'Podcast', href: 'https://thingswethrewaway.substack.com/' },
     { name: 'Writing', href: 'https://archaeoink.substack.com/' },
   ],
   socialLinks: [

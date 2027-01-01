@@ -26,7 +26,7 @@ const config: Config = {
       colors: {
         primary: {
           dark: '#1C1F23', // Main dark background
-          green: '#007A57', // Accessible green for text and controls
+          green: '#006B4E', // Accessible green for text and controls
           teal: '#23786B', // Accessible secondary teal
           cream: '#F5F4F2', // Light cream/off-white
           yellow: '#E6D67C', // Accent yellow

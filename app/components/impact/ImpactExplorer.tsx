@@ -1060,7 +1060,18 @@ export default function ImpactExplorer({
                 values={[
                   ['Research software', ofType('Research software').length],
                   ['Datasets', ofType('Dataset').length],
-                  ['DOI links', distinct(scholarly.map((r) => doi(r.url)))],
+                  [
+                    'Software and dataset DOIs',
+                    distinct(
+                      scholarly
+                        .filter(
+                          (r) =>
+                            r.type === 'Dataset' ||
+                            r.type === 'Research software',
+                        )
+                        .map((r) => doi(r.url)),
+                    ),
+                  ],
                   [
                     'Digital projects',
                     projects.filter((r) => r.areas.includes('digital')).length,

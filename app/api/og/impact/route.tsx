@@ -4,6 +4,8 @@ export const runtime = 'edge';
 
 /** Generates an Open Graph image for the Impact dashboard page. */
 export function GET() {
+  if (process.env.NODE_ENV !== 'development')
+    {return new Response(null, { status: 404 });}
   try {
     return new ImageResponse(
       <div

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import ArchiveGrid from './components/ArchiveGrid';
 import ArchiveIntroduction from './components/ArchiveIntroduction';
@@ -74,6 +75,7 @@ export default function HomePage() {
             simply to say hello.
           </p>
           <div className="archive-contact__links">
+            <Link href="/services#contact">Project enquiries</Link>
             <a href="mailto:jonaschlegel@gmail.com">jonaschlegel@gmail.com</a>
             <a
               href="https://calendly.com/jonaschlegel"

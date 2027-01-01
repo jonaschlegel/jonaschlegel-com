@@ -37,7 +37,7 @@ export function generateSEOMetadata({
     `/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent('Archaeological Illustration, Drawing & Visual Science Communication')}`;
 
   const metadata: Metadata = {
-    title: fullTitle,
+    title: { absolute: fullTitle },
     description,
     authors: [{ name: author, url: baseUrl }],
     creator: author,

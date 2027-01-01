@@ -1,3 +1,5 @@
+import { connection } from 'next/server';
+import { mailSettings } from '../lib/contact-server';
 import type { Metadata } from 'next';
 import { generateSEOMetadata } from '../lib/seo';
 import ServicesContent from './ServicesContent';
@@ -80,10 +82,11 @@ const servicesStructuredData = {
 };
 
 /** Services page component. */
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  await connection();
   return (
     <>
-      <ServicesContent />
+      <ServicesContent canSend={Boolean(mailSettings())} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

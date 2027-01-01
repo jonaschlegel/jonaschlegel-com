@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import styles from './impact.module.css';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -24,27 +25,31 @@ import { generateImpactOGImageUrl } from '../lib/og-utils';
 import { generateSEOMetadata } from '../lib/seo';
 
 /** SEO metadata for the Impact page. */
-export const metadata: Metadata = generateSEOMetadata({
-  title: 'Impact',
-  description:
-    'Research, teaching, illustration, public writing and digital heritage projects by Jona Schlegel.',
-  canonical: 'https://jonaschlegel.com/impact',
-  keywords: [
-    'academic impact',
-    'h-index',
-    'altmetrics',
-    'science communication metrics',
-    'archaeology researcher profile',
-    'freelance academic impact',
-    'researcher dashboard',
-    'publication metrics',
-  ],
-  ogType: 'profile',
-  ogImage: generateImpactOGImageUrl(),
-});
+export const metadata: Metadata =
+  process.env.NODE_ENV !== 'development'
+    ? { robots: { index: false, follow: false } }
+    : generateSEOMetadata({
+        title: 'Impact',
+        description:
+          'Research, teaching, illustration, public writing and digital heritage projects by Jona Schlegel.',
+        canonical: 'https://jonaschlegel.com/impact',
+        keywords: [
+          'academic impact',
+          'h-index',
+          'altmetrics',
+          'science communication metrics',
+          'archaeology researcher profile',
+          'freelance academic impact',
+          'researcher dashboard',
+          'publication metrics',
+        ],
+        ogType: 'profile',
+        ogImage: generateImpactOGImageUrl(),
+      });
 
 /** Impact dashboard page showing multi-dimensional academic and professional impact. */
 const ImpactPage = async () => {
+  if (process.env.NODE_ENV !== 'development') notFound();
   const dataPath = path.join(process.cwd(), 'app/data/impact.json');
   const impactData: ImpactData = JSON.parse(
     await fs.readFile(dataPath, 'utf8'),
