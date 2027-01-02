@@ -80,17 +80,6 @@
 .page :is(section, details, header)[id] {
   scroll-margin-top: 6rem;
 }
-.page select {
-  max-width: 100%;
-  min-height: 2.5rem;
-  padding: 0.5rem 0.7rem;
-  border: 1px solid #bfcbc6;
-  border-radius: 0.4rem;
-  background: white;
-  color: #183e34;
-  cursor: pointer;
-}
-
 .choices {
   display: flex;
   flex-wrap: wrap;

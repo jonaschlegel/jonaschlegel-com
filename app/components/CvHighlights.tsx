@@ -10,7 +10,7 @@ export interface CvHighlight {
 
 const CvHighlights: FC<{ highlights: CvHighlight[] }> = ({ highlights }) => (
   <section className="my-12">
-    <h2 className="mb-3 font-merriweather text-2xl font-semibold">
+    <h2 className="mb-3 font-serif text-2xl font-semibold">
       Selected Contributions & Recognition
     </h2>
     <p className="mb-6 max-w-3xl text-gray-600">
@@ -19,10 +19,7 @@ const CvHighlights: FC<{ highlights: CvHighlight[] }> = ({ highlights }) => (
     </p>
     <div className="grid gap-3 md:grid-cols-2">
       {highlights.map((item) => (
-        <article
-          key={`${item.date}-${item.title}`}
-          className="rounded-lg border border-gray-200 p-4"
-        >
+        <article key={`${item.date}-${item.title}`} className="book-entry">
           <p className="mb-1 text-xs font-semibold uppercase text-primary-green">
             {item.date} · {item.category}
           </p>

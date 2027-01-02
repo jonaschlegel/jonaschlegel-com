@@ -369,7 +369,7 @@ const MapContent: React.FC<{
         const hasWorkProjects = data.workProjects.length > 0;
         const hasEducationProjects = data.educationProjects.length > 0;
 
-        // Determine marker type based on what's present
+        // Determine marker type based on what is present
         let markerType: 'work' | 'education' | 'project' | 'multiple';
 
         const hasWorkActivity = hasWork || hasWorkProjects;

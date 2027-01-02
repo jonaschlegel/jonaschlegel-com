@@ -58,7 +58,7 @@ const ImpactPage = async () => {
   const social = current.digitalPresence.platformMetrics;
   const records = dashboardRecords(impactData);
   const link = 'text-primary-green underline underline-offset-4';
-  const heading = 'font-merriweather text-2xl font-semibold mb-4';
+  const heading = 'font-serif text-2xl font-semibold mb-4';
   const stats = [
     ['Google Scholar citations', current.academic.totalCitations],
     ['h-index', current.academic.hIndex],
@@ -128,7 +128,7 @@ const ImpactPage = async () => {
         className={`${styles.page} container mx-auto max-w-5xl space-y-8 py-8 sm:space-y-12 sm:py-12`}
       >
         <header className="flex flex-wrap items-baseline justify-between gap-2">
-          <h1 className="font-merriweather text-4xl font-bold">Impact</h1>
+          <h1 className="font-serif text-4xl font-bold">Impact</h1>
           <p className="text-sm text-gray-600">
             Updated{' '}
             {new Date(lastUpdated).toLocaleDateString('en-GB', {

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -154,7 +154,7 @@ export default async function VisualWorkPage({ params }: WorkPageProps) {
   return (
     <article className="work-detail">
       <Link href="/work" className="work-back">
-        ← Back to all work
+        ← All work
       </Link>
       <div className="work-detail__layout">
         <figure className="work-detail__figure">
@@ -186,12 +186,7 @@ export default async function VisualWorkPage({ params }: WorkPageProps) {
             <p className="work-detail__summary">{publishedEditorial.summary}</p>
           ) : null}
           <dl className="work-facts">
-            <Fact label="Date" value={work.creation?.dateLabel} />
             <Fact label="Completed" value={work.creation?.completedOn} />
-            <Fact
-              label="Practice"
-              value={work.classification.primaryPractice}
-            />
             <Fact label="Form" value={work.classification.form} />
             <Fact
               label="Materials"
@@ -205,6 +200,17 @@ export default async function VisualWorkPage({ params }: WorkPageProps) {
             <Fact label="Dimensions" value={dimensionsLabel} />
             <Fact label="Duration" value={work.creation?.duration} />
           </dl>
+          {work.links
+            ?.filter((link) => link.type === 'case-study')
+            .map((link) => (
+              <Link
+                className="underline underline-offset-4"
+                href={link.url as Route}
+                key={link.url}
+              >
+                {link.label}
+              </Link>
+            ))}
           <p className="work-detail__rights">
             Unless otherwise credited, © Jona Schlegel / archaeoINK. All rights
             reserved. <Link href="/image-licensing">Usage details</Link>.

@@ -95,7 +95,7 @@ export default function ActivityMap({ items }: { items: ImpactRecord[] }) {
   );
   return (
     <section id="locations">
-      <h2 className="mb-3 font-merriweather text-2xl font-semibold">
+      <h2 className="mb-3 font-serif text-2xl font-semibold">
         Collaborations and locations
       </h2>
       <p>

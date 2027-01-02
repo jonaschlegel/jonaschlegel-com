@@ -21,7 +21,7 @@ import ActivityMap from './ActivityMap';
 import styles from '../../impact/impact.module.css';
 
 const link = 'text-primary-green underline underline-offset-4';
-const heading = 'font-merriweather text-2xl font-semibold mb-3';
+const heading = 'font-serif text-2xl font-semibold mb-3';
 const role = (name: string) => (r: RecordItem) => r.roles.includes(name);
 function Views({
   label,

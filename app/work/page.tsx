@@ -35,14 +35,7 @@ export default function WorkPage() {
 
   return (
     <div className="archive-page">
-      <ArchiveIntroduction
-        title="All work"
-        count={archiveItems.length + sketchfabItems.length}
-      >
-        An index of illustrations, visual explanations, maps, reconstructions,
-        interfaces, models and working studies. Browse by practice or search for
-        a title.
-      </ArchiveIntroduction>
+      <ArchiveIntroduction title="All work" />
       <WorkArchive items={archiveItems} sketchfabItems={sketchfabItems} />
     </div>
   );

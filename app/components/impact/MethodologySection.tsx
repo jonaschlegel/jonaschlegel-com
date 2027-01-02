@@ -87,7 +87,7 @@ const MethodologySection: FC<MethodologySectionProps> = ({
 
   return (
     <section className="mx-auto max-w-3xl">
-      <h2 className="mb-6 font-merriweather text-2xl font-semibold">
+      <h2 className="mb-6 font-serif text-2xl font-semibold">
         Methodology & Transparency
       </h2>
 

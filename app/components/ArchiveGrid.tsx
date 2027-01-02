@@ -1,9 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import { WorkLightbox } from './WorkArchive';
 import { useEffect, useState } from 'react';
-import type { Route } from 'next';
+
 import type {
   ArchiveGridItem,
   SketchfabGridItem,
@@ -32,6 +32,10 @@ export default function ArchiveGrid({
   showLabels = true,
   randomize = false,
 }: ArchiveGridProps) {
+  const [selected, setSelected] = useState<{
+    item: ArchiveGridItem;
+    trigger: HTMLButtonElement;
+  }>();
   const [orderedTiles, setOrderedTiles] = useState<ArchiveTile[]>([
     ...items.map((item) => ({ kind: 'image' as const, item })),
     ...sketchfabItems.map((item) => ({ kind: 'sketchfab' as const, item })),
@@ -75,12 +79,11 @@ export default function ArchiveGrid({
           />
         );
         const label = showLabels ? (
-          <span className="archive-tile__label">
+          <span className="book-caption">
             <span className="archive-tile__label-copy">
-              <span>{item.title}</span>
+              <span className="book-note">{item.title}</span>
               {item.creditLine && <small>{item.creditLine}</small>}
             </span>
-            {item.primaryPractice && <small>{item.primaryPractice}</small>}
           </span>
         ) : null;
         const tileProps = {
@@ -91,23 +94,35 @@ export default function ArchiveGrid({
           },
         };
 
-        return item.href ? (
-          <Link
-            key={`work-${item.href}`}
-            href={item.href as Route}
+        return (
+          <button
+            type="button"
+            key={item.filename}
             {...tileProps}
-            aria-label={`Open ${item.title}`}
+            aria-label={`Enlarge ${item.title}`}
+            onClick={(event) =>
+              setSelected({ item, trigger: event.currentTarget })
+            }
           >
             {content}
             {label}
-          </Link>
-        ) : (
-          <div key={`asset-${item.src.src}`} {...tileProps}>
-            {content}
-            {label}
-          </div>
+          </button>
         );
       })}
+      {selected && (
+        <WorkLightbox
+          record={{
+            kind: 'image',
+            key: selected.item.filename,
+            title: selected.item.title,
+            items: [selected.item],
+          }}
+          onClose={() => {
+            setSelected(undefined);
+            selected.trigger.focus({ preventScroll: true });
+          }}
+        />
+      )}
     </div>
   );
 }

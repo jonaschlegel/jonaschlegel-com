@@ -95,7 +95,7 @@ export default function ImpactRadar({ profile }: { profile: Profile }) {
           </p>
         </div>
         <div>
-          <h2 className="font-merriweather text-2xl font-semibold">
+          <h2 className="font-serif text-2xl font-semibold">
             Work by area
           </h2>
           <p className="my-3 text-sm text-gray-600">

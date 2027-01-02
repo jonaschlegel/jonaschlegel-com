@@ -6,9 +6,9 @@ import ServicesContent from './ServicesContent';
 
 /** SEO metadata for the Services page. */
 export const metadata: Metadata = generateSEOMetadata({
-  title: 'Services for Archaeology & Digital Heritage',
+  title: 'Illustration and web development',
   description:
-    'Archaeological illustration, visual communication, and full-stack digital heritage services for researchers, publishers, and heritage organisations.',
+    'Illustration and web development for researchers, museums and publishers.',
   canonical: 'https://jonaschlegel.com/services',
   keywords: [
     'archaeological illustration',
@@ -43,7 +43,7 @@ const servicesStructuredData = {
   name: 'archaeoINK – Archaeological Illustration & Archaeology Web Development',
   url: 'https://jonaschlegel.com/services',
   description:
-    'Archaeological illustration, visual science communication, and full-stack digital heritage platforms by Jona Schlegel.',
+    'Archaeological illustration and web development by Jona Schlegel.',
   provider: {
     '@type': 'Person',
     name: 'Jona Schlegel',
@@ -65,16 +65,16 @@ const servicesStructuredData = {
           '@type': 'Service',
           name: 'Visual Communication',
           description:
-            'Research-led reconstruction, scientific and editorial illustration, publication artwork, and visual narratives for archaeology.',
+            'Drawings of finds, archaeological reconstructions and journal covers.',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Digital Heritage Products',
+          name: 'Web development',
           description:
-            'Research platforms, digital collections, interactive maps, linked-data interfaces, and full-stack development for heritage organisations.',
+            'Websites, interactive maps and searchable collections for research teams and museums.',
         },
       },
     ],

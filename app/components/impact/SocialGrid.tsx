@@ -37,7 +37,7 @@ const SocialGrid: FC<SocialGridProps> = ({ platforms, metrics }) => {
       <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary-green">
         Digital Presence
       </p>
-      <h2 className="mb-3 font-merriweather text-2xl font-semibold md:text-3xl">
+      <h2 className="mb-3 font-serif text-2xl font-semibold md:text-3xl">
         Social Media
       </h2>
       <p className="mb-8 max-w-2xl text-gray-600">

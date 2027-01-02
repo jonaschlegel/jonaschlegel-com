@@ -1,0 +1,316 @@
+/* Shared paper, lettering and controls. Keep notes separate from instructions. */
+:root {
+  --book-serif: var(--font-garamond), Georgia, serif;
+  --paper: #f1efe8;
+  --sheet: #faf8ef;
+  --ink: #24251f;
+  --pencil: #645f52;
+  --annotation: #89391f;
+  --rule: #888372;
+  --hairline: #d1ccb9;
+  --wash: #eae5d7;
+}
+
+.book-note {
+  font:
+    400 1.65rem/1.25 var(--font-fieldbook),
+    cursive;
+  letter-spacing: normal;
+  color: var(--annotation);
+  text-transform: none;
+}
+
+.book-caption {
+  display: block;
+  padding: 0.6rem 0.25rem;
+  margin: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.book-caption.book-note,
+.book-caption .book-note {
+  font-size: 1.35rem;
+}
+
+.book-caption small {
+  font:
+    400 0.8rem/1.4 var(--font-geist-sans),
+    sans-serif;
+  color: var(--pencil);
+}
+
+.home-page .archive-tile {
+  background: transparent;
+  color: var(--ink);
+}
+
+.home-page button.archive-tile:is(:hover, :focus-visible) .book-note {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.home-page .archive-grid {
+  gap: 1rem;
+}
+
+.book-sheet {
+  min-width: 0;
+  background: var(--sheet);
+  border: 1px solid var(--hairline);
+  padding: clamp(1.25rem, 4vw, 3.25rem);
+  box-shadow:
+    2px 3px 0 var(--paper),
+    3px 4px 0 var(--hairline);
+}
+
+.book-entry {
+  padding: 1rem 0;
+}
+
+.book-entry + .book-entry {
+  border-top: 1px solid var(--hairline);
+}
+
+.book-frame {
+  border: 1px solid var(--hairline);
+}
+
+.book-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.book-control,
+main select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.875rem;
+  padding: 0.55rem 0.2rem;
+  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--rule);
+  background-color: transparent;
+  font:
+    400 1rem/1.5 var(--font-geist-sans),
+    sans-serif;
+}
+
+.book-control {
+  display: block;
+  width: 100%;
+}
+
+textarea.book-control {
+  border: 1px solid var(--rule);
+  resize: vertical;
+  padding: 0.25rem 0.8rem;
+  line-height: 2rem;
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(2rem - 1px),
+    #dedbce calc(2rem - 1px) 2rem
+  );
+  background-position: 0 0.125rem;
+  background-attachment: local;
+}
+
+.book-label + textarea {
+  margin-top: 0.65rem;
+}
+
+main select {
+  width: auto;
+  cursor: pointer;
+  appearance: none;
+  padding-inline-end: 2.125rem;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 20 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2.5 10 10 18 2' fill='none' stroke='%2389391f' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 1rem auto;
+  background-position: right 0.45rem center;
+  text-overflow: ellipsis;
+}
+
+.book-sheet select,
+main select.w-full {
+  width: 100%;
+}
+
+main select:required:invalid {
+  color: var(--pencil);
+}
+
+.book-control:hover,
+main select:hover {
+  border-color: var(--ink);
+}
+
+.book-control:focus,
+main select:focus {
+  border-color: var(--annotation);
+  background-color: rgb(255 255 255 / 40%);
+}
+
+main select option {
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+/* Browsers with customisable selects keep native focus, typeahead and form semantics. */
+@supports (appearance: base-select) {
+  main select,
+  main select::picker(select) {
+    appearance: base-select;
+  }
+
+  main select {
+    align-items: center;
+    background-image: none;
+    padding-inline-end: 0.45rem;
+  }
+
+  main select::picker-icon {
+    content: '';
+    width: 0.7rem;
+    height: 0.7rem;
+    flex-shrink: 0;
+    border-right: 1.5px solid var(--annotation);
+    border-bottom: 1.5px solid var(--annotation);
+    transform: translateY(-0.15rem) rotate(45deg);
+  }
+
+  main select:open::picker-icon {
+    transform: translateY(0.15rem) rotate(225deg);
+  }
+
+  main select::picker(select) {
+    margin-block: 0.25rem;
+    padding: 0.35rem;
+    max-height: min(50dvh, 22rem);
+    max-width: calc(100vw - 2rem);
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    box-shadow: 0 5px 14px rgb(55 44 22 / 12%);
+  }
+
+  main select option {
+    padding: 0.65rem;
+    min-height: 2.75rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  main select option:disabled {
+    display: none;
+  }
+
+  main select option:checked {
+    color: var(--annotation);
+    font-weight: 600;
+  }
+
+  main select option:is(:hover, :focus-visible) {
+    background: var(--wash);
+    outline: 1px solid var(--pencil);
+    outline-offset: -1px;
+  }
+}
+
+.book-action,
+.book-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--ink);
+  color: var(--sheet);
+  background: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.book-action-secondary,
+.book-toggle {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.book-toggle {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.book-toggle[aria-pressed='true'] {
+  background: var(--wash);
+  border-color: var(--annotation);
+  color: var(--annotation);
+}
+
+.book-toggle[aria-pressed='true']::before {
+  content: '✓';
+  margin-right: 0.35rem;
+}
+
+.book-action:hover,
+.book-toggle:hover {
+  background: var(--annotation);
+  border-color: var(--annotation);
+  color: var(--sheet);
+}
+
+.book-action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cv-disclosure > summary,
+.work-detail summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.cv-disclosure > summary::-webkit-details-marker,
+.work-detail summary::-webkit-details-marker {
+  display: none;
+}
+
+.cv-disclosure > summary::before,
+.work-detail summary::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.8rem;
+  border-right: 1.5px solid var(--annotation);
+  border-bottom: 1.5px solid var(--annotation);
+  transform: rotate(-45deg);
+}
+
+.cv-disclosure[open] > summary::before,
+.work-detail details[open] summary::before {
+  transform: translateY(-0.15rem) rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  summary::before,
+  main select::picker-icon {
+    transition: transform 160ms ease;
+  }
+}
+
+@media (forced-colors: active) {
+  main select {
+    appearance: auto;
+    background-image: none;
+  }
+}

@@ -1,0 +1,105 @@
+.services {
+  max-width: 88rem;
+}
+
+.services-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+}
+
+.services-heading a:hover,
+.service-plates a:hover .book-note {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  text-decoration-thickness: 1px;
+}
+
+.service-spread,
+.service-enquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: 6vw;
+  margin-block: clamp(3rem, 6vw, 6rem);
+}
+
+.services h2 {
+  font-size: clamp(2.1rem, 3.65vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.services section > div:first-child > p {
+  max-width: 36ch;
+  font-size: 1.05rem;
+}
+
+.service-plates {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.service-plates a:nth-child(2) {
+  margin-top: 3rem;
+}
+
+.service-plates img {
+  width: 100%;
+  height: auto;
+}
+
+.service-plates figcaption {
+  margin-top: 0.55rem;
+  text-align: center;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  transform: rotate(-1.5deg);
+}
+
+.service-enquiry {
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.service-email {
+  display: block;
+  width: fit-content;
+  margin-block: 1.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.services .service-draft {
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+  color: var(--pencil);
+}
+
+.services .service-count {
+  margin: 0.4rem 0 1rem;
+  font-size: 0.8125rem;
+  text-align: right;
+  color: var(--pencil);
+}
+
+@media (max-width: 52rem) {
+  .service-spread,
+  .service-enquiry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .services section > div:first-child > p {
+    max-width: 56ch;
+  }
+
+  .service-plates a:nth-child(2) {
+    margin-top: 1rem;
+  }
+}

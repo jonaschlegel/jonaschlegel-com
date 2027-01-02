@@ -1,10 +1,25 @@
 import './globals.css';
+import './fieldbook.css';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import CrispScript from './components/CrispScript';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import Tracking from './Tracking';
+
+const garamond = localFont({
+  src: './fonts/EBGaramond.woff2',
+  variable: '--font-garamond',
+  weight: '400 800',
+  display: 'swap',
+});
+const fieldbook = localFont({
+  src: './fonts/JonaFieldbook-ExtraFine.otf',
+  variable: '--font-fieldbook',
+  weight: '400',
+  display: 'swap',
+  adjustFontFallback: false,
+});
 
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
@@ -16,14 +31,14 @@ const BASE_DESCRIPTION =
   'Illustration, visual research, reconstruction and digital heritage work by archaeologist Jona Schlegel.';
 
 const SHORT_DESCRIPTION =
-  'Archaeology in images, objects and interfaces by Jona Schlegel.';
+  'Drawings, maps and research websites by Jona Schlegel.';
 
 /** Site-wide metadata configuration for SEO, Open Graph, and Twitter cards. */
 export const metadata: Metadata = {
   metadataBase: new URL('https://jonaschlegel.com'),
   title: {
     template: '%s | Jona Schlegel',
-    default: 'Jona Schlegel | Archaeology in images and interfaces',
+    default: 'Jona Schlegel | Archaeology and illustration',
   },
   description: BASE_DESCRIPTION,
   authors: [{ name: 'Jona Schlegel', url: 'https://jonaschlegel.com' }],
@@ -45,7 +60,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://jonaschlegel.com',
     siteName: 'Jona Schlegel',
-    title: 'Jona Schlegel | Archaeology in images and interfaces',
+    title: 'Jona Schlegel | Archaeology and illustration',
     description: BASE_DESCRIPTION,
     images: [
       {
@@ -58,7 +73,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jona Schlegel | Archaeology in images and interfaces',
+    title: 'Jona Schlegel | Archaeology and illustration',
     description: SHORT_DESCRIPTION,
     images: [
       '/api/og?title=Jona%20Schlegel&subtitle=Archaeological%20Science%20Communication%20%26%20Knowledge%20Management',
@@ -94,7 +109,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`bg-primary-cream text-primary-dark ${geistSans.variable}`}
+      className={`bg-primary-cream text-primary-dark ${geistSans.variable} ${garamond.variable} ${fieldbook.variable}`}
     >
       <head>
         {/* Favicon and Icons */}
@@ -129,15 +144,14 @@ export default function RootLayout({
               '@id': 'https://jonaschlegel.com/#jona',
               name: 'Jona Schlegel',
               url: 'https://jonaschlegel.com',
-              jobTitle:
-                'Archaeological Illustrator & Archaeology Web Developer',
+              jobTitle: 'Archaeologist, illustrator and web developer',
               worksFor: {
                 '@type': 'Organization',
                 '@id': 'https://jonaschlegel.com/#archaeoink',
                 name: 'archaeoINK',
                 url: 'https://jonaschlegel.com',
                 description:
-                  'Visual science communication studio for archaeological illustration, archaeology web development, and heritage design.',
+                  'Jona Schlegel’s illustration and web development practice.',
               },
               alumniOf: [
                 {

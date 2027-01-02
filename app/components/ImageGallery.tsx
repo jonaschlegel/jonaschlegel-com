@@ -39,11 +39,14 @@ export default function ImageGallery({ images }: ImageGalleryProps) {
             width={600}
             height={600}
             sizes={imageSizes}
-            className="h-auto w-full rounded-lg"
+            className="h-auto w-full"
           />
           {image.caption && (
-            <p className="mt-1 text-center text-xs text-neutral-600">
-              {image.caption}
+            <p className="book-note book-caption">
+              {image.caption.replace(
+                /^archInk \d{4} – (Day \d+) archaeological ink drawing$/,
+                '$1',
+              )}
             </p>
           )}
         </div>

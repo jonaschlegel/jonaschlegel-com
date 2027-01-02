@@ -28,15 +28,6 @@ const featuredSlugs = [
   'adventuress-cover',
 ];
 
-const storyCopy: Record<string, string> = {
-  'suriname-tijdmachine':
-    'One interface for exploring archival records, historical maps, people, and places across Suriname’s past.',
-  'roman-burial':
-    'A scientifically grounded reconstruction giving a Roman mother and daughter a visible presence again.',
-  'adventuress-cover':
-    'A publication cover connecting generations of women who have shaped archaeological practice.',
-};
-
 /** Three lead stories followed by a compact, filterable project archive. */
 export default function ProjectsGrid({
   projects,
@@ -98,15 +89,15 @@ export default function ProjectsGrid({
                 }
               >
                 <div>
-                  <p className="eyebrow">
+                  <p className="book-note my-0">
                     {project.category} · {project.year}
                   </p>
-                  <h3 className="mt-2 font-merriweather text-2xl font-semibold transition-colors group-hover:text-primary-green md:text-3xl">
+                  <h3 className="mt-2 font-serif text-2xl font-semibold transition-colors group-hover:text-primary-green md:text-3xl">
                     {project.name}
                   </h3>
                 </div>
                 <p className="my-0 mt-2 max-w-xl text-base leading-relaxed text-gray-700">
-                  {storyCopy[project.slug] ?? project.description}
+                  {project.description}
                 </p>
               </div>
             </Link>
@@ -117,9 +108,8 @@ export default function ProjectsGrid({
       <section className="mb-24" aria-labelledby="archive-heading">
         <div className="mb-10 border-b border-primary-dark pb-6 md:flex md:items-end md:justify-between">
           <div>
-            <p className="eyebrow">More work</p>
             <h2 id="archive-heading" className="mt-2 text-3xl md:text-4xl">
-              Project archive
+              Other projects
             </h2>
           </div>
           <div
@@ -165,7 +155,7 @@ export default function ProjectsGrid({
                 <p className="my-0 text-xs font-semibold uppercase tracking-wider text-primary-green">
                   {project.category} · {project.year}
                 </p>
-                <h3 className="mt-1.5 font-merriweather text-lg font-semibold leading-snug transition-colors group-hover:text-primary-green md:text-xl">
+                <h3 className="mt-1.5 font-serif text-lg font-semibold leading-snug transition-colors group-hover:text-primary-green md:text-xl">
                   {project.name}
                 </h3>
                 <p className="my-0 mt-1 text-sm text-gray-600">

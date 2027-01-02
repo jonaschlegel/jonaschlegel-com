@@ -48,7 +48,7 @@ export default function PublicationsTimeline({
   return (
     <section aria-label="Publications and citations" className="scroll-mt-20">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-merriweather text-2xl font-semibold">
+        <h2 className="font-serif text-2xl font-semibold">
           Work over time
         </h2>
         <div

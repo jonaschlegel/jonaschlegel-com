@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { ProjectType } from '../../../types/global';
-import Breadcrumbs from '../../components/Breadcrumbs';
+import Link from 'next/link';
 import ImageGallery from '../../components/ImageGallery';
 import { projectsData } from '../../data/content';
 import { generateProjectOGImageUrl } from '../../lib/og-utils';
@@ -42,9 +42,7 @@ export async function generateMetadata({
   }
 
   const projectTitle = `${project.name} | Jona Schlegel`;
-  const projectDescription =
-    project.description ||
-    `Explore ${project.name}, a project by Jona Schlegel showcasing expertise in archaeological research, science communication, and knowledge management.`;
+  const projectDescription = project.description;
 
   // Create OG image URL with project data
   const ogImageUrl = generateProjectOGImageUrl({
@@ -104,14 +102,24 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const infoItems: { label: string; value: string }[] = [
     ...(project.institution
-      ? [{ label: 'Institution', value: project.institution }]
+      ? [
+          {
+            label:
+              slug === 'roman-burial'
+                ? 'Journal'
+                : slug === 'pastrace'
+                  ? 'Client'
+                  : 'Institution',
+            value: project.institution,
+          },
+        ]
       : []),
     { label: 'Role', value: project.role },
     ...(project.duration
       ? [{ label: 'Duration', value: project.duration }]
       : []),
     { label: 'Tools', value: project.tools.join(', ') },
-    { label: 'Year', value: project.year },
+    { label: 'Date', value: project.year },
     ...(project.location
       ? [{ label: 'Location', value: project.location }]
       : []),
@@ -119,13 +127,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="container mx-auto px-4 py-12">
-      <Breadcrumbs />
+      <Link className="work-back" href="/projects">
+        ← All projects
+      </Link>
 
       {/* Header */}
       <header className="mb-10">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary-green">
-          {project.services[0]}
-        </p>
         <h1 className="mb-3 text-3xl font-bold md:text-4xl">{project.name}</h1>
         <p className="max-w-3xl text-lg text-neutral-600 leading-relaxed">
           {project.description}
@@ -145,12 +152,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           />
         </div>
         <div className="flex flex-col justify-center">
-          <dl className="divide-y divide-neutral-200">
+          <p className="mb-5 max-w-prose leading-relaxed">{project.outcome}</p>
+          <dl>
             {infoItems.map((item) => (
-              <div
-                key={`info-${item.label}`}
-                className="flex gap-6 py-3 first:pt-0 last:pb-0"
-              >
+              <div key={`info-${item.label}`} className="flex gap-4 py-1">
                 <dt className="w-28 shrink-0 text-sm text-neutral-600">
                   {item.label}
                 </dt>
@@ -164,84 +169,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       {/* Gallery */}
       {project.galleryImages && project.galleryImages.length > 0 && (
         <section className="mb-12">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-primary-green">
-            Gallery
-          </h2>
+          <h2 className="sr-only">Gallery</h2>
           <ImageGallery images={project.galleryImages} />
-        </section>
-      )}
-
-      {/* Objective */}
-      <section className="mb-10 max-w-3xl">
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary-green">
-          Objective
-        </h2>
-        <p className="text-neutral-700 leading-relaxed">{project.objective}</p>
-      </section>
-
-      {/* Challenges + Target Group */}
-      <div className="mb-12 grid gap-8 md:grid-cols-2">
-        {project.challenges && project.challenges.length > 0 && (
-          <section>
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-green">
-              Challenges
-            </h2>
-            <ul className="space-y-2">
-              {project.challenges.map((challenge) => (
-                <li
-                  key={`challenge-${challenge.slice(0, 30).replace(/\s+/g, '-')}`}
-                  className="flex gap-2 text-sm text-neutral-700"
-                >
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-green" />
-                  {challenge}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        <section>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-green">
-            Target Group
-          </h2>
-          <ul className="space-y-2">
-            {project.targetGroup.map((group) => (
-              <li
-                key={`target-${group.slice(0, 30).replace(/\s+/g, '-')}`}
-                className="flex gap-2 text-sm text-neutral-700"
-              >
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-green" />
-                {group}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      {/* Outcome */}
-      <section className="mb-12 border-l-2 border-primary-green pl-6 max-w-3xl">
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary-green">
-          Outcome
-        </h2>
-        <p className="text-neutral-700 leading-relaxed">{project.outcome}</p>
-      </section>
-
-      {/* Impact */}
-      {project.impact && project.impact.length > 0 && (
-        <section className="mb-12 max-w-3xl rounded-lg bg-primary-green/5 p-6">
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-green">
-            Impact
-          </h2>
-          <ul className="space-y-2">
-            {project.impact.map((item) => (
-              <li
-                key={`impact-${item.slice(0, 30).replace(/\s+/g, '-')}`}
-                className="flex gap-2 text-sm text-neutral-700"
-              >
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-green" />
-                {item}
-              </li>
-            ))}
-          </ul>
         </section>
       )}
 
@@ -249,7 +178,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       {project.publications && project.publications.length > 0 && (
         <section className="mb-12 max-w-3xl">
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary-green">
-            Publications
+            Related reading
           </h2>
           <ul className="space-y-3">
             {project.publications.map((pub) => (
@@ -277,19 +206,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       )}
 
       {/* External Link */}
-      {project.externalUrl && (
-        <section className="mb-12 max-w-3xl">
-          <a
-            href={project.externalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md bg-primary-green px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-green/90"
-          >
-            Visit Project
-            <span aria-hidden="true">↗</span>
-          </a>
-        </section>
-      )}
+      {project.externalUrl &&
+        !project.publications?.some(
+          (pub) => pub.url === project.externalUrl,
+        ) && (
+          <section className="mb-12 max-w-3xl">
+            <a
+              href={project.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="book-action"
+            >
+              Open project
+              <span aria-hidden="true">↗</span>
+            </a>
+          </section>
+        )}
 
       {/* CreativeWork Structured Data */}
       <script
@@ -298,9 +230,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           __html: JSON.stringify(
             generateCreativeWorkStructuredData({
               title: project.name,
-              description:
-                project.description ||
-                `Project by Jona Schlegel showcasing expertise in archaeological research and science communication.`,
+              description: project.description,
               url: `https://jonaschlegel.com/projects/${slug}`,
               imageUrl: generateProjectOGImageUrl({
                 title: project.name,

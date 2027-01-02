@@ -15,7 +15,7 @@ export default function CalendlyButton({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-12 items-center justify-center rounded-full bg-primary-green px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-dark ${className}`}
+      className={`book-action book-action-secondary ${className}`}
     >
       {text}
       <span className="sr-only"> (opens in a new tab)</span>

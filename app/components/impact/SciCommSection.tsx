@@ -54,7 +54,7 @@ const SciCommSection: FC<SciCommSectionProps> = ({
       <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary-green">
         Science Communication
       </p>
-      <h2 className="mb-3 font-merriweather text-2xl font-semibold md:text-3xl">
+      <h2 className="mb-3 font-serif text-2xl font-semibold md:text-3xl">
         Podcast, Blog & Newsletter
       </h2>
       <p className="mb-8 max-w-2xl text-gray-600">
@@ -74,7 +74,7 @@ const SciCommSection: FC<SciCommSectionProps> = ({
           <div className="flex flex-wrap gap-6">
             {podcastStats.map((s) => (
               <div key={`pod-${s.label}`}>
-                <span className="font-merriweather text-lg font-bold text-primary-green">
+                <span className="font-serif text-lg font-bold text-primary-green">
                   {s.value}
                 </span>
                 <span className="ml-1 text-xs text-gray-500">{s.label}</span>
@@ -93,7 +93,7 @@ const SciCommSection: FC<SciCommSectionProps> = ({
               className="flex items-center gap-2 rounded-full border border-gray-200 px-4 py-2"
             >
               <span className="text-xs text-gray-600">{s.label}</span>
-              <span className="font-merriweather text-sm font-bold text-primary-green">
+              <span className="font-serif text-sm font-bold text-primary-green">
                 {s.value}
               </span>
             </div>

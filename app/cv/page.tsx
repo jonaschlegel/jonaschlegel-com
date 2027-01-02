@@ -16,7 +16,7 @@ import { generateSEOMetadata } from '../lib/seo';
 export const metadata: Metadata = generateSEOMetadata({
   title: 'CV',
   description:
-    'CV of Jona Schlegel – archaeological illustrator, visual science communicator, and web developer. Experience in archaeological drawing, full-stack development, and digital heritage platforms.',
+    'Jona Schlegel’s research, fieldwork, teaching and publications.',
   canonical: 'https://jonaschlegel.com/cv',
   keywords: [
     'archaeological illustrator CV',
@@ -358,10 +358,6 @@ const CvPage = async () => {
               </div>
               <div>
                 <h1 className="text-4xl font-bold mb-4">Curriculum Vitae</h1>
-                <p className="text-lg text-gray-600 max-w-3xl">
-                  Archaeological research, digital heritage, illustration and
-                  teaching.
-                </p>
               </div>
             </div>
           </header>
@@ -441,7 +437,7 @@ const CvPage = async () => {
 
                 return (
                   <div
-                    className="rounded-lg bg-gray-50 p-2 shadow"
+                    className="book-entry"
                     style={{
                       gridColumn: 2,
                       gridRow: `${rowStart} / ${rowEnd}`,
@@ -474,7 +470,7 @@ const CvPage = async () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                               >
-                                View Project or Institution
+                                Project or institution
                               </a>
                             )}
                           </div>
@@ -505,7 +501,7 @@ const CvPage = async () => {
                     gridColumn: 2,
                     gridRow: `${rowStart} / ${rowEnd}`,
                   }}
-                  className="p-2 rounded-lg shadow bg-gray-50"
+                  className="book-entry"
                 >
                   <div
                     style={{
@@ -532,7 +528,7 @@ const CvPage = async () => {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        View Project or Institution
+                        Project or institution
                       </a>
                     )}
                   </div>
@@ -561,7 +557,7 @@ const CvPage = async () => {
                     gridColumn: 3,
                     gridRow: `${rowStart} / ${rowEnd}`,
                   }}
-                  className="p-2 rounded-lg shadow bg-gray-50"
+                  className="book-entry"
                 >
                   <div
                     style={{
@@ -588,7 +584,7 @@ const CvPage = async () => {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        View Department
+                        Department
                       </a>
                     )}
                   </div>
@@ -615,7 +611,7 @@ const CvPage = async () => {
                     {yearPublications.map((pub) => (
                       <div
                         key={`publication-${getPublicationKey(pub)}`}
-                        className="p-2 rounded-lg shadow bg-gray-50"
+                        className="book-entry"
                       >
                         <h3 className="font-semibold text-gray-900 text-sm">
                           {pub.title}

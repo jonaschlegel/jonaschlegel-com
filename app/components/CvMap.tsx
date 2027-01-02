@@ -185,28 +185,22 @@ const CvMap: React.FC<CvMapProps> = ({
           <div className="flex flex-wrap gap-3 text-xs">
             <button
               onClick={() => setShowClusters(!showClusters)}
-              className={`px-3 py-1 rounded-full border-2 font-medium transition-all duration-200 ${
-                showClusters
-                  ? 'bg-primary-green text-white border-primary-green'
-                  : 'bg-transparent text-primary-green border-primary-green hover:bg-primary-green hover:text-white'
-              }`}
+              className="book-toggle"
+              aria-pressed={showClusters}
             >
-              Clusters: {showClusters ? 'ON' : 'OFF'}
+              Clusters
             </button>
             <button
               onClick={() => setShowDensity(!showDensity)}
-              className={`px-3 py-1 rounded-full border-2 font-medium transition-all duration-200 ${
-                showDensity
-                  ? 'bg-primary-teal text-white border-primary-teal'
-                  : 'bg-transparent text-primary-teal border-primary-teal hover:bg-primary-teal hover:text-white'
-              }`}
+              className="book-toggle"
+              aria-pressed={showDensity}
             >
-              Density: {showDensity ? 'ON' : 'OFF'}
+              Density
             </button>
           </div>
         </div>
       </div>
-      <div className="w-full h-80 rounded-lg overflow-hidden shadow-lg border border-gray-200">
+      <div className="book-frame w-full h-80 overflow-hidden">
         <MapWrapper
           locations={locations}
           projectData={projectData}

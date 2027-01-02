@@ -31,7 +31,7 @@ const CreativeSection: FC<CreativeSectionProps> = ({ creative, platforms }) => {
       <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary-green">
         Creative & Commercial
       </p>
-      <h2 className="mb-3 font-merriweather text-2xl font-semibold md:text-3xl">
+      <h2 className="mb-3 font-serif text-2xl font-semibold md:text-3xl">
         Shops & Creative Platforms
       </h2>
       <p className="mb-8 max-w-2xl text-gray-600">
@@ -47,7 +47,7 @@ const CreativeSection: FC<CreativeSectionProps> = ({ creative, platforms }) => {
               className="flex items-center gap-2 rounded-full border border-gray-200 px-4 py-2"
             >
               <span className="text-xs text-gray-600">{s.label}</span>
-              <span className="font-merriweather text-sm font-bold text-primary-green">
+              <span className="font-serif text-sm font-bold text-primary-green">
                 {s.value}
               </span>
             </div>

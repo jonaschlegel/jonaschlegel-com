@@ -1,7 +1,7 @@
 interface ArchiveIntroductionProps {
   title: string;
   count?: number;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 /** Compact page introduction that keeps the work inside the first viewport. */
@@ -15,10 +15,10 @@ export default function ArchiveIntroduction({
       <div>
         <h1>{title}</h1>
         {count !== undefined ? (
-          <p className="archive-index">{count} works in the visual archive</p>
+          <p className="archive-index">{count} works</p>
         ) : null}
       </div>
-      <p>{children}</p>
+      {children ? <p>{children}</p> : null}
     </header>
   );
 }

@@ -7,7 +7,7 @@ import { generateSEOMetadata } from '../lib/seo';
 export const metadata: Metadata = generateSEOMetadata({
   title: 'Selected Projects',
   description:
-    'Selected case studies in archaeological illustration, digital heritage platforms, visual science communication, and research-led design by Jona Schlegel.',
+    'Jona Schlegel’s fieldwork, illustrations and research software.',
   canonical: 'https://jonaschlegel.com/projects',
   keywords: [
     'archaeological illustration portfolio',
@@ -81,13 +81,8 @@ export default function ProjectsPage() {
 
   return (
     <div className="container mx-auto px-4">
-      <header className="max-w-4xl pb-16 pt-12 md:pb-24 md:pt-20">
-        <p className="eyebrow">Selected work &amp; experiments</p>
-        <h1 className="mt-4">Making research visible.</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-gray-700 md:text-xl">
-          Digital platforms, scientific illustrations, and self-initiated
-          experiments—all shaped by archaeological questions.
-        </p>
+      <header className="pb-10 pt-12 md:pt-20">
+        <h1>Projects</h1>
       </header>
 
       <ProjectsGrid projects={projectOverviews} />

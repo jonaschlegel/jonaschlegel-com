@@ -81,7 +81,7 @@ const AcademicSection: FC<AcademicSectionProps> = ({
       <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary-green">
         Academic Research
       </p>
-      <h2 className="mb-3 font-merriweather text-2xl font-semibold md:text-3xl">
+      <h2 className="mb-3 font-serif text-2xl font-semibold md:text-3xl">
         Publications & Citations
       </h2>
       <p className="mb-8 max-w-2xl text-gray-600">
@@ -109,7 +109,7 @@ const AcademicSection: FC<AcademicSectionProps> = ({
                 <span className="ml-1 text-xs text-gray-400">({m.source})</span>
               )}
             </div>
-            <span className="font-merriweather text-xl font-bold text-primary-green">
+            <span className="font-serif text-xl font-bold text-primary-green">
               {m.value}
             </span>
           </div>
@@ -125,7 +125,7 @@ const AcademicSection: FC<AcademicSectionProps> = ({
               className="flex items-center gap-2 rounded-full border border-primary-teal/20 bg-primary-teal/5 px-4 py-2"
             >
               <span className="text-xs text-gray-600">{ins.label}</span>
-              <span className="font-merriweather text-sm font-bold text-primary-teal">
+              <span className="font-serif text-sm font-bold text-primary-teal">
                 {ins.value}
               </span>
             </div>

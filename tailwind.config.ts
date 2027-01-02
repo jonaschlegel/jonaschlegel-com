@@ -21,7 +21,7 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        merriweather: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
+        serif: ['var(--font-garamond)', 'Georgia', 'serif'],
       },
       colors: {
         primary: {

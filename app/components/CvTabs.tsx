@@ -145,7 +145,7 @@ const CvTabs: React.FC<CvTabsProps> = ({
           {workEntries.map((entry) => (
             <div
               key={`mobile-work-${entry.id}`}
-              className="mb-4 p-4 rounded-lg shadow bg-gray-50"
+              className="book-entry"
             >
               <h3 className="font-semibold text-gray-900 text-sm">
                 {entry.data.title} at {entry.data.organization}
@@ -181,7 +181,7 @@ const CvTabs: React.FC<CvTabsProps> = ({
           {educationEntries.map((entry) => (
             <div
               key={`mobile-education-${entry.id}`}
-              className="mb-4 p-4 rounded-lg shadow bg-gray-50"
+              className="book-entry"
             >
               <h3 className="font-semibold text-gray-900 text-sm">
                 {entry.data.degree} at {entry.data.institution}
@@ -217,7 +217,7 @@ const CvTabs: React.FC<CvTabsProps> = ({
           {publications.map((pub) => (
             <div
               key={`mobile-publication-${getPublicationKey(pub)}`}
-              className="mb-4 p-4 rounded-lg shadow bg-gray-50"
+              className="book-entry"
             >
               <h3 className="font-semibold text-gray-900 text-sm">
                 {pub.title}

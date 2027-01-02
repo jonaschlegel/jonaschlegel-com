@@ -151,7 +151,7 @@ export const visualWorks: VisualWork[] = [
     },
     links: [
       {
-        label: 'Read the existing case study',
+        label: 'View project',
         url: '/projects/adventuress-cover',
         type: 'case-study',
       },
@@ -280,7 +280,7 @@ export const visualWorks: VisualWork[] = [
     },
     links: [
       {
-        label: 'Read the existing case study',
+        label: 'View project',
         url: '/projects/suriname-tijdmachine',
         type: 'case-study',
       },
@@ -376,7 +376,7 @@ export const visualWorks: VisualWork[] = [
     },
     links: [
       {
-        label: 'Read the existing case study',
+        label: 'View project',
         url: '/projects/roman-burial',
         type: 'case-study',
       },

@@ -80,7 +80,7 @@ export function GithubActivity() {
   );
   return (
     <section id="code">
-      <h2 className="mb-3 font-merriweather text-2xl font-semibold">
+      <h2 className="mb-3 font-serif text-2xl font-semibold">
         Public software contributions
       </h2>
       <p>
@@ -140,7 +140,7 @@ export function GithubActivity() {
 export function Audience({ data }: { data: ImpactData }) {
   return (
     <section id="audience">
-      <h2 className="font-merriweather text-2xl font-semibold">
+      <h2 className="font-serif text-2xl font-semibold">
         Audience snapshots
       </h2>
       <div className="overflow-x-auto">

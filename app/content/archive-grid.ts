@@ -34,6 +34,7 @@ export interface ArchiveGridItem {
   src: StaticImageData;
   alt: string;
   href?: string;
+  projectHref?: string;
   title: string;
   category: ArchiveCategory;
   collection: ArchiveCollection;
@@ -85,6 +86,24 @@ function fallbackCategory(practice = '', form = ''): ArchiveCategory {
   return 'illustration';
 }
 
+// Homepage crops have separate filenames from the full archive images.
+const alternateWorks: Record<string, string> = {
+  'illustration-bell-beaker.jpg': 'bell-beaker',
+  'illustration-burial-dog-human.jpg': 'friends',
+  'illustration-gender-bias.jpg': 'gender-bias',
+  'illustration-kore-reconstruction.jpg': 'kore-in-colour',
+  'illustration-ochre.jpg': 'ochre',
+};
+const projectPaths: Record<string, string> = {
+  'archInk-2021-PC.jpg': '/projects/archink-2021',
+  'archInk-2021-WhatThisAwlMeans.jpg': '/projects/archink-2021',
+  'archInk-2024-2.jpg': '/projects/archink-2024',
+  'illustration-bias-eurocentism copy.jpg': '/projects/archaeology-of-bias',
+  'pastrace-brand-identity.webp': '/projects/pastrace',
+  'necessary-reunions.png': '/projects/necessary-reunions',
+  'pastforwardhub-2.webp': '/projects/pastforwardhub',
+};
+
 /** Joins generated image imports to the single editable archive catalogue. */
 export function toArchiveGridItems(
   assets: ArchiveAsset[],
@@ -94,7 +113,8 @@ export function toArchiveGridItems(
     const catalogue = catalogueWorks[asset.filename];
     const work = works.find(
       (candidate) =>
-        filenameFromSource(candidate.images.primary.src) === asset.filename,
+        filenameFromSource(candidate.images.primary.src) === asset.filename ||
+        candidate.slug === alternateWorks[asset.filename],
     );
     const context = work?.credits
       ? [
@@ -111,6 +131,9 @@ export function toArchiveGridItems(
       filename: asset.filename,
       src: asset.src,
       alt: catalogue?.alt ?? work?.images.primary.alt ?? asset.alt,
+      projectHref:
+        work?.links?.find((link) => link.type === 'case-study')?.url ??
+        projectPaths[asset.filename],
       href: work ? `/work/${work.slug}` : undefined,
       title: catalogue?.title ?? work?.title ?? asset.alt,
       category:

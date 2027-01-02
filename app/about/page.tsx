@@ -71,7 +71,6 @@ const primaryExperience = primaryExperienceRecords.map((entry) => ({
   period: periodFrom(entry.startDate, entry.endDate),
   place: entry.organization,
   role: `${entry.title} · ${entry.location}`,
-  description: entry.description,
 }));
 
 const primaryExperienceSet = new Set(primaryExperienceRecords);
@@ -91,7 +90,6 @@ const education = educationData.map((entry) => ({
   period: periodFrom(entry.startDate, entry.endDate),
   place: entry.institution,
   role: entry.degree,
-  description: entry.description,
 }));
 
 const programmingKnowledge = [
@@ -183,7 +181,7 @@ const softwareKnowledge = [
   },
   {
     title: 'Knowledge management & collaboration',
-    content: 'Notion, Obsidian, Miro,',
+    content: 'Notion, Obsidian, Miro',
   },
   {
     title: 'Research & reference management',
@@ -323,14 +321,15 @@ export default function AboutPage() {
     <div className="about-archive">
       <section className="about-archive__introduction">
         <div>
-          <p className="archive-eyebrow">About / CV</p>
-          <h1>Archaeology, made visible.</h1>
+          <h1>About me</h1>
           <p className="about-archive__lead">
-            I trained in landscape archaeology in Berlin and worked in
-            archaeological prospection in Vienna. At the Huygens Institute, I
-            develop digital research tools for projects on Dutch and colonial
-            history. Through archaeoINK, I also work in scientific illustration
-            and web development.
+            I studied landscape archaeology in Berlin and worked on geophysical
+            surveys in Vienna. I now work at the Huygens Institute in Amsterdam,
+            where I help build tools for studying Dutch colonial history.
+          </p>
+          <p className="about-archive__lead">
+            I also work under the name archaeoINK. I illustrate archaeological
+            finds and design websites for research projects.
           </p>
           <nav
             aria-label="More about my work"
@@ -348,6 +347,9 @@ export default function AboutPage() {
             priority
             sizes="(max-width: 800px) 100vw, 38vw"
           />
+          <figcaption className="book-note book-caption">
+            Forschungsfest
+          </figcaption>
         </figure>
       </section>
 
@@ -356,7 +358,7 @@ export default function AboutPage() {
           <h2>Professional experience</h2>
           <CvRows entries={primaryExperience} />
           <details className="cv-disclosure">
-            <summary>Earlier archaeological and research positions</summary>
+            <summary>Earlier roles</summary>
             <CvRows entries={earlierExperience} />
           </details>
         </section>
@@ -367,13 +369,15 @@ export default function AboutPage() {
         </section>
 
         <section className="cv-section">
-          <h2>Programming knowledge</h2>
-          <KnowledgeGroups groups={programmingKnowledge} />
-        </section>
-
-        <section className="cv-section">
-          <h2>Software knowledge</h2>
-          <KnowledgeGroups groups={softwareKnowledge} />
+          <h2>Tools</h2>
+          <details className="cv-disclosure">
+            <summary>Programming</summary>
+            <KnowledgeGroups groups={programmingKnowledge} />
+          </details>
+          <details className="cv-disclosure">
+            <summary>Software</summary>
+            <KnowledgeGroups groups={softwareKnowledge} />
+          </details>
         </section>
 
         <section className="cv-section">
@@ -382,8 +386,10 @@ export default function AboutPage() {
         </section>
 
         <section className="cv-section">
-          <h2>Certificates</h2>
-          <CvRows entries={certificates} />
+          <details className="cv-disclosure">
+            <summary>Certificates</summary>
+            <CvRows entries={certificates} />
+          </details>
         </section>
 
         <section className="cv-section">
@@ -392,7 +398,7 @@ export default function AboutPage() {
         </section>
 
         <section className="cv-section">
-          <h2>Selected publications &amp; research outputs</h2>
+          <h2>Selected publications</h2>
           {selectedPublications.map((publication) => (
             <div
               className="cv-row cv-row--publication"

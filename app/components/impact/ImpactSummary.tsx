@@ -12,7 +12,7 @@ const ImpactSummary: FC<{
             key={`headline-${stat.name}`}
             className="flex flex-col items-center rounded-lg border border-gray-200 bg-white p-6 text-center"
           >
-            <span className="font-merriweather text-3xl font-bold tracking-tight text-primary-green lg:text-4xl">
+            <span className="font-serif text-3xl font-bold tracking-tight text-primary-green lg:text-4xl">
               {stat.number}
             </span>
             <span className="mt-1 text-sm text-gray-600">{stat.name}</span>

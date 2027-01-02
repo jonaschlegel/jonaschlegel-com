@@ -26,7 +26,7 @@ export default function Breadcrumbs({
   const breadcrumbItems = items || generateBreadcrumbsFromPath(pathname);
 
   if (breadcrumbItems.length <= 1) {
-    return null; // Don't show breadcrumbs on homepage
+    return null; // Do not show breadcrumbs on homepage
   }
 
   return (

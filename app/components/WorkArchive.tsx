@@ -107,7 +107,7 @@ function recordImageCount(record: ArchiveRecord) {
   return record.kind === 'image' ? record.items.length : 1;
 }
 
-function WorkLightbox({
+export function WorkLightbox({
   record,
   onClose,
 }: {
@@ -192,7 +192,7 @@ function WorkLightbox({
                   sizes="(max-width: 800px) 100vw, 70vw"
                 />
                 {record.items.length > 1 ? (
-                  <figcaption>{item.title}</figcaption>
+                  <figcaption className="book-note">{item.title}</figcaption>
                 ) : null}
               </figure>
             ))}
@@ -200,18 +200,14 @@ function WorkLightbox({
 
           <aside className="work-lightbox__facts">
             <dl>
-              {primary.year ? (
-                <div>
-                  <dt>Year</dt>
-                  <dd>{primary.year}</dd>
-                </div>
-              ) : null}
-              <div>
-                <dt>Practice</dt>
-                <dd>
-                  {primary.primaryPractice ?? categoryLabels[primary.category]}
-                </dd>
-              </div>
+              {primary.primaryPractice &&
+                primary.primaryPractice !==
+                  categoryLabels[primary.category] && (
+                  <div>
+                    <dt>Practice</dt>
+                    <dd>{primary.primaryPractice}</dd>
+                  </div>
+                )}
               {record.items.length > 1 ? (
                 <div>
                   <dt>Form</dt>
@@ -231,7 +227,7 @@ function WorkLightbox({
               ) : null}
               {primary.context ? (
                 <div>
-                  <dt>Project / context</dt>
+                  <dt>Context</dt>
                   <dd>{primary.context}</dd>
                 </div>
               ) : null}
@@ -246,8 +242,11 @@ function WorkLightbox({
                 </div>
               ) : null}
             </dl>
+            {primary.projectHref && (
+              <Link href={primary.projectHref as Route}>View project</Link>
+            )}
             {primary.href ? (
-              <Link href={primary.href as Route}>Open the full record</Link>
+              <Link href={primary.href as Route}>Work details</Link>
             ) : null}
           </aside>
         </div>
@@ -269,15 +268,20 @@ export default function WorkArchive({
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const filteredImages = useMemo(
     () =>
-      items.filter((item) => {
-        if (!item.visible) return false;
-        const matchesCategory =
-          activeFilter === 'all' || item.category === activeFilter;
-        const matchesQuery =
-          !normalizedQuery ||
-          item.title.toLocaleLowerCase().includes(normalizedQuery);
-        return matchesCategory && matchesQuery;
-      }),
+      groupItems(
+        items.filter((item) => {
+          if (!item.visible) return false;
+          const matchesCategory =
+            activeFilter === 'all' || item.category === activeFilter;
+          return matchesCategory;
+        }),
+      ).filter(
+        (record) =>
+          record.title.toLocaleLowerCase().includes(normalizedQuery) ||
+          record.items.some((item) =>
+            item.title.toLocaleLowerCase().includes(normalizedQuery),
+          ),
+      ),
     [activeFilter, items, normalizedQuery],
   );
   const filteredModels = useMemo(
@@ -292,7 +296,7 @@ export default function WorkArchive({
     [activeFilter, normalizedQuery, sketchfabItems],
   );
   const records: ArchiveRecord[] = [
-    ...groupItems(filteredImages),
+    ...filteredImages,
     ...filteredModels.map((item) => ({
       kind: 'model' as const,
       key: `model-${item.id}`,
@@ -345,12 +349,13 @@ export default function WorkArchive({
           ))}
         </div>
         <label className="work-archive__search">
-          <span className="sr-only">Search work by title</span>
+          <span className="sr-only">Search work by title or series</span>
           <input
             type="search"
+            className="book-control"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by title"
+            placeholder="Search by title or series"
           />
         </label>
       </div>

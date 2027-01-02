@@ -37,7 +37,7 @@ export const navLinks = [
   { name: 'Work', href: '/work' },
   { name: 'Projects', href: '/projects' },
   { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/#contact' },
+  { name: 'Contact', href: '#contact' },
 ] as const;
 
 /** Portfolio projects data including metadata, images, and service tags. */
@@ -50,17 +50,16 @@ export const projectsData = {
       slug: 'suriname-tijdmachine',
       image: surinameTijdmachine,
       description:
-        'Interactive heritage web platform reconnecting scattered historical Surinamese archives on georeferenced maps of Paramaribo and colonial plantation landscapes.',
+        'I work on the maps and search tools for this archive of Surinamese history.',
       services: [
         'web development & design for archaeology',
         'archaeological research & communication',
       ],
       isFeatured: true,
-      year: '2025 - 2026',
+      year: '2025–2026',
       location: 'Netherlands / Suriname',
       institution: 'Huygens Institute (KNAW) / Stichting Pica',
-      role: 'Web Developer, Interface Design',
-      duration: '2025–2026, with possible extension',
+      role: 'Web development and interface design',
       tools: [
         'Next.js',
         'TypeScript',
@@ -81,7 +80,7 @@ export const projectsData = {
         'Presenting sensitive colonial and slavery-related history with appropriate context',
       ],
       outcome:
-        'Launched platform with interactive maps, linked data infrastructure, and case studies on colonial Suriname history. Integrates Burgerlijke Stand, Wijkregister, Slavenregister, and Emancipatieregister.',
+        'The maps show streets in Paramaribo and former plantations. You can look up people and places in civil records, neighbourhood registers, slave registers and emancipation records.',
       impact: [
         'Connected to UNESCO Memory of the World-registered slave registers',
         'Cross-institutional collaboration between Dutch and Surinamese heritage organisations',
@@ -91,7 +90,7 @@ export const projectsData = {
         {
           src: surinameTijdmachineDetail,
           caption:
-            'Suriname Tijdmachine interface connecting stories, historical imagery, maps, and linked archival data',
+            'Historical map and archival records in Suriname Tijdmachine',
         },
       ],
       externalUrl: 'https://surinametijdmachine.org/',
@@ -102,13 +101,13 @@ export const projectsData = {
       slug: 'pastforwardhub',
       image: pastforwardhub,
       description:
-        'Full-stack Next.js platform connecting archaeologists worldwide with career opportunities, heritage network, and digital resources across academic and commercial sectors.',
+        'I co-founded PastForwardHub, a directory for archaeologists.',
       services: ['web development & design for archaeology'],
       isFeatured: false,
-      year: '2025 - present',
+      year: '2025–present',
       location: 'Amsterdam & Vienna',
       institution: 'PastForwardHub',
-      role: 'Co-founder, Design & Web Development',
+      role: 'Co-founder, designer and developer',
       tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Figma'],
       objective:
         'Build a sustainable career platform for archaeologists offering a directory, job board, resources, and community features to address systemic job insecurity in the field.',
@@ -122,7 +121,7 @@ export const projectsData = {
         'Coordinating co-founder responsibilities across design, development, marketing, and fundraising',
       ],
       outcome:
-        'Live platform with directory, job board, resources, and community features. Endorsed by EAA/ECA, ANA, and Direcția Patrimoniu Digital. The Kickstarter campaign attracted 29 backers but did not reach its target.',
+        'The site lists jobs and career resources. Our Kickstarter campaign had 29 backers and fell short of its funding goal.',
       impact: [
         'Endorsed by key archaeological organisations across Europe',
         'Developed a crowdfunding campaign with the founding team',
@@ -131,8 +130,7 @@ export const projectsData = {
       galleryImages: [
         {
           src: pastforwardhubDetail,
-          caption:
-            'PastForwardHub platform overview with career pathways, research snapshots, resources, and community support',
+          caption: 'PastForwardHub directory and research resources',
         },
       ],
       externalUrl: 'https://pastforwardhub.com/',
@@ -143,7 +141,7 @@ export const projectsData = {
       slug: 'necessary-reunions',
       image: necessaryReunions,
       description:
-        'Digital humanities platform using IIIF, georeferencing, and HTR to reconnect 17th-century Dutch East India Company archival maps with textual records for early modern Kerala.',
+        'I worked on a viewer for 30 Dutch East India Company maps of Kerala.',
       services: [
         'web development & design for archaeology',
         'archaeological research & communication',
@@ -152,8 +150,7 @@ export const projectsData = {
       year: '2025',
       location: 'Netherlands / Kerala, India',
       institution: 'Huygens Institute / University of Amsterdam',
-      role: 'Researcher, Interface Design and User Experience',
-      duration: 'March - December 2025',
+      role: 'Research and interface design',
       tools: [
         'Next.js',
         'React',
@@ -175,7 +172,7 @@ export const projectsData = {
         'Building interfaces for complex archival research spanning multiple institutions and countries',
       ],
       outcome:
-        're:Charted viewer for 30 annotated and georeferenced VOC maps, GAVOC historical thesaurus with LOD URIs, and a searchable gazetteer of Kerala place names. NWO XS funded. Published on Zenodo.',
+        'The same place can appear under different names on a map and in a written record. Our team linked the maps to a searchable index of historical and present-day place names. The project received NWO XS funding.',
       impact: [
         'NWO XS grant-funded research project at the Huygens Institute',
         'Platform, datasets, and code published on Zenodo and GitHub for open access',
@@ -189,11 +186,11 @@ export const projectsData = {
       slug: 'dh-benelux',
       image: dhBenelux,
       description:
-        'Custom Next.js website redesign for the Digital Humanities BeNeLux community — interactive conference maps, dynamic schedules, and open-access journal archive integration.',
+        'I redesigned the website for the Digital Humanities Benelux community.',
       services: ['web development & design for archaeology'],
       isFeatured: false,
       year: '2025',
-      role: 'Design, Development',
+      role: 'Design and development',
       tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Leaflet'],
       objective:
         'Redesign the DH BeNeLux website as a hub for the digital humanities community in Belgium, Netherlands, and Luxembourg, with interactive conference maps, journal browsing, and news.',
@@ -203,7 +200,7 @@ export const projectsData = {
         'Journal authors and readers',
       ],
       outcome:
-        'Redesigned community hub with conference history on interactive maps, journal volume browsing, news section, and search functionality for the DH BeNeLux network.',
+        'You can browse past conferences on a map, check the programme and search the journal archive.',
       externalUrl: 'https://dhbenelux.vercel.app/',
     },
     {
@@ -211,12 +208,11 @@ export const projectsData = {
       name: 'archInk Drawing Challenge 2025',
       slug: 'archink-2025',
       image: archink2025Gallery[0]!.src,
-      description:
-        'Annual archaeological ink drawing challenge combining Inktober prompts with visual science communication and landscape archaeology conceptual storytelling.',
+      description: 'Thirteen drawings from October 2025.',
       services: ['scientific & archaeological illustration'],
       isFeatured: false,
       year: '2025',
-      role: 'Illustration, Concept',
+      role: 'Concept and illustration',
       tools: ['Procreate', 'iPad', 'Pen & Ink'],
       objective:
         'Create daily ink drawings responding to archaeological prompts during October, using visual metaphors and conceptual illustration to communicate complex archaeological ideas to broad audiences.',
@@ -226,7 +222,7 @@ export const projectsData = {
         'Students and educators exploring archaeology through art',
       ],
       outcome:
-        '13 conceptual illustrations exploring archaeological themes through the Inktober drawing challenge format, shared across social media as part of the #archInk community.',
+        'Among the subjects were shell tools, flint, bronze and the traces left on objects after use.',
       impact: [
         'Contributed to public archaeology outreach through visual science communication',
         'Engaged with the global Inktober community while maintaining archaeological focus',
@@ -266,14 +262,14 @@ export const projectsData = {
       slug: 'archink-stratigraphic-profile',
       image: archink2025,
       description:
-        'Interactive educational web tool visualising archaeological stratigraphy from modern surface to bedrock through illustrated layers with CIDOC CRM-informed data design.',
+        'I drew a section through seven layers of soil and rock, from the surface to bedrock.',
       services: [
         'web development & design for archaeology',
         'scientific & archaeological illustration',
       ],
       isFeatured: false,
       year: '2025',
-      role: 'Illustration, Concept, Development',
+      role: 'Illustration and development',
       tools: ['Next.js', 'TypeScript', 'Procreate'],
       objective:
         'Create an interactive visualisation of archaeological stratigraphy, illustrating 7 excavation layers from present day to natural bedrock with period-specific artifacts and soil descriptions.',
@@ -283,7 +279,7 @@ export const projectsData = {
         'Public audiences curious about how archaeological excavation works',
       ],
       outcome:
-        'Interactive web tool showing 7 illustrated layers (A-Horizon to bedrock) spanning from present day to millions of years ago, each with detailed soil descriptions, period context, and artifact examples.',
+        'Select a layer to see its soil description, the period it represents and examples of finds.',
       externalUrl: 'https://arch-ink-transformation.vercel.app/',
     },
     {
@@ -292,11 +288,11 @@ export const projectsData = {
       slug: 'archeomatch',
       image: archeomatch,
       description:
-        'Interactive web app matching archaeology students to their ideal specialisms — from landscape archaeology to bioarchaeology — based on research interests and personality.',
+        'A quiz I designed for students choosing a subject within archaeology.',
       services: ['web development & design for archaeology'],
       isFeatured: false,
       year: '2025 (in development)',
-      role: 'Concept, Design, Development',
+      role: 'Concept, design and development',
       tools: ['Next.js', 'TypeScript', 'Tailwind CSS'],
       objective:
         'Help students and curious people discover their ideal archaeological discipline through a gamified personality quiz and swipe-based exploration of 47 disciplines.',
@@ -310,7 +306,7 @@ export const projectsData = {
         'Keeping 47 discipline profiles accurate, engaging, and visually distinct',
       ],
       outcome:
-        'Web application with personality quiz, swipe-based discipline exploration, compatibility scores, and university/career path recommendations covering 47 archaeological disciplines.',
+        'Students can follow suggestions based on their answers or browse all 47 subjects.',
       externalUrl: 'https://v0-archaeology-discipline-tinder.vercel.app/',
     },
     {
@@ -319,14 +315,14 @@ export const projectsData = {
       slug: 'archaeology-of-bias',
       image: archaeologyOfBias,
       description:
-        'Interactive web platform exploring cognitive and confirmation biases in archaeological interpretation through flip cards, critical analysis, and visual data storytelling.',
+        'How does an early assumption affect what we notice during an excavation?',
       services: [
         'web development & design for archaeology',
         'archaeological research & communication',
       ],
       isFeatured: false,
       year: '2025 (in progress)',
-      role: 'Concept, Research, Design, Development',
+      role: 'Research, design and development',
       tools: ['Next.js', 'TypeScript', 'Tailwind CSS'],
       objective:
         'Present and explain common biases in archaeology — sampling, survivorship, confirmation, presentism, cultural, and funding bias — through an interactive, educational web experience.',
@@ -340,7 +336,7 @@ export const projectsData = {
         'Balancing academic rigour with visual interactivity',
       ],
       outcome:
-        'Interactive web platform with flip-card explorations of 6 major archaeological biases, each with examples, illustrations, and links to further reading.',
+        'I made six illustrated cards about bias in archaeological interpretation. Each card gives an example and links to further reading.',
       externalUrl: 'https://v0-the-archaeology-of-bias.vercel.app/',
     },
     {
@@ -349,11 +345,11 @@ export const projectsData = {
       slug: 'archaeology-journaling',
       image: archaeologyJournaling,
       description:
-        'Daily archaeological illustration practice app providing timed drawing sessions with open-access artefacts from The Met, Rijksmuseum, Smithsonian, and global heritage collections.',
+        'I built a sketchbook for timed drawing sessions using objects from museum collections.',
       services: ['web development & design for archaeology'],
       isFeatured: false,
       year: '2025',
-      role: 'Concept, Design, Development',
+      role: 'Concept, design and development',
       tools: ['Next.js', 'TypeScript', 'Tailwind CSS'],
       objective:
         'Combine archaeology journaling with daily drawing practices, letting users explore artifacts from major museum collections and build a personal sketchbook journal with progress tracking.',
@@ -363,7 +359,7 @@ export const projectsData = {
         'Museum enthusiasts and drawing practice communities',
       ],
       outcome:
-        'Drawing practice platform integrating open-access collections from The Met, Cleveland Museum of Art, Rijksmuseum, Smithsonian, Harvard Art Museums, Sketchfab, and Europeana with daily challenges, streak tracking, and a personal sketchbook.',
+        'Choose an object, set a timer and save the drawing in your sketchbook. The images come from open collections including the Rijksmuseum, the Smithsonian and The Met.',
       externalUrl: 'https://v0-archaeology-journaling-website.vercel.app/',
     },
     {
@@ -371,12 +367,11 @@ export const projectsData = {
       name: 'Dutch Learning Platform',
       slug: 'dutch-learning-platform',
       image: dutchLearningPlatform,
-      description:
-        'Interactive React web app for self-directed Dutch language learning — vocabulary drills, article training, verb conjugation exercises, and grammar tests with spaced repetition.',
+      description: 'I built a set of exercises to practise Dutch.',
       services: ['web development & design for archaeology'],
       isFeatured: false,
       year: '2025',
-      role: 'Design, Development',
+      role: 'Design and development',
       tools: ['Next.js', 'TypeScript', 'Tailwind CSS'],
       objective:
         'Create an interactive learning tool for Dutch language learners covering vocabulary, articles (de/het), verb tenses, modal verbs, conjunctions, and test preparation.',
@@ -386,7 +381,7 @@ export const projectsData = {
         'Expats learning Dutch for daily life',
       ],
       outcome:
-        'Fully functional learning platform with vocabulary drills, article exercises, perfect tense and imperfectum practice, modal verbs, conjunctions, and comprehensive final tests.',
+        'The exercises cover vocabulary, verb forms and grammar, including when to use de or het.',
       externalUrl: 'https://dutch-learning-platform.vercel.app/',
     },
     {
@@ -395,7 +390,7 @@ export const projectsData = {
       slug: 'roman-burial',
       image: romanBurial,
       description:
-        'Scientific reconstruction illustration for peer-reviewed publication on the first genetically confirmed Roman mother-daughter burial from Ovilava (Wels, Austria) — Journal of Archaeological Science.',
+        'A mother and daughter were buried together in Roman Ovilava, now Wels in Austria.',
       services: ['scientific & archaeological illustration'],
       isFeatured: true,
       year: '2024',
@@ -411,7 +406,7 @@ export const projectsData = {
         'General public interested in Roman history',
       ],
       outcome:
-        'Published reconstruction in Journal of Archaeological Science: Reports (2024), illustrating the first genetic evidence of a mother-daughter relationship in Roman Austria.',
+        'Genetic analysis established their relationship. The excavation photograph sits beside my drawing so you can compare the position of the bones with the reconstruction.',
       impact: [
         'Published in peer-reviewed Journal of Archaeological Science: Reports',
         'First visual reconstruction of a genetically confirmed Roman-era mother-daughter burial',
@@ -430,12 +425,11 @@ export const projectsData = {
       name: 'archInk Drawing Challenge 2024',
       slug: 'archink-2024',
       image: archink2024Overview,
-      description:
-        'Conceptual archaeological ink drawings for the 2024 Inktober challenge — exploring cultural baggage, media sensationalism, empathy in field practice, and the future of heritage.',
+      description: 'I made 28 drawings for Inktober in 2024.',
       services: ['scientific & archaeological illustration'],
       isFeatured: false,
       year: '2024',
-      role: 'Illustration, Concept',
+      role: 'Concept and illustration',
       tools: ['Procreate', 'iPad', 'Pen & Ink'],
       objective:
         'Reinterpret Inktober 2024 prompts through archaeological conceptual illustration, using visual metaphors to critique biases, celebrate fieldwork, and spark dialogue about archaeological communication.',
@@ -445,7 +439,7 @@ export const projectsData = {
         'Students and educators exploring archaeology through art',
       ],
       outcome:
-        '28 conceptual illustrations addressing themes like cultural baggage, media representation, empathy in archaeology, and the future of heritage — shared as part of the Inktober 2024 challenge.',
+        'The drawings include a backpack, a burial and Stonehenge. I also drew how archaeology appears in the news and in video games.',
       impact: [
         'Bridged archaeology and the global Inktober art community for wider public engagement',
         'Published accompanying blog post analysing the power of conceptual illustration in archaeological communication',
@@ -484,12 +478,11 @@ export const projectsData = {
       name: 'Adventuress Journal Cover',
       slug: 'adventuress-cover',
       image: adventuressCover,
-      description:
-        'Cover illustration concept for Adventuress Archaeology Journal celebrating women in archaeology across past, present, and future through scientific illustration and character design.',
+      description: 'A cover design for Adventuress Archaeology.',
       services: ['scientific & archaeological illustration'],
       isFeatured: true,
       year: '2024',
-      role: 'Illustration, Concept development',
+      role: 'Concept and illustration',
       duration: '1 week',
       tools: ['Procreate'],
       objective:
@@ -500,7 +493,7 @@ export const projectsData = {
         'Public audiences interested in women in science',
       ],
       outcome:
-        'Cover design concept featuring past, present, and future archaeologists with era-appropriate tools and methodologies.',
+        'I drew three archaeologists. The tools they carry suggest how fieldwork has changed and how it might look in the future.',
     },
     {
       id: '12',
@@ -508,12 +501,12 @@ export const projectsData = {
       slug: 'pastrace',
       image: pastrace,
       description:
-        'Visual identity and logo design for PasTrace — German photogrammetry company specialising in high-fidelity 3D documentation of cultural heritage sites and archaeological monuments.',
+        'I designed the logo for PasTrace, a German company that records archaeological sites in 3D.',
       services: ['scientific & archaeological illustration'],
       isFeatured: true,
       year: '2023',
-      institution: 'PasTrace (client)',
-      role: 'Logo design, Brand identity development',
+      institution: 'PasTrace',
+      role: 'Logo and visual identity',
       tools: ['Procreate', 'Vector design'],
       objective:
         'Create a visual identity communicating technical precision and cultural respect for a heritage technology company.',
@@ -523,7 +516,7 @@ export const projectsData = {
         'Digital heritage professionals',
       ],
       outcome:
-        'Complete brand identity including logo symbol, wordmark, colour palette, tagline, and application guidelines.',
+        'The design includes a symbol, lettering and a colour palette, with notes on how to use them together.',
     },
 
     {
@@ -531,12 +524,11 @@ export const projectsData = {
       name: 'archInk Drawing Challenge 2023',
       slug: 'archink-2023',
       image: archink2023Gallery[0]!.src,
-      description:
-        'Archaeological ink drawings for the #archInk 2023 challenge — exploring prompts from acoustics and craft to solidarity and revolution through the lens of landscape archaeology.',
+      description: 'Nineteen ink drawings from October 2023.',
       services: ['scientific & archaeological illustration'],
       isFeatured: false,
       year: '2023',
-      role: 'Illustration, Concept',
+      role: 'Concept and illustration',
       tools: ['Procreate', 'iPad', 'Pen & Ink'],
       objective:
         'Respond to daily #archInk drawing prompts during October 2023, combining artistic skill development with archaeological science communication on social media.',
@@ -546,7 +538,7 @@ export const projectsData = {
         'Students exploring archaeology through creative expression',
       ],
       outcome:
-        '19 ink drawings interpreting archaeological themes through the #archInk prompt list, shared on social media to engage the archaeology and art communities.',
+        'For this series I drew both everyday objects, such as bread and teeth, and ideas like solidarity and trust.',
       impact: [
         'Sustained the #archInk community through continued annual participation',
         'Explored new digital illustration techniques while maintaining archaeological accuracy',
@@ -586,14 +578,14 @@ export const projectsData = {
       slug: 'exploring-archaeological-disciplines',
       image: exploringArchaeologicalDisciplines,
       description:
-        'Comic-style scientific illustration series debunking archaeology stereotypes by showcasing the true interdisciplinary breadth — from bioarchaeology and forensics to landscape survey and GIS.',
+        'A series of comics about the different kinds of work archaeologists do.',
       services: [
         'scientific & archaeological illustration',
         'archaeological research & communication',
       ],
       isFeatured: false,
       year: 'Ongoing',
-      role: 'Illustration, Research, Science communication',
+      role: 'Research and illustration',
       tools: ['Procreate'],
       objective:
         'Challenge stereotypes about archaeology and make career paths visible through engaging comic-style illustrations.',
@@ -607,7 +599,7 @@ export const projectsData = {
         'Optimising illustrations for social media without losing scientific detail',
       ],
       outcome:
-        'Series covering archaeobotany, forensic archaeology, kurgan archaeology, and Jomon archaeology, used for university outreach and social media.',
+        'I drew examples from archaeobotany, forensic archaeology and research on burial mounds and Jōmon sites. The series has been used in university outreach.',
     },
 
     {
@@ -616,11 +608,11 @@ export const projectsData = {
       slug: 'archink-2022',
       image: archink2022Gallery[0]!.src,
       description:
-        'Archaeological ink drawings for the #archInk 2022 Inktober challenge — responding to prompts like bone, classify, exchange, and posthole with digital and traditional illustration.',
+        'I made 22 drawings in pen and digital ink for archInk 2022.',
       services: ['scientific & archaeological illustration'],
       isFeatured: false,
       year: '2022',
-      role: 'Illustration, Concept',
+      role: 'Concept and illustration',
       tools: ['Procreate', 'iPad', 'Pen & Ink'],
       objective:
         'Create daily archaeological illustrations in response to the #archInk prompt list, advancing digital drawing skills while communicating archaeological concepts visually.',
@@ -630,7 +622,7 @@ export const projectsData = {
         'Students and professionals interested in archaeological visual communication',
       ],
       outcome:
-        '22 ink drawings exploring archaeological themes such as bones, buildings, fragility, and objectivity through the lens of the #archInk drawing challenge.',
+        'Some prompts named things we might find on a dig, such as a bone or a posthole. Others asked how we classify what we find.',
       impact: [
         'Contributed to growing the #archInk hashtag community on social media',
         'Combined traditional ink techniques with digital illustration on iPad',
@@ -666,18 +658,18 @@ export const projectsData = {
     },
     {
       id: '14',
-      name: 'Mustair UNESCO Heritage Site Survey',
+      name: 'Müstair monastery survey',
       slug: 'geophysical-prospection-study',
       image: geophysicalProspection,
       description:
-        'First-authored Remote Sensing (MDPI) study: GPR and magnetometry geophysical prospection revealing hidden monastic structures at the Müstair Carolingian UNESCO World Heritage Site.',
+        'Our team used magnetometry and ground-penetrating radar to survey the monastery grounds at Müstair in Switzerland.',
       services: ['archaeological research & communication'],
       isFeatured: false,
-      year: '2021 - 2022',
-      location: 'Mustair, Switzerland',
+      year: '2021–2022',
+      location: 'Müstair, Switzerland',
       institution:
         'Ludwig Boltzmann Institute for Archaeological Prospection and Virtual Archaeology',
-      role: 'First author, Data processing, Interpretation, Cartographic visualisation',
+      role: 'First author, data processing, interpretation and mapping',
       tools: [
         'Caesium vapour magnetometry',
         'GPR (400 MHz / 800 MHz)',
@@ -696,7 +688,7 @@ export const projectsData = {
         'Interpreting complex multi-phase subsurface remains across different geophysical methods',
       ],
       outcome:
-        'Peer-reviewed publication in Remote Sensing (MDPI). Identified subsurface guest quarters, agricultural infrastructure, and craft production areas.',
+        'I processed the survey data and drew the maps for our paper. We interpreted features beneath the surface as possible guest quarters, farm buildings and workshops.',
       impact: [
         'Peer-reviewed publication contributing to UNESCO World Heritage Site management',
         'Revealed previously unknown monastic infrastructure beneath the site',
@@ -704,11 +696,11 @@ export const projectsData = {
       galleryImages: [
         {
           src: muestairMethods,
-          caption: 'A multi-method geophysical prospection workflow',
+          caption: 'How we processed the survey data',
         },
         {
           src: muestairFindings,
-          caption: 'Interpretive findings from the Müstair survey',
+          caption: 'Our interpretation of the survey at Müstair',
         },
       ],
       publications: [
@@ -724,12 +716,11 @@ export const projectsData = {
       name: 'archInk Drawing Challenge 2021',
       slug: 'archink-2021',
       image: archink2021Gallery[0]!.src,
-      description:
-        'Inaugural `#archInk` challenge — daily archaeological ink drawings on iPad responding to prompts from archaeology book titles such as "In Small Things Forgotten" and "Uncommon Ground".',
+      description: 'For my first archInk series, I drew 19 pieces on an iPad.',
       services: ['scientific & archaeological illustration'],
       isFeatured: false,
       year: '2021',
-      role: 'Illustration, Concept',
+      role: 'Concept and illustration',
       tools: ['Procreate', 'iPad'],
       objective:
         'Participate in the #archInk drawing challenge for the second time, transitioning from traditional pen and paper to digital illustration on iPad while exploring archaeological themes.',
@@ -739,7 +730,7 @@ export const projectsData = {
         'Fellow archaeologists exploring creative expression',
       ],
       outcome:
-        '19 digital ink drawings exploring concepts from archaeological literature and practice, marking the transition from traditional to digital illustration techniques.',
+        'The prompts came from archaeology books, including In Small Things Forgotten and Uncommon Ground. This was when I started moving from pen and ink to digital drawing.',
       impact: [
         'Shifted from traditional to digital archaeological illustration, opening new creative possibilities',
         'Engaged with the #archInk community during peak participation years',
@@ -780,10 +771,8 @@ export const projectsData = {
 export const footerdata = {
   heading: 'Jona Schlegel',
   navLinks: [
-    { name: 'Selected', href: '/' },
-    { name: 'All work', href: '/work' },
-    { name: 'About / CV', href: '/about' },
     { name: 'Services', href: '/services' },
+    { name: 'CV', href: '/cv' },
     { name: 'Podcast', href: 'https://thingswethrewaway.substack.com/' },
     { name: 'Writing', href: 'https://archaeoink.substack.com/' },
   ],
